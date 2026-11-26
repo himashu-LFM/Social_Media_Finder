@@ -13,6 +13,7 @@ export const MAIN_NAV: NavItem[] = [
   { icon: "table_chart", label: "Results", href: "/results" },
   { icon: "donut_large", label: "Analysis", href: "/analysis" },
   { icon: "history", label: "History", href: "/history" },
+  { icon: "payments", label: "Costs", href: "/costs" },
   { icon: "manage_accounts", label: "Users", href: "/admin/users", adminOnly: true },
 ];
 

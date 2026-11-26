@@ -32,6 +32,7 @@ import requests
 
 from app.platforms import social_urls
 from app.common.retry import request_with_retry
+from app.common import cost
 
 SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "").strip()
 
@@ -99,7 +100,12 @@ def serper_search_raw(query: str, num_results: int = 10) -> dict:
         except ValueError:
             detail = response.text
         raise RuntimeError(f"Serper search failed ({response.status_code}): {detail}") from exc
-    return response.json()
+    data = response.json()
+    # Cost: Serper bills per search credit and returns the credits spent on this
+    # query in the response. Count the real figure, not calls (a query can cost
+    # more than one credit). Cached hits never reach here, so they aren't billed.
+    cost.record_serper(data.get("credits", 1))
+    return data
 
 
 def _parse_counts(text: str) -> Dict[str, str]:

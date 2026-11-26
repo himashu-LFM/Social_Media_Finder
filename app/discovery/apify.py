@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -39,6 +38,8 @@ from app.discovery import aggregators
 from app.discovery import bio_links as bio_link_service
 from app.platforms import social_urls
 from app.common.retry import request_with_retry
+from app.common.concurrency import CtxThreadPoolExecutor
+from app.common import cost
 
 APIFY_TOKEN = os.environ.get("APIFY_TOKEN", "").strip()
 APIFY_ACTOR_ID = os.environ.get("APIFY_ACTOR_ID", "").strip()
@@ -108,22 +109,9 @@ def _actor_input(names: List[str]) -> dict:
 
 
 def _run_actor(actor_input: dict) -> List[dict]:
-    """Run the actor synchronously and return its dataset items (list of dicts)."""
-    url = f"{_APIFY_BASE}/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
-    params = {"token": APIFY_TOKEN, "timeout": APIFY_TIMEOUT_SECONDS}
-    resp = request_with_retry(
-        "POST", url, params=params, json=actor_input,
-        timeout=APIFY_TIMEOUT_SECONDS + 15,
-    )
-    resp.raise_for_status()
-    data = resp.json()
-    if isinstance(data, dict):
-        # Some actors wrap items under a key; fall back to a single-item list.
-        for key in ("items", "results", "data"):
-            if isinstance(data.get(key), list):
-                return data[key]
-        return [data]
-    return data if isinstance(data, list) else []
+    """Run the main actor (APIFY_ACTOR_ID) synchronously. Thin wrapper over
+    _run_named_actor so the run + unwrap + cost-recording logic lives in one place."""
+    return _run_named_actor(APIFY_ACTOR_ID, actor_input)
 
 
 # ── Instagram cookieless reader ──────────────────────────────────────────────
@@ -195,9 +183,16 @@ def _run_named_actor(actor_id: str, actor_input: dict) -> List[dict]:
     if isinstance(data, dict):
         for key in ("items", "results", "data"):
             if isinstance(data.get(key), list):
-                return data[key]
-        return [data]
-    return data if isinstance(data, list) else []
+                items = data[key]
+                break
+        else:
+            items = [data]
+    else:
+        items = data if isinstance(data, list) else []
+    # Cost (estimate): priced per result, attributed to this specific actor id so
+    # the Instagram actor and the main actor can carry different rates.
+    cost.record_apify(actor_id, runs=1, results=len(items))
+    return items
 
 
 def _instagram_input(username: str) -> dict:
@@ -395,7 +390,7 @@ def find_social_links_batch(names: List[str]) -> Dict[str, Dict[str, List[dict]]
         for chunk in chunks:
             all_items.extend(_run_chunk(chunk))
     else:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+        with CtxThreadPoolExecutor(max_workers=workers) as pool:
             for items in pool.map(_run_chunk, chunks):
                 all_items.extend(items)
 
