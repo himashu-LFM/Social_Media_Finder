@@ -1,12 +1,6 @@
-"""
-Cost tracking — attribution, thread propagation, and snapshot pricing.
-
-The load-bearing test is `test_records_propagate_across_thread_pool`: the pipeline
-does all paid work inside thread pools, and a plain ThreadPoolExecutor would start
-each worker with a fresh context, so the run id set in the job thread would be
-invisible and every cost record would be dropped. `CtxThreadPoolExecutor` must
-carry the context into workers, or cost_summary is always empty in production.
-"""
+"""Cost tracking — attribution, thread-pool context propagation, snapshot pricing.
+The key case is test_records_propagate_across_thread_pool (CtxThreadPoolExecutor
+must carry the run-id ContextVar into pool workers, or every record is dropped)."""
 
 import contextvars
 

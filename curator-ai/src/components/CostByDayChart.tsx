@@ -2,21 +2,9 @@
 
 import { useState } from "react";
 
-/**
- * Per-day cost, stacked by resource.
- *
- * Hand-rolled with CSS/flex bars rather than a charting library: the app ships as
- * a static export and its whole visual language is already CSS bars (see `sc-mix`
- * / `sc-conf`), so a dependency would add bundle weight for one simple chart. Kept
- * self-contained and data-driven — if the Costs page ever grows several charts,
- * swapping this one file for a library touches nothing else.
- *
- * Colours: the brand gold (--primary) is reserved for the headline Total and app
- * chrome, and the amber/rose tones carry "warning"/"error" meaning elsewhere, so
- * the three cost series use a distinct, theme-harmonious trio. Greys come from the
- * design tokens (--muted / --foreground / --surface-high) so the chart sits in the
- * same palette as the rest of the dashboard in any theme.
- */
+/** Per-day cost, stacked by resource. Hand-rolled CSS/flex bars (no chart lib) in
+ *  the app's own tokens; brand gold is reserved for the Total, amber/rose for
+ *  warnings, so the three series use a distinct trio. */
 
 export type CostResourceKey = "serper" | "apify" | "llm";
 
@@ -41,9 +29,8 @@ const usd = (n: number) =>
   n >= 1 ? `$${n.toFixed(2)}` : n > 0 ? `$${n.toFixed(4)}` : "$0";
 
 function dayLabel(iso: string): string {
-  // The day is a plain calendar date (YYYY-MM-DD, bucketed in UTC by the backend).
-  // Parse it as local components — `new Date("2026-11-16")` is UTC midnight, which
-  // reads back as the previous day in timezones behind UTC and shifts the label.
+  // Parse the calendar date as local components (new Date("YYYY-MM-DD") is UTC
+  // midnight → shows the previous day in timezones behind UTC).
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

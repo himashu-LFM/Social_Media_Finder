@@ -101,9 +101,7 @@ def serper_search_raw(query: str, num_results: int = 10) -> dict:
             detail = response.text
         raise RuntimeError(f"Serper search failed ({response.status_code}): {detail}") from exc
     data = response.json()
-    # Cost: Serper bills per search credit and returns the credits spent on this
-    # query in the response. Count the real figure, not calls (a query can cost
-    # more than one credit). Cached hits never reach here, so they aren't billed.
+    # Cost: count the real credits spent (cached hits never reach here).
     cost.record_serper(data.get("credits", 1))
     return data
 

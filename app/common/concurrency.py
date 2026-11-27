@@ -1,21 +1,5 @@
-"""
-concurrency.py  —  a ThreadPoolExecutor that carries contextvars into workers.
-
-Plain ``ThreadPoolExecutor`` worker threads start with a *fresh* context, so a
-``contextvars.ContextVar`` set in the submitting thread is invisible inside the
-pool. The cost accumulator (``app.common.cost``) keys every record on an active
-run id held in exactly such a ContextVar, and the pipeline does all of its paid
-work (Serper / Apify / LLM) inside thread pools — so without propagation every
-cost record would be attributed to "no run" and silently dropped.
-
-``CtxThreadPoolExecutor`` fixes that by running each task inside a *copy* of the
-submitting thread's context. Overriding ``submit`` is enough: ``map`` is built on
-``submit``. Behaviour is otherwise identical to ``ThreadPoolExecutor`` — this is a
-drop-in replacement at the pool construction sites.
-
-It is deliberately generic (it knows nothing about cost): any ContextVar set
-before a task is submitted is visible inside that task.
-"""
+"""ThreadPoolExecutor that copies the caller's contextvars into worker tasks, so
+the active cost-run id (a ContextVar) survives into the pool. Drop-in replacement."""
 
 from __future__ import annotations
 

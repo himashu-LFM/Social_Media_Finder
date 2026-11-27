@@ -38,6 +38,7 @@ from app.pipeline import options as search_options  # noqa: E402
 from app.pipeline import orchestrator as testing  # noqa: E402  — after dotenv so keys load
 from app.common import cost as cost_service  # noqa: E402  — per-run cost accounting
 from app.common import cost_backfill  # noqa: E402  — real vendor figures for the dashboard
+from app.jobs import monthly_report  # noqa: E402  — monthly cost report builder
 
 _jobs_lock = threading.Lock()
 _jobs: Dict[str, Dict[str, Any]] = {}
@@ -94,9 +95,8 @@ def _stamp_finished(job: Dict[str, Any]) -> None:
 
 
 def _cost_snapshot(job_id: str) -> Optional[Dict[str, Any]]:
-    """Price this run's measured usage (dollars at finish-time prices). Returns
-    None on error — cost accounting must never break a run. Call this OUTSIDE
-    _jobs_lock: it takes cost._lock and deepcopies the accumulator."""
+    """Price this run's usage (None on error). Call OUTSIDE _jobs_lock — it takes
+    cost._lock and deepcopies."""
     try:
         return cost_service.snapshot(job_id)
     except Exception as exc:  # noqa: BLE001 — never let accounting break a run
@@ -117,9 +117,7 @@ def _finalize_job(job_id: str, out_path: str, serper_path: Optional[str],
                   compact_path: Optional[str] = None,
                   rows: Optional[List[dict]] = None) -> None:
     """Mark a finished run completed — or cancelled when a stop was requested."""
-    # Price the run OUTSIDE _jobs_lock: snapshot() takes cost._lock + a deepcopy,
-    # and _jobs_lock is the hottest lock (every request/heartbeat touches it).
-    cost_summary = _cost_snapshot(job_id)
+    cost_summary = _cost_snapshot(job_id)   # outside the hot _jobs_lock
     with _jobs_lock:
         job = _jobs.get(job_id)
         if not job:
@@ -189,21 +187,20 @@ async def _lifespan(app: FastAPI):
     if reaped:
         print(f"[api_server] Marked {reaped} job(s) failed — orphaned by a previous restart.")
 
-    # Deploy-ordering guard: cost/heartbeat columns come from migrations 006/007.
-    # If the code deployed before them, persistence silently no-ops (the broad
-    # except swallows UndefinedColumn), so say so loudly instead of looking healthy.
+    # Warn loudly if migrations 006/007 haven't run — else persistence silently no-ops.
     missing_cols = db_service.missing_job_columns()
     if missing_cols:
         print(f"[api_server] WARNING: job table missing column(s): {', '.join(missing_cols)}. "
               f"Run sql/006_add_job_cost.sql and sql/007_add_job_heartbeat.sql — until then "
               f"cost tracking and job lifecycle writes silently do nothing.")
+    if not db_service.report_log_exists():
+        print("[api_server] WARNING: report_log table missing — run sql/008_create_report_log.sql, "
+              "else the monthly cost report is skipped (its double-send guard can't claim the month).")
     print(f"[api_server] Registered API paths: {paths}")
     print("[api_server] Tip: use --reload so route changes apply without manual restarts.")
 
-    # Periodic reaper: a run whose owning worker dies mid-flight stops beating its
-    # heartbeat; this fails it within ~_REAP_INTERVAL_SECONDS instead of leaving a
-    # spinner until the next restart. Startup reap alone can't catch a worker that
-    # dies between restarts. Best-effort; the DB call runs off the event loop.
+    # Periodic reaper: fails a run whose worker died mid-flight (stale heartbeat)
+    # without waiting for the next restart. Best-effort, off the event loop.
     _reaper_interval = max(30, int(os.getenv("REAP_INTERVAL_SECONDS", "60")))
 
     async def _periodic_reaper() -> None:
@@ -381,23 +378,14 @@ def _clear_checkpoint_state(job_id: str) -> None:
         _checkpoint_state.pop(job_id, None)
 
 
-# How often the owning worker stamps a running job's DB heartbeat. Must stay well
-# under db._HEARTBEAT_STALE_SECONDS so a slow beat is never read as a dead owner.
+# Heartbeat cadence; must stay well under db._HEARTBEAT_STALE_SECONDS.
 _HEARTBEAT_INTERVAL_SECONDS = 30.0
 
 
 def _start_heartbeat(job_id: str) -> None:
-    """
-    Beat this run's DB heartbeat until it reaches a terminal state.
-
-    Ownership-aware reaping uses the heartbeat to tell a live run (on this or
-    another worker sharing the DB) from an abandoned one. The beat runs on its own
-    timer, independent of pipeline progress, so a quiet phase — a long Apify batch
-    with no row updates — still counts as alive. Self-terminating: the daemon
-    thread exits once the job is completed/failed/cancelled or evicted, and dies
-    with the process if the worker is killed (which is exactly what lets the
-    heartbeat go stale and the job be reaped).
-    """
+    """Beat this run's DB heartbeat on a timer until it reaches a terminal state,
+    so ownership-aware reaping can tell a live run from an abandoned one (even
+    during a quiet phase). Daemon thread; dies with the process."""
     def _beat() -> None:
         while True:
             db_service.touch_heartbeat(job_id)
@@ -723,16 +711,9 @@ def require_admin(user: Optional[Dict[str, Any]] = Depends(current_user)
 
 def require_costs_access(user: Optional[Dict[str, Any]] = Depends(current_user)
                          ) -> Optional[Dict[str, Any]]:
-    """
-    Cost-visibility gate. This is an internal tool, so **every signed-in user**
-    may view cost data today — not admin-only.
-
-    Built role-ready without a code change: set ``COST_VIEW_ROLES`` (comma-
-    separated roles, e.g. ``admin,developer``) to restrict later; empty/unset
-    means all authenticated users. Depends on ``current_user``, so it inherits the
-    401 and the production fail-closed behaviour. Returns None when auth is not
-    enforced (local dev with no database), matching the other gates.
-    """
+    """Cost-visibility gate: every signed-in user today. Set COST_VIEW_ROLES
+    (comma-separated) to restrict later without a code change; empty = all. Inherits
+    current_user's 401/fail-closed; returns None when auth isn't enforced."""
     if not auth_service.enforced():
         return None
     allowed = [r.strip().lower()
@@ -740,6 +721,21 @@ def require_costs_access(user: Optional[Dict[str, Any]] = Depends(current_user)
     if allowed and (user or {}).get("role", "").lower() not in allowed:
         raise HTTPException(status_code=403,
                             detail="You do not have access to cost data.")
+    return user
+
+
+def require_report_trigger(user: Optional[Dict[str, Any]] = Depends(current_user)
+                           ) -> Optional[Dict[str, Any]]:
+    """Who may fire the manual report send — restricted: COST_REPORT_TRIGGER_ROLES
+    (comma-separated) if set, else admins only. Returns None when auth isn't enforced."""
+    if not auth_service.enforced():
+        return None
+    roles = [r.strip().lower()
+             for r in os.getenv("COST_REPORT_TRIGGER_ROLES", "").split(",") if r.strip()]
+    role = (user or {}).get("role", "").lower()
+    allowed = (role in roles) if roles else auth_service.is_admin(user)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Not allowed to send the cost report.")
     return user
 
 
@@ -857,10 +853,8 @@ def history_runs(limit: int = 100,
 
 
 # ── costs ────────────────────────────────────────────────────────────────────
-# Cost figures are measured by the pipeline (Serper credits + LLM tokens exact;
-# Apify by result count, an estimate) and priced at finalize time. Both endpoints
-# are open to any signed-in user via require_costs_access; see that gate for how
-# to restrict to roles later without a code change.
+# Measured by the pipeline, priced at finalize. Gated by require_costs_access
+# (open to all signed-in users today; restrict later via COST_VIEW_ROLES).
 
 @app.get("/api/costs/runs")
 def costs_runs(limit: int = 200,
@@ -878,6 +872,14 @@ def costs_runs(limit: int = 200,
 def costs_summary(start: Optional[str] = None, end: Optional[str] = None,
                   user: Optional[Dict[str, Any]] = Depends(require_costs_access)) -> dict[str, Any]:
     return cost_backfill.merge_into_summary(db_service.aggregate_costs(start, end))
+
+
+@app.post("/api/costs/report/run")
+def costs_report_run(month: Optional[str] = None, force: bool = False,
+                     user: Optional[Dict[str, Any]] = Depends(require_report_trigger)) -> dict[str, Any]:
+    """Build and email the monthly cost report on demand (for testing). ``month``
+    is YYYY-MM (default: previous month); ``force`` resends even if already sent."""
+    return monthly_report.run_monthly_report(month=month, force=force)
 
 
 @app.get("/api/health")
@@ -1379,9 +1381,7 @@ def get_job(job_id: str,
             raise HTTPException(status_code=404, detail="Unknown job_id.")
         restored = True
     resp: dict[str, Any] = {"job_id": job_id, **job}
-    # Cost figures are gated by require_costs_access on /api/costs/*. This job-status
-    # endpoint is open to any signed-in user, so strip them here — otherwise a
-    # future COST_VIEW_ROLES restriction would be bypassable through this route.
+    # Keep cost behind require_costs_access — don't leak it via this open endpoint.
     resp.pop("cost_summary", None)
     resp.pop("total_cost_usd", None)
     if restored:

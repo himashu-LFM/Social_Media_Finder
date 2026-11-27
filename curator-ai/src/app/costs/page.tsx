@@ -53,9 +53,8 @@ function usd(n: number | null | undefined, small = false): string {
 }
 
 function shortDate(iso: string): string {
-  // A plain calendar date (YYYY-MM-DD) is parsed as local components so it isn't
-  // pulled back a day in timezones behind UTC; a full ISO timestamp (created_at)
-  // keeps normal parsing.
+  // Parse a date-only string as local components (avoids a UTC-midnight day shift);
+  // a full ISO timestamp keeps normal parsing.
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

@@ -189,8 +189,7 @@ def _run_named_actor(actor_id: str, actor_input: dict) -> List[dict]:
             items = [data]
     else:
         items = data if isinstance(data, list) else []
-    # Cost (estimate): priced per result, attributed to this specific actor id so
-    # the Instagram actor and the main actor can carry different rates.
+    # Cost (estimate): priced per result, per actor id.
     cost.record_apify(actor_id, runs=1, results=len(items))
     return items
 

@@ -679,8 +679,7 @@ def _call_anthropic(system_msg: str, user_msg: str) -> dict:
     response = request_with_retry("POST", _ANTHROPIC_URL, headers=headers, json=body, timeout=60)
     response.raise_for_status()
     payload = response.json()
-    # Cost: capture token usage from the final successful response (retries are
-    # already resolved inside request_with_retry, so this counts exactly once).
+    # Cost: token usage from the final successful response (counted once).
     usage = payload.get("usage") or {}
     cost.record_llm(ANTHROPIC_MODEL,
                     usage.get("input_tokens", 0),
@@ -709,9 +708,8 @@ def _call_openai(system_msg: str, user_msg: str) -> dict:
     response = request_with_retry("POST", _OPENAI_URL, headers=headers, json=body, timeout=60)
     response.raise_for_status()
     payload = response.json()
-    # Cost: capture token usage from the final successful response. On an Anthropic
-    # -> OpenAI fallback, Anthropic raised before its own record line, so only the
-    # provider that actually answered is counted.
+    # Cost: token usage from the final successful response (only the provider that
+    # answered is counted — Anthropic raises before its record line on fallback).
     usage = payload.get("usage") or {}
     cost.record_llm(OPENAI_CHAT_MODEL,
                     usage.get("prompt_tokens", 0),

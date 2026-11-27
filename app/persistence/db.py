@@ -243,11 +243,7 @@ def save_job(job_id: str, job: Dict[str, Any], rows: Optional[List[dict]] = None
                     started_at         = COALESCE(EXCLUDED.started_at, job.started_at),
                     finished_at        = COALESCE(EXCLUDED.finished_at, job.finished_at),
                     duration_seconds   = COALESCE(EXCLUDED.duration_seconds, job.duration_seconds),
-                    -- A run that reaches a SUCCESS terminal state clears any error:
-                    -- otherwise a stale "Interrupted by a server restart" written by
-                    -- a reap while the run was still alive would survive its
-                    -- completion (COALESCE keeps the old value when the new one is
-                    -- NULL), showing a COMPLETED run with a false failure note.
+                    -- Clear error on a success terminal; keep/coalesce it otherwise.
                     error              = CASE
                                             WHEN EXCLUDED.status IN ('completed', 'cancelled')
                                             THEN NULL
@@ -324,13 +320,9 @@ def load_job_rows(job_id: str) -> Optional[List[dict]]:
 
 def missing_job_columns() -> List[str]:
     """
-    Expected cost/heartbeat columns absent from the ``job`` table.
-
-    save_job / load_job / touch_heartbeat / reap reference these unconditionally;
-    they only exist after migrations 006 and 007. The best-effort ``except`` in
-    those functions would otherwise swallow the UndefinedColumn, so a deploy that
-    landed before the migrations would look healthy while persisting nothing. The
-    startup check uses this to warn loudly instead. Returns [] when unconfigured.
+    Cost/heartbeat columns (migrations 006/007) absent from the ``job`` table — so
+    the startup check can warn when code deployed before the migrations instead of
+    silently persisting nothing. Returns [] when unconfigured.
     """
     required = ["cost_summary", "total_cost_usd", "heartbeat_at"]
     if not is_configured():
@@ -347,13 +339,24 @@ def missing_job_columns() -> List[str]:
         return []
 
 
-def touch_heartbeat(job_id: str) -> None:
-    """Stamp a running job's heartbeat so reaping knows its owner is still alive.
+def report_log_exists() -> bool:
+    """Whether the report_log table (migration 008) exists. Used by the startup
+    check so a missing table is flagged — without it the monthly report's atomic
+    claim always fails and the report silently skips. True on error/unconfigured
+    (don't warn spuriously)."""
+    if not is_configured():
+        return True
+    try:
+        with _connection() as conn, conn.cursor() as cur:
+            cur.execute("SELECT to_regclass('public.report_log')")
+            return cur.fetchone()[0] is not None
+    except Exception:  # noqa: BLE001
+        return True
 
-    Called on a timer by the worker that owns the run (independent of pipeline
-    progress, so a long Apify phase with no row updates still counts as alive).
-    Best-effort: never raises, and a no-op before the job row exists.
-    """
+
+def touch_heartbeat(job_id: str) -> None:
+    """Stamp a running job's heartbeat (called on a timer by the owning worker) so
+    reaping knows its owner is alive. Best-effort; no-op before the row exists."""
     if not is_configured():
         return
     try:
@@ -363,22 +366,16 @@ def touch_heartbeat(job_id: str) -> None:
         print(f"  [DB] touch_heartbeat({job_id[:8]}…) failed: {exc.__class__.__name__}")
 
 
-# Seconds without a heartbeat before a non-terminal job is considered orphaned.
-# Must comfortably exceed the heartbeat interval so a slow beat is never mistaken
-# for a dead owner.
+# Seconds without a heartbeat before a non-terminal job is treated as orphaned.
 _HEARTBEAT_STALE_SECONDS = max(30, int(os.environ.get("JOB_HEARTBEAT_STALE_SECONDS", "120")))
 
 
 def reap_orphaned_jobs() -> int:
     """
-    Fail any job whose owner is gone — the thread that drove it cannot resume, so
-    leaving it 'running' shows the UI a spinner that never resolves.
-
-    Ownership-aware: only jobs whose ``heartbeat_at`` has gone stale (or was never
-    set) are reaped. A run still beating on another worker — a redeploy's second
-    container, or a developer's localhost on the same database — is left alone, so
-    a live run is never wrongly stamped 'failed'. Safe to call repeatedly (startup
-    and on a timer); it only touches jobs that are actually abandoned.
+    Fail non-terminal jobs whose owner is gone (stale heartbeat), so the UI isn't
+    stuck on a spinner. Ownership-aware: a run still beating elsewhere is left
+    alone. Falls back to created_at when heartbeat is NULL (grace for a just-started
+    job). Safe to call repeatedly.
     """
     if not is_configured():
         return 0
@@ -388,10 +385,6 @@ def reap_orphaned_jobs() -> int:
                 "UPDATE job SET status = 'failed', "
                 "error = COALESCE(error, 'Interrupted by a server restart.') "
                 "WHERE status IN ('queued', 'running', 'cancelling') "
-                # A job's first heartbeat fires a moment after it starts, so a NULL
-                # heartbeat alone isn't 'dead' — fall back to created_at and only
-                # reap once THAT is stale. This is the grace period that stops the
-                # periodic reaper from failing a run in its pre-heartbeat window.
                 "AND COALESCE(heartbeat_at, created_at) < now() - make_interval(secs => %s)",
                 (_HEARTBEAT_STALE_SECONDS,))
             return cur.rowcount or 0
@@ -472,14 +465,9 @@ def list_runs(limit: int = 100) -> List[dict]:
 
 def aggregate_costs(start: Optional[str] = None,
                     end: Optional[str] = None) -> Dict[str, Any]:
-    """
-    Cost totals and a per-day, per-resource series across completed runs.
-
-    ``start`` / ``end`` are optional ISO timestamps (inclusive start, exclusive
-    end). Figures come from the stored ``cost_summary`` JSONB and ``total_cost_usd``
-    column, so they survive even if a run's .xlsx is gone. Returns all-zero
-    structure (never raises) when unconfigured or on error.
-    """
+    """Cost totals and a per-day, per-resource series, from stored cost_summary /
+    total_cost_usd. ``start``/``end`` optional ISO bounds (inclusive/exclusive).
+    Returns an all-zero structure (never raises) when unconfigured or on error."""
     empty = {"totals": {"total_usd": 0.0, "serper_usd": 0.0, "apify_usd": 0.0,
                         "llm_usd": 0.0, "run_count": 0},
              "by_day": [],
@@ -487,9 +475,7 @@ def aggregate_costs(start: Optional[str] = None,
     if not is_configured():
         return empty
 
-    # Any run that recorded a cost counts — completed, and also failed/cancelled
-    # (a crashed run still spent money). Matches cost_runs so the Total card and
-    # the per-run table always agree.
+    # Any run that recorded a cost (incl. failed/cancelled) — matches cost_runs.
     clauses = ["cost_summary IS NOT NULL"]
     params: List[Any] = []
     if start:
@@ -500,8 +486,7 @@ def aggregate_costs(start: Optional[str] = None,
         params.append(end)
     where = " AND ".join(clauses)
 
-    # A float8 cast of a missing/NULL JSON field stays NULL, which SUM ignores —
-    # so a run that recorded no Apify cost contributes 0 without special-casing.
+    # Missing JSON fields cast to NULL, which SUM ignores (so no-Apify runs = 0).
     resource_sums = (
         "COALESCE(SUM((cost_summary->'serper'->>'usd')::float8), 0) AS serper_usd,"
         "COALESCE(SUM((cost_summary->'apify'->>'usd')::float8),  0) AS apify_usd,"
@@ -542,36 +527,118 @@ def aggregate_costs(start: Optional[str] = None,
     }
 
 
-def cost_runs(limit: int = 200) -> List[dict]:
-    """
-    Per-run cost rows, newest first — only runs that recorded a cost.
-
-    Pulls the dollar split straight out of each run's ``cost_summary`` JSONB so
-    the table survives even if a run's .xlsx is gone. ``name_count`` is the number
-    of talents the run was given (``names``), shown alongside each run's cost.
-    """
+def cost_runs(limit: Optional[int] = 200, start: Optional[str] = None,
+              end: Optional[str] = None) -> List[dict]:
+    """Per-run cost rows (newest first) for runs that recorded a cost, with the
+    per-resource split from cost_summary and ``name_count``. Optional ``start``/
+    ``end`` ISO bounds scope it to a window; ``limit=None`` returns all (the report
+    passes None so the table always sums to the total)."""
     if not is_configured():
         return []
+    clauses = ["j.cost_summary IS NOT NULL"]
+    params: List[Any] = []
+    if start:
+        clauses.append("j.created_at >= %s")
+        params.append(start)
+    if end:
+        clauses.append("j.created_at < %s")
+        params.append(end)
+    sql = f"""
+        SELECT j.id, j.status, j.source_filename, j.created_at,
+               jsonb_array_length(COALESCE(j.names, '[]'::jsonb)) AS name_count,
+               j.total_cost_usd,
+               (j.cost_summary->'serper'->>'usd')::float8 AS serper_usd,
+               (j.cost_summary->'apify'->>'usd')::float8  AS apify_usd,
+               (j.cost_summary->'llm'->>'usd')::float8    AS llm_usd,
+               u.email AS started_by_email, u.name AS started_by_name
+        FROM job j
+        LEFT JOIN app_user u ON u.id = j.started_by
+        WHERE {" AND ".join(clauses)}
+        ORDER BY j.created_at DESC"""
+    if limit is not None:
+        sql += " LIMIT %s"
+        params.append(limit)
     try:
         with _connection() as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(
-                """
-                SELECT j.id, j.status, j.source_filename, j.created_at,
-                       jsonb_array_length(COALESCE(j.names, '[]'::jsonb)) AS name_count,
-                       j.total_cost_usd,
-                       (j.cost_summary->'serper'->>'usd')::float8 AS serper_usd,
-                       (j.cost_summary->'apify'->>'usd')::float8  AS apify_usd,
-                       (j.cost_summary->'llm'->>'usd')::float8    AS llm_usd,
-                       u.email AS started_by_email, u.name AS started_by_name
-                FROM job j
-                LEFT JOIN app_user u ON u.id = j.started_by
-                WHERE j.cost_summary IS NOT NULL
-                ORDER BY j.created_at DESC LIMIT %s
-                """, (limit,))
+            cur.execute(sql, params)
             return [_jsonable(dict(r)) for r in cur.fetchall()]
     except Exception as exc:  # noqa: BLE001
         print(f"  [DB] cost_runs failed: {exc.__class__.__name__}: {exc}")
         return []
+
+
+# A claim with no confirmed send older than this is treated as abandoned (the
+# sender crashed between claim and send) and may be re-claimed and retried.
+_REPORT_CLAIM_STALE_SECONDS = max(300, int(os.environ.get("REPORT_CLAIM_STALE_SECONDS", "3600")))
+
+
+def claim_report_month(month: str, recipients: str) -> bool:
+    """
+    Two-phase lease claim for ``month`` ('YYYY-MM'). Returns True only to the one
+    caller that may now send; it then confirms with ``mark_report_sent`` or frees
+    the claim with ``release_report_month`` on failure.
+
+    Grantable when: no row yet; OR a prior claim never confirmed a send (sent_at
+    NULL) and has gone stale (sender crashed). NOT grantable when the month is
+    already sent, or a fresh claim is in flight — those get False (skip). Returns
+    False when unconfigured, so a DB-less run never sends unguarded.
+    """
+    if not is_configured():
+        return False
+    try:
+        with _connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO report_log (month, recipients, claimed_at, sent_at) "
+                "VALUES (%s, %s, now(), NULL) "
+                "ON CONFLICT (month) DO UPDATE "
+                "    SET claimed_at = now(), recipients = EXCLUDED.recipients "
+                "    WHERE report_log.sent_at IS NULL "
+                "      AND report_log.claimed_at < now() - make_interval(secs => %s)",
+                (month, recipients, _REPORT_CLAIM_STALE_SECONDS))
+            return (cur.rowcount or 0) == 1
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [DB] claim_report_month failed: {exc.__class__.__name__}")
+        return False
+
+
+def mark_report_sent(month: str) -> None:
+    """Confirm the email actually sent — the second phase of the lease."""
+    if not is_configured():
+        return
+    try:
+        with _connection() as conn, conn.cursor() as cur:
+            cur.execute("UPDATE report_log SET sent_at = now() WHERE month = %s", (month,))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [DB] mark_report_sent failed: {exc.__class__.__name__}")
+
+
+def release_report_month(month: str) -> None:
+    """Free an unconfirmed claim after a clean send failure so a retry can re-claim
+    at once (only touches rows that never sent)."""
+    if not is_configured():
+        return
+    try:
+        with _connection() as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM report_log WHERE month = %s AND sent_at IS NULL",
+                        (month,))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [DB] release_report_month failed: {exc.__class__.__name__}")
+
+
+def record_report_sent(month: str, recipients: str) -> None:
+    """Record a confirmed send directly (used by the --force resend path)."""
+    if not is_configured():
+        return
+    try:
+        with _connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO report_log (month, recipients, claimed_at, sent_at) "
+                "VALUES (%s, %s, now(), now()) "
+                "ON CONFLICT (month) DO UPDATE SET sent_at = now(), "
+                "claimed_at = now(), recipients = EXCLUDED.recipients",
+                (month, recipients))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [DB] record_report_sent failed: {exc.__class__.__name__}")
 
 
 def _jsonable(row: dict) -> dict:

@@ -1,34 +1,8 @@
-"""
-cost.py  —  per-run cost accumulator (raw units now, dollars at read time).
-
-WHAT THIS DOES
---------------
-During a run the three paid seams report what they consumed in RAW UNITS:
-
-    Serper  -> search credits        (exact; from the API's ``credits`` field)
-    LLM     -> input/output tokens   (exact; from the API's ``usage`` block)
-    Apify   -> actor runs + results  (results are an ESTIMATE basis)
-
-Dollars are NOT computed here. They are computed only at ``snapshot()`` time, by
-multiplying the stored raw units by a pricing table. That separation is the whole
-point: when a price changes (e.g. the Serper plan moves from $50 "$1/1k" to $375
-"$0.75/1k"), you change one env var — you never re-run anything. A run that has
-already been snapshotted keeps the dollar figure (and the unit prices) it was
-priced at, which is the honest record of what that run actually cost at the time;
-the raw units are also stored, so a deliberate re-price is always possible later.
-
-ATTRIBUTION
------------
-The "current run" is an id held in a ``contextvars.ContextVar``. ``start_run`` sets
-it in the job thread; the pipeline fans work out across thread pools built from
-``app.common.concurrency.CtxThreadPoolExecutor``, which copies the context into
-each worker, so a ``record_*`` call deep inside a pool still finds its run. If no
-run is active (any call outside a job), every ``record_*`` is a safe no-op.
-
-Everything is best-effort: accounting must never break a run. The accumulator is a
-module-level dict guarded by a lock; concurrent jobs in one process stay isolated
-because each job thread carries its own ContextVar value.
-"""
+"""Per-run cost accumulator. Seams report raw units (Serper credits, LLM tokens,
+Apify results); dollars are computed only at snapshot() from an env-overridable
+price table, so a price change needs no re-run and past runs keep their rate. The
+active run is a ContextVar (propagated into pools by CtxThreadPoolExecutor); calls
+outside a run are a safe no-op. Best-effort — accounting never breaks a run."""
 
 from __future__ import annotations
 
@@ -47,11 +21,8 @@ _lock = threading.Lock()
 _runs: Dict[str, Dict[str, Any]] = {}  # job_id -> raw-unit counters
 
 
-# ── Pricing (every value overridable via env; dollars applied at snapshot) ──────
-#
-# Defaults reflect the CURRENT Serper $50 plan ($1 / 1k searches = $0.001). When
-# the account moves to the $375 Standard plan ($0.75 / 1k = $0.00075), set
-# SERPER_USD_PER_SEARCH=0.00075 — no code change, and past runs keep their rate.
+# Pricing (env-overridable; applied at snapshot). Serper default is the $50 plan
+# ($0.001/credit); set SERPER_USD_PER_SEARCH=0.00075 on the $375 plan.
 
 def _env_float(name: str, default: float) -> float:
     raw = os.environ.get(name, "").strip()
@@ -68,14 +39,8 @@ def _serper_price() -> float:
 
 
 def _llm_price(model: str) -> tuple[float, float]:
-    """(input $/1k, output $/1k) for a model.
-
-    gpt-4o-mini (the production model) and the Anthropic Claude family (the
-    verifier's primary provider) have env-overridable defaults. A model matched by
-    neither falls back to LLM_PRICE_DEFAULT_* — which defaults to a non-zero
-    Claude-Opus-class rate, not $0, so unknown real tokens are over- rather than
-    under-counted and never silently cost nothing. Set the right per-model env to
-    tune."""
+    """(input $/1k, output $/1k). Unknown models fall back to a non-zero default so
+    real tokens are never silently $0; override the LLM_PRICE_* env to tune."""
     m = (model or "").lower()
     if "gpt-4o-mini" in m:
         return (_env_float("LLM_PRICE_GPT_4O_MINI_INPUT_PER_1K", 0.00015),
@@ -83,8 +48,6 @@ def _llm_price(model: str) -> tuple[float, float]:
     if any(k in m for k in ("claude", "opus", "sonnet", "haiku")):
         return (_env_float("LLM_PRICE_CLAUDE_INPUT_PER_1K", 0.015),
                 _env_float("LLM_PRICE_CLAUDE_OUTPUT_PER_1K", 0.075))
-    # Unknown model: default to the Claude-Opus-class rate (non-zero) so spend is
-    # never silently $0; override LLM_PRICE_DEFAULT_* to price a new model exactly.
     return (_env_float("LLM_PRICE_DEFAULT_INPUT_PER_1K", 0.015),
             _env_float("LLM_PRICE_DEFAULT_OUTPUT_PER_1K", 0.075))
 

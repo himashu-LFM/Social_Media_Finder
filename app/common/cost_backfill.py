@@ -1,18 +1,6 @@
-"""
-cost_backfill.py  —  real vendor-dashboard cost figures shown on the Costs page
-before in-tool tracking produced its own history.
-
-These are REAL figures read off each vendor's own dashboard (Serper credit usage,
-OpenAI billing), not estimates or guesses — but they did not flow through our
-pipeline, so they carry no per-run attribution. They are surfaced as per-day
-entries (and clearly-labelled pseudo-rows) so the dashboard reflects the month's
-actual spend while live tracking ramps up. Drop the JSON (or empty its ``days``)
-to remove the backfill entirely.
-
-The dollar figures are stored frozen in the JSON, not re-priced from the live
-pricing env: a plan change going forward must not rewrite what November actually
-cost.
-"""
+"""Real vendor-dashboard cost figures (from cost_data/cost_backfill.json) shown on
+the Costs page for the period before in-tool tracking existed. Dollars are frozen
+in the JSON (not re-priced). Empty/remove the JSON to drop the backfill."""
 
 from __future__ import annotations
 
@@ -60,12 +48,8 @@ def enabled() -> bool:
 
 
 def monthly_apify() -> Optional[Dict[str, Any]]:
-    """The Apify monthly actor totals, when the vendor gave no daily split.
-
-    Returns ``None`` when absent. ``from``/``to`` bound the month the figure
-    covers so the UI can decide whether the selected date range is wide enough to
-    include a month-level number (it would be wrong to count it inside a sub-week
-    range it can't be attributed to)."""
+    """Apify monthly actor totals (no daily split), or None. ``from``/``to`` bound
+    the month so the UI only counts it for a wide-enough date range."""
     m = _load().get("monthly", {}).get("apify")
     if not m:
         return None
@@ -80,10 +64,8 @@ def monthly_apify() -> Optional[Dict[str, Any]]:
 
 
 def merge_into_summary(agg: Dict[str, Any]) -> Dict[str, Any]:
-    """Fold the backfill days into an ``aggregate_costs`` result (by_day, totals,
-    by_resource). A backfill day that shares a date with a tracked run is summed.
-    The Apify monthly total is attached separately (``monthly_apify``) — never
-    into ``by_day`` — because it has no daily attribution."""
+    """Fold backfill days into an aggregate_costs result (summing any shared date).
+    The Apify monthly total is attached as ``monthly_apify``, never into by_day."""
     days = _days()
     result = agg
 
@@ -142,9 +124,8 @@ def rows() -> List[Dict[str, Any]]:
 
 
 def monthly_rows() -> List[Dict[str, Any]]:
-    """Table rows for the Apify monthly actor totals — one per actor, flagged
-    ``monthly`` so the UI shows them only when the selected range covers the
-    whole month (they can't be attributed to a narrower window)."""
+    """Table rows for the Apify monthly actor totals (one per actor), flagged
+    ``monthly`` so the UI shows them only for a full-month range."""
     m = monthly_apify()
     if not m:
         return []
@@ -167,3 +148,31 @@ def monthly_rows() -> List[Dict[str, Any]]:
             "monthly": True,
         })
     return out
+
+
+def window_summary(start: Optional[str], end: Optional[str]) -> Dict[str, Any]:
+    """Backfill contribution within [start, end) (ISO bounds, end exclusive): the
+    per-resource dollar totals and the table rows that fall in that window. Used by
+    the monthly report so it matches what the dashboard shows for that month."""
+    def _in(day: str) -> bool:
+        d = day[:10]
+        if start and d < start[:10]:
+            return False
+        if end and d >= end[:10]:
+            return False
+        return True
+
+    days = [d for d in _days() if _in(d["day"])]
+    serper = round(sum(d["serper_usd"] for d in days), 6)
+    apify = round(sum(d["apify_usd"] for d in days), 6)
+    llm = round(sum(d["llm_usd"] for d in days), 6)
+    out_rows = [r for r in rows() if _in(r["created_at"])]
+
+    ma = monthly_apify()
+    if ma and (not start or (ma.get("from") or "") >= start[:10]) \
+            and (not end or (ma.get("to") or "") < end[:10]):
+        apify = round(apify + ma["usd"], 6)
+        out_rows = out_rows + monthly_rows()
+
+    return {"serper_usd": serper, "apify_usd": apify, "llm_usd": llm,
+            "total_usd": round(serper + apify + llm, 6), "rows": out_rows}
