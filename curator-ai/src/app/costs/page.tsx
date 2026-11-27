@@ -87,6 +87,10 @@ function ymd(d: Date): string {
   ).padStart(2, "0")}`;
 }
 
+// Per-run table fetch cap (the backend also caps at 500); totals come from the
+// unbounded /summary aggregate, so a hint is shown if the table hits this limit.
+const RUNS_LIMIT = 500;
+
 const RUN_TONE: Record<string, string> = {
   completed: "sc-tone-good",
   failed: "sc-tone-bad",
@@ -144,12 +148,18 @@ export default function CostsPage() {
       try {
         const [s, r] = await Promise.all([
           authedFetch("/api/costs/summary"),
-          authedFetch("/api/costs/runs?limit=200"),
+          authedFetch(`/api/costs/runs?limit=${RUNS_LIMIT}`),
         ]);
         if (!alive) return;
         if (s.ok) setSummary((await s.json()) as Summary);
         if (r.ok) setRuns(((await r.json()) as { runs: CostRun[] }).runs ?? []);
-        if (!s.ok && !r.ok) setError("Could not load cost data. Is the database configured and migrated?");
+        // Surface an error if EITHER call failed (a half-loaded page is misleading),
+        // and name an access problem instead of blaming the database.
+        if (s.status === 403 || r.status === 403) {
+          setError("You don’t have access to cost data.");
+        } else if (!s.ok || !r.ok) {
+          setError("Could not load cost data. Is the database configured and migrated?");
+        }
       } catch {
         if (alive) setError("Could not reach the API.");
       } finally {
@@ -161,31 +171,55 @@ export default function CostsPage() {
     };
   }, []);
 
+  // Pickable range: from the earliest day with cost data up to today, so neither a
+  // preset nor a manual pick can wander before data exists or into the future.
+  const dataBounds = useMemo(() => {
+    // Floor at the earliest date the data covers — the first daily row OR the start
+    // of the Apify monthly period (so a month is pickable from its 1st even if daily
+    // tracking began mid-month).
+    const dates = (summary?.by_day ?? []).map((d) => d.day);
+    const mf = summary?.monthly_apify?.from;
+    if (mf) dates.push(mf);
+    dates.sort();
+    return { min: dates[0], max: ymd(new Date()) };
+  }, [summary]);
+
+  // Clamp the selected range to the data bounds, so e.g. "This month" (which starts
+  // on the 1st) is shown from the first day data actually exists (here, 11 Nov).
+  const clampDay = (d: string | null): string | null => {
+    if (!d) return d;
+    if (dataBounds.min && d < dataBounds.min) return dataBounds.min;
+    if (dataBounds.max && d > dataBounds.max) return dataBounds.max;
+    return d;
+  };
+  const effFrom = clampDay(range.from);
+  const effTo = clampDay(range.to);
+
   const inRange = (dayOrIso: string) => {
     const day = dayOrIso.slice(0, 10);
-    if (range.from && day < range.from) return false;
-    if (range.to && day > range.to) return false;
+    if (effFrom && day < effFrom) return false;
+    if (effTo && day > effTo) return false;
     return true;
   };
 
   const days = useMemo(
     () => (summary ? summary.by_day.filter((d) => inRange(d.day)) : []),
-    [summary, range],
+    [summary, effFrom, effTo],
   );
 
-  // Apify has no daily data — only a monthly actor total. It counts only when the
-  // selected range is wide enough to contain the whole month it covers.
+  // Apify has no daily data — only a monthly actor total. Count it when the range
+  // reaches from the start of available data through the Apify period.
   const monthly = summary?.monthly_apify ?? null;
   const coversMonth = useMemo(() => {
     if (!monthly) return false;
-    if (range.from && monthly.from && range.from > monthly.from) return false;
-    if (range.to && monthly.to && range.to < monthly.to) return false;
+    if (effFrom && dataBounds.min && effFrom > dataBounds.min) return false;
+    if (effTo && monthly.to && effTo < monthly.to) return false;
     return true;
-  }, [monthly, range]);
+  }, [monthly, effFrom, effTo, dataBounds.min]);
 
   const visibleRuns = useMemo(
     () => runs.filter((r) => (r.monthly ? coversMonth : inRange(r.created_at))),
-    [runs, range, coversMonth],
+    [runs, effFrom, effTo, coversMonth],
   );
 
   // Cards reflect the selected range: the daily series, plus the Apify monthly
@@ -205,9 +239,16 @@ export default function CostsPage() {
 
   const hasBackfill = runs.some((r) => r.backfill);
   const rangeLabel =
-    range.from || range.to
-      ? `${range.from ? shortDate(range.from) : "start"} – ${range.to ? shortDate(range.to) : "now"}`
+    effFrom || effTo
+      ? `${effFrom ? shortDate(effFrom) : "start"} – ${effTo ? shortDate(effTo) : "now"}`
       : "all time";
+
+  // A from-date later than the to-date yields an empty range; say so rather than
+  // leave the user staring at blank cards.
+  const invertedRange = !!(effFrom && effTo && effFrom > effTo);
+  // The table shows the newest RUNS_LIMIT runs; totals/cards come from the
+  // unbounded /summary aggregate, so note when the table itself is truncated.
+  const runsCapped = runs.length >= RUNS_LIMIT;
 
   const color = (k: string) => COST_RESOURCES.find((r) => r.key === k)?.color ?? "var(--muted)";
   const resourceCards = [
@@ -245,17 +286,24 @@ export default function CostsPage() {
           </div>
         )}
 
+        {invertedRange && (
+          <div className="sc-banner sc-tone-warn" role="alert">
+            <span className="material-symbols-outlined">warning</span>
+            The “from” date ({shortDate(effFrom!)}) is after the “to” date ({shortDate(effTo!)}),
+            so this range is empty. Swap the dates or pick a preset above.
+          </div>
+        )}
+
         {hasBackfill && (
-          <div className="sc-banner" role="note">
-            <span className="sc-foot-item">
-              <span className="material-symbols-outlined">history_toggle_off</span>
-              <span>
-                November includes <strong style={{ color: "var(--foreground)" }}>backfilled</strong>{" "}
-                vendor-dashboard figures: Serper exact, LLM from OpenAI billing, and Apify as a{" "}
-                <strong style={{ color: "var(--foreground)" }}>period total</strong>
-                {monthly ? ` (${usd(monthly.usd)} through ${shortDate(monthly.to ?? "")}, no daily split)` : ""}, with later days per day. These predate in-tool
-                tracking, so they have no per-run detail.
-              </span>
+          <div
+            className="sc-banner"
+            role="note"
+            style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.5 }}
+          >
+            <span className="material-symbols-outlined">history_toggle_off</span>
+            <span>
+              November includes <strong style={{ color: "var(--foreground)" }}>backfilled</strong>{" "}
+              vendor-dashboard figures from before in-tool tracking began.
             </span>
           </div>
         )}
@@ -310,6 +358,34 @@ export default function CostsPage() {
           </p>
         )}
 
+        {!coversMonth && monthly && !invertedRange && (
+          <p
+            style={{
+              margin: "-6px 2px 0",
+              fontSize: 11.5,
+              color: "var(--muted)",
+              display: "flex",
+              gap: 6,
+              alignItems: "center",
+              lineHeight: 1.5,
+            }}
+          >
+            <span
+              className="material-symbols-outlined"
+              style={{ fontSize: 14, color: color("apify") }}
+            >
+              info
+            </span>
+            This range doesn’t cover the full Apify billing period, so the{" "}
+            <strong style={{ color: "var(--foreground)", margin: "0 3px" }}>
+              Apify {usd(monthly.usd)}
+            </strong>{" "}
+            vendor total (through {shortDate(monthly.to ?? "")}, no daily split) is excluded from the
+            Apify and Total cards above. Widen the range to {shortDate(dataBounds.min ?? "")}–
+            {shortDate(monthly.to ?? "")} to include it.
+          </p>
+        )}
+
         {/* Per-day chart with the date-range filter */}
         <section className="sc-card" style={{ overflow: "hidden" }}>
           <div className="sc-card-head" style={{ flexWrap: "wrap", gap: 8 }}>
@@ -342,20 +418,28 @@ export default function CostsPage() {
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                 <input
                   type="date"
-                  value={range.from ?? ""}
+                  value={effFrom ?? ""}
+                  min={dataBounds.min}
+                  max={dataBounds.max}
                   onChange={(e) => setBound("from", e.target.value)}
+                  onClick={(e) => e.currentTarget.showPicker?.()}
                   aria-label="From date"
                   className="sc-input"
-                  style={{ padding: "4px 8px", fontSize: 12, width: 140 }}
+                  style={{ padding: "4px 8px", fontSize: 12, width: 150,
+                           colorScheme: "dark", cursor: "pointer" }}
                 />
                 <span style={{ color: "var(--muted)" }}>–</span>
                 <input
                   type="date"
-                  value={range.to ?? ""}
+                  value={effTo ?? ""}
+                  min={dataBounds.min}
+                  max={dataBounds.max}
                   onChange={(e) => setBound("to", e.target.value)}
+                  onClick={(e) => e.currentTarget.showPicker?.()}
                   aria-label="To date"
                   className="sc-input"
-                  style={{ padding: "4px 8px", fontSize: 12, width: 140 }}
+                  style={{ padding: "4px 8px", fontSize: 12, width: 150,
+                           colorScheme: "dark", cursor: "pointer" }}
                 />
               </span>
             </span>
@@ -448,6 +532,9 @@ export default function CostsPage() {
           </div>
           <div className="sc-foot">
             <span>
+              {runsCapped
+                ? `Showing the newest ${RUNS_LIMIT} runs; the cards and totals above include all runs. `
+                : ""}
               Serper credits and LLM tokens are exact; Apify is an estimate (results × price).
             </span>
             <span style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>

@@ -137,3 +137,28 @@ def test_build_xlsx_neutralises_formula_filename():
            "tracked_run_count": 1}
     ws = load_workbook(BytesIO(mr.build_xlsx(rep))).active
     assert ws.cell(row=2, column=2).value == "'=cmd()"   # source_filename column, prefixed
+
+
+def test_run_errors_when_claim_fails(monkeypatch):
+    # claim returning None = DB error / report_log missing — must be an error, not a skip.
+    monkeypatch.setenv("COST_REPORT_RECIPIENTS", "a@x.com")
+    monkeypatch.setattr(mr.db, "claim_report_month", lambda m, r: None)
+    res = mr.run_monthly_report("2026-11")
+    assert res["status"] == "error"
+
+
+def test_recipients_split_on_comma_and_semicolon(monkeypatch):
+    monkeypatch.setenv("COST_REPORT_RECIPIENTS", "a@x.com; b@y.com , c@z.com")
+    assert mr._recipients() == ["a@x.com", "b@y.com", "c@z.com"]
+
+
+def test_html_caps_inline_rows():
+    runs = [{"created_at": f"2026-11-{(i % 27) + 1:02d}T00:00:00+00:00",
+             "source_filename": f"f{i}.xlsx", "name_count": 1,
+             "serper_usd": 0, "apify_usd": 0, "llm_usd": 0, "total_cost_usd": 0}
+            for i in range(150)]
+    rep = {"month": "2026-11", "totals": {"serper": 0, "apify": 0, "llm": 0, "total": 0},
+           "runs": runs, "tracked_run_count": 150}
+    html = mr.render_html(rep)
+    assert f"+ {150 - mr._MAX_INLINE_ROWS} more" in html   # overflow noted
+    assert html.count("f0.xlsx") == 1 and "f149.xlsx" not in html   # capped, not all inlined

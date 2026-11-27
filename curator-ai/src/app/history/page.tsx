@@ -242,7 +242,7 @@ export default function HistoryPage() {
                       <td className="num">{r.row_count}</td>
                       <td>
                         <span className={`sc-status ${runTone(r.status)}`}>{r.status}</span>
-                        {r.error && (
+                        {r.status === "failed" && r.error && (
                           <span
                             style={{ marginLeft: 6, fontSize: 10, color: "#fb7185" }}
                             title={r.error}

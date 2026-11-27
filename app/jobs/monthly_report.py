@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import os
+import re
 from datetime import datetime, timezone
 from io import BytesIO
 from typing import Any, Dict, List, Optional
@@ -25,10 +26,13 @@ from app.persistence import emailer  # noqa: E402
 from app.common import cost_backfill  # noqa: E402
 
 _XLSX_MIME = ("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+_MAX_INLINE_ROWS = 100   # inline HTML table cap; the xlsx attachment holds every row
 
 
 def _recipients() -> List[str]:
-    return [r.strip() for r in os.getenv("COST_REPORT_RECIPIENTS", "").split(",") if r.strip()]
+    # Split on commas or semicolons — a semicolon-separated list is a common paste.
+    raw = os.getenv("COST_REPORT_RECIPIENTS", "")
+    return [r.strip() for r in re.split(r"[,;]", raw) if r.strip()]
 
 
 def previous_month(now: Optional[datetime] = None) -> str:
@@ -88,6 +92,10 @@ def build_report(label: str) -> Dict[str, Any]:
 
 def render_html(report: Dict[str, Any]) -> str:
     t = report["totals"]
+    # Cap the inline table so a many-run month can't blow the email past SMTP size
+    # limits — the attached workbook always has every row.
+    all_runs = report["runs"]
+    inline = all_runs[:_MAX_INLINE_ROWS]
     rows_html = "".join(
         f"<tr>"
         f"<td style='padding:6px 10px;border-bottom:1px solid #eee'>{_esc((r.get('created_at') or '')[:10])}</td>"
@@ -98,8 +106,11 @@ def render_html(report: Dict[str, Any]) -> str:
         f"<td style='padding:6px 10px;border-bottom:1px solid #eee;text-align:right'>{_usd(r.get('llm_usd'))}</td>"
         f"<td style='padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700'>{_usd(r.get('total_cost_usd'))}</td>"
         f"</tr>"
-        for r in report["runs"]
+        for r in inline
     ) or "<tr><td colspan='7' style='padding:10px'>No cost recorded for this month.</td></tr>"
+    if len(all_runs) > len(inline):
+        rows_html += (f"<tr><td colspan='7' style='padding:8px 10px;color:#64748b'>"
+                      f"+ {len(all_runs) - len(inline)} more — see the attached workbook.</td></tr>")
 
     month = _esc(_month_name(report["month"]))
     return f"""<div style="font-family:Arial,Helvetica,sans-serif;color:#1e293b;line-height:1.5">
@@ -184,8 +195,15 @@ def run_monthly_report(month: Optional[str] = None, force: bool = False) -> Dict
     # Atomic double-send guard: exactly one caller claims the month and sends, so an
     # at-least-once EventBridge retry (or a manual run overlapping the schedule) can't
     # email everyone twice. ``force`` bypasses it for a deliberate resend.
-    if not force and not db.claim_report_month(label, recips_csv):
-        return {"status": "skipped", "month": label, "reason": "already sent"}
+    if not force:
+        claimed = db.claim_report_month(label, recips_csv)
+        if claimed is None:   # DB error / report_log missing — NOT an idempotent skip
+            print("  [REPORT] ERROR: could not claim the month — DB error, or report_log "
+                  "missing (run sql/008_create_report_log.sql). Report NOT sent.")
+            return {"status": "error", "month": label,
+                    "detail": "claim failed (DB error or sql/008 not applied)"}
+        if not claimed:
+            return {"status": "skipped", "month": label, "reason": "already sent"}
 
     try:
         report = build_report(label)

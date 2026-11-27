@@ -77,18 +77,22 @@ def _deliver(message: EmailMessage, to: str, subject: str) -> bool:
                                   context=ssl.create_default_context()) as server:
                 if SMTP_USER:
                     server.login(SMTP_USER, SMTP_PASSWORD)
-                server.send_message(message)
+                refused = server.send_message(message)
         else:
             with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=_TIMEOUT) as server:
                 if SMTP_STARTTLS:
                     server.starttls(context=ssl.create_default_context())
                 if SMTP_USER:
                     server.login(SMTP_USER, SMTP_PASSWORD)
-                server.send_message(message)
+                refused = server.send_message(message)
     except Exception as exc:  # noqa: BLE001 — email must never break the caller
         print(f"  [EMAIL] send failed to {to}: {exc.__class__.__name__}: {exc}")
         return False
 
+    # send_message raises only if EVERY recipient is refused; a partial bounce comes
+    # back as a dict of the refused ones. Surface it so one bad address isn't silent.
+    if refused:
+        print(f"  [EMAIL] WARNING: '{subject}' refused for: {', '.join(refused)}")
     print(f"  [EMAIL] sent '{subject}' to {to}")
     return True
 

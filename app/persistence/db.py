@@ -572,19 +572,21 @@ def cost_runs(limit: Optional[int] = 200, start: Optional[str] = None,
 _REPORT_CLAIM_STALE_SECONDS = max(300, int(os.environ.get("REPORT_CLAIM_STALE_SECONDS", "3600")))
 
 
-def claim_report_month(month: str, recipients: str) -> bool:
+def claim_report_month(month: str, recipients: str) -> Optional[bool]:
     """
-    Two-phase lease claim for ``month`` ('YYYY-MM'). Returns True only to the one
-    caller that may now send; it then confirms with ``mark_report_sent`` or frees
-    the claim with ``release_report_month`` on failure.
+    Two-phase lease claim for ``month`` ('YYYY-MM'). Tri-state so a real failure is
+    never mistaken for an idempotent skip:
+      • True  — claimed; the caller may send (then ``mark_report_sent`` / ``release``).
+      • False — already sent, or a fresh claim is in flight: skip (not an error).
+      • None  — could not claim (unconfigured, or a DB error such as the report_log
+                table missing because sql/008 wasn't run): the caller must treat this
+                as a failure, not a silent skip.
 
-    Grantable when: no row yet; OR a prior claim never confirmed a send (sent_at
-    NULL) and has gone stale (sender crashed). NOT grantable when the month is
-    already sent, or a fresh claim is in flight — those get False (skip). Returns
-    False when unconfigured, so a DB-less run never sends unguarded.
+    Grantable when there's no row yet, OR a prior claim never confirmed a send
+    (sent_at NULL) and has gone stale (sender crashed).
     """
     if not is_configured():
-        return False
+        return None
     try:
         with _connection() as conn, conn.cursor() as cur:
             cur.execute(
@@ -597,8 +599,8 @@ def claim_report_month(month: str, recipients: str) -> bool:
                 (month, recipients, _REPORT_CLAIM_STALE_SECONDS))
             return (cur.rowcount or 0) == 1
     except Exception as exc:  # noqa: BLE001
-        print(f"  [DB] claim_report_month failed: {exc.__class__.__name__}")
-        return False
+        print(f"  [DB] claim_report_month failed: {exc.__class__.__name__}: {exc}")
+        return None
 
 
 def mark_report_sent(month: str) -> None:

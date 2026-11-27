@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 
 /** Per-day cost, stacked by resource. Hand-rolled CSS/flex bars (no chart lib) in
  *  the app's own tokens; brand gold is reserved for the Total, amber/rose for
@@ -38,7 +38,17 @@ function dayLabel(iso: string): string {
 }
 
 export function CostByDayChart({ data }: { data: CostDay[] }) {
-  const [hover, setHover] = useState<number | null>(null);
+  // Hovered bar + cursor position RELATIVE to the chart root. The tooltip is absolute
+  // within that (non-clipped, position:relative) root — not inside the overflow-x
+  // scroll area (which hid it), and not position:fixed (which a transform ancestor,
+  // e.g. framer-motion, would offset from the viewport).
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<{ i: number; left: number; top: number } | null>(null);
+
+  const onBar = (i: number) => (e: MouseEvent) => {
+    const w = wrapRef.current?.getBoundingClientRect();
+    if (w) setHover({ i, left: e.clientX - w.left, top: e.clientY - w.top });
+  };
   // Series toggled off via the legend. Clicking a legend item shows/hides that
   // resource; the bars, totals and gridlines all recompute from what's visible.
   const [hidden, setHidden] = useState<Set<CostResourceKey>>(new Set());
@@ -52,6 +62,7 @@ export function CostByDayChart({ data }: { data: CostDay[] }) {
     });
 
   const shown = COST_RESOURCES.filter((r) => !hidden.has(r.key));
+  const allHidden = shown.length === 0;
   const dayTotal = (d: CostDay) => shown.reduce((n, r) => n + (d[`${r.key}_usd`] || 0), 0);
 
   if (!data.length) {
@@ -66,9 +77,56 @@ export function CostByDayChart({ data }: { data: CostDay[] }) {
   const max = Math.max(...data.map(dayTotal), 0.0000001);
   // Four gridlines (incl. the top), labelled with dollar values.
   const ticks = [1, 0.75, 0.5, 0.25].map((f) => ({ f, value: max * f }));
+  const hoveredDay = hover ? data[hover.i] : null;
 
   return (
-    <div style={{ padding: "8px 4px 0" }}>
+    <div ref={wrapRef} style={{ padding: "8px 4px 0", position: "relative" }}>
+      {hover && hoveredDay && (
+        <div
+          role="tooltip"
+          style={{
+            position: "absolute",
+            left: hover.left + 14,
+            top: hover.top - 12,
+            transform: "translateY(-100%)",   // sit above the cursor
+            zIndex: 50,
+            background: "var(--surface-high)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
+            borderRadius: 8,
+            padding: "8px 10px",
+            fontSize: 11,
+            lineHeight: 1.5,
+            whiteSpace: "nowrap",
+            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.5)",
+            pointerEvents: "none",
+          }}
+        >
+          <div style={{ fontWeight: 800, color: "var(--foreground)", marginBottom: 4 }}>
+            {dayLabel(hoveredDay.day)} · {usd(dayTotal(hoveredDay))}
+          </div>
+          {shown.map((r) => (
+            <div key={r.key} style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span
+                style={{ width: 8, height: 8, borderRadius: 2, background: r.color,
+                         display: "inline-block" }}
+              />
+              <span style={{ color: "var(--muted)" }}>{r.label}</span>
+              <span style={{ marginLeft: "auto", color: "var(--foreground)", fontWeight: 700 }}>
+                {usd(hoveredDay[`${r.key}_usd`])}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+      {allHidden ? (
+        <div
+          className="sc-empty"
+          style={{ height: PLOT_HEIGHT, display: "flex", alignItems: "center", justifyContent: "center" }}
+        >
+          <span className="material-symbols-outlined">visibility_off</span>
+          No series selected — use the legend below to show a resource.
+        </div>
+      ) : (
       <div style={{ display: "flex", gap: 10 }}>
         {/* Y axis labels */}
         <div
@@ -125,12 +183,13 @@ export function CostByDayChart({ data }: { data: CostDay[] }) {
           >
             {data.map((d, i) => {
               const h = (v: number) => `${(v / max) * PLOT_HEIGHT}px`;
-              const active = hover === i;
+              const active = hover?.i === i;
               return (
                 <div
                   key={d.day}
-                  onMouseEnter={() => setHover(i)}
-                  onMouseLeave={() => setHover((h0) => (h0 === i ? null : h0))}
+                  onMouseEnter={onBar(i)}
+                  onMouseMove={onBar(i)}
+                  onMouseLeave={() => setHover((h0) => (h0?.i === i ? null : h0))}
                   style={{
                     flex: "1 0 24px",
                     minWidth: 24,
@@ -142,60 +201,7 @@ export function CostByDayChart({ data }: { data: CostDay[] }) {
                     cursor: "default",
                     position: "relative",
                   }}
-                  title={`${dayLabel(d.day)} — ${usd(d.total_usd)}`}
                 >
-                  {active && (
-                    <div
-                      role="tooltip"
-                      style={{
-                        position: "absolute",
-                        bottom: "calc(100% + 6px)",
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        zIndex: 5,
-                        background: "var(--surface-high)",
-                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                        borderRadius: 8,
-                        padding: "8px 10px",
-                        fontSize: 11,
-                        lineHeight: 1.5,
-                        whiteSpace: "nowrap",
-                        boxShadow: "0 8px 24px rgba(0, 0, 0, 0.5)",
-                        pointerEvents: "none",
-                      }}
-                    >
-                      <div style={{ fontWeight: 800, color: "var(--foreground)", marginBottom: 4 }}>
-                        {dayLabel(d.day)} · {usd(dayTotal(d))}
-                      </div>
-                      {shown.map((r) => (
-                        <div
-                          key={r.key}
-                          style={{ display: "flex", alignItems: "center", gap: 6 }}
-                        >
-                          <span
-                            style={{
-                              width: 8,
-                              height: 8,
-                              borderRadius: 2,
-                              background: r.color,
-                              display: "inline-block",
-                            }}
-                          />
-                          <span style={{ color: "var(--muted)" }}>{r.label}</span>
-                          <span
-                            style={{
-                              marginLeft: "auto",
-                              color: "var(--foreground)",
-                              fontWeight: 700,
-                            }}
-                          >
-                            {usd(d[`${r.key}_usd`])}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
                   {/* Stacked segments: LLM on top, Serper at the base. */}
                   {[...shown].reverse().map((r, idx, arr) => {
                     const value = d[`${r.key}_usd`] || 0;
@@ -243,6 +249,7 @@ export function CostByDayChart({ data }: { data: CostDay[] }) {
           </div>
         </div>
       </div>
+      )}
 
       {/* Legend — click an item to show/hide that series. */}
       <div
