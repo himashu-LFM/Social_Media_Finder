@@ -856,6 +856,31 @@ def history_runs(limit: int = 100,
 # Measured by the pipeline, priced at finalize. Gated by require_costs_access
 # (open to all signed-in users today; restrict later via COST_VIEW_ROLES).
 
+def _valid_month(month: Optional[str]) -> Optional[str]:
+    """Validate an optional 'YYYY-MM' label (month 01-12). 400 on a bad value; None
+    passes through (the report defaults to the previous month)."""
+    if not month:
+        return None
+    from datetime import datetime
+    try:
+        datetime.strptime(month, "%Y-%m")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="month must be YYYY-MM, e.g. 2026-11.")
+    return month
+
+
+def _valid_date(value: Optional[str], field: str) -> Optional[str]:
+    """Validate an optional 'YYYY-MM-DD' range bound. 400 on a bad value."""
+    if not value:
+        return None
+    from datetime import datetime
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"{field} must be YYYY-MM-DD.")
+    return value
+
+
 @app.get("/api/costs/runs")
 def costs_runs(limit: int = 200,
                user: Optional[Dict[str, Any]] = Depends(require_costs_access)) -> dict[str, Any]:
@@ -871,6 +896,8 @@ def costs_runs(limit: int = 200,
 @app.get("/api/costs/summary")
 def costs_summary(start: Optional[str] = None, end: Optional[str] = None,
                   user: Optional[Dict[str, Any]] = Depends(require_costs_access)) -> dict[str, Any]:
+    start = _valid_date(start, "start")
+    end = _valid_date(end, "end")
     return cost_backfill.merge_into_summary(db_service.aggregate_costs(start, end))
 
 
@@ -879,7 +906,7 @@ def costs_report_run(month: Optional[str] = None, force: bool = False,
                      user: Optional[Dict[str, Any]] = Depends(require_report_trigger)) -> dict[str, Any]:
     """Build and email the monthly cost report on demand (for testing). ``month``
     is YYYY-MM (default: previous month); ``force`` resends even if already sent."""
-    return monthly_report.run_monthly_report(month=month, force=force)
+    return monthly_report.run_monthly_report(month=_valid_month(month), force=force)
 
 
 @app.get("/api/health")

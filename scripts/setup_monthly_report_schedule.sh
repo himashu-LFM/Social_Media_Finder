@@ -15,16 +15,21 @@ set -euo pipefail
 
 # ── Fill these in ────────────────────────────────────────────────────────────
 REGION="${AWS_REGION:-us-east-1}"
-CLUSTER_ARN="<arn:aws:ecs:us-east-1:768132174873:cluster/default>"
+CLUSTER_ARN="<arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/default>"
 TASK_DEF_ARN="<arn:aws:ecs:...:task-definition/social-media-finder:NN>"  # the API task def
 CONTAINER_NAME="<container name in that task def>"
 SUBNETS='["<subnet-aaa>","<subnet-bbb>"]'
 SECURITY_GROUPS='["<sg-xxx>"]'
 # Role EventBridge assumes to call ecs:RunTask + iam:PassRole on the task roles:
-EVENTBRIDGE_ECS_ROLE_ARN="<arn:aws:iam::768132174873:role/eventbridge-ecs-runtask>"
+EVENTBRIDGE_ECS_ROLE_ARN="<arn:aws:iam::<ACCOUNT_ID>:role/eventbridge-ecs-runtask>"
 
 RULE_NAME="smf-monthly-cost-report"
-SCHEDULE="cron(0 8 1 * ? *)"   # 08:00 UTC on the 1st of every month
+# 08:00 UTC on the 1st, 2nd AND 3rd. EventBridge does NOT retry an ECS task that
+# exits non-zero, so a single SMTP/DB blip on the 1st would mean no report that
+# month. The report's claim (report_log) is idempotent: the first success marks
+# the month sent and the later days skip, so firing three days running gives a
+# free retry with no risk of a duplicate email.
+SCHEDULE="cron(0 8 1-3 * ? *)"
 # ─────────────────────────────────────────────────────────────────────────────
 
 if [[ "${CLUSTER_ARN}" == "<"* || "${TASK_DEF_ARN}" == "<"* ]]; then

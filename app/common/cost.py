@@ -52,12 +52,24 @@ def _llm_price(model: str) -> tuple[float, float]:
             _env_float("LLM_PRICE_DEFAULT_OUTPUT_PER_1K", 0.075))
 
 
+def _ig_actor_id() -> str:
+    """The IG bio actor's id, for picking the IG rate: the id of the actor that
+    ACTUALLY runs (``apify.APIFY_INSTAGRAM_ACTOR_ID``). Using that one value — rather
+    than a second ``APIFY_IG_ACTOR_ID`` that has to be kept in sync — means the IG
+    rate applies however the id is spelled, with nothing to drift out of step. Lazy
+    import: apify.py imports this module, so a top-level import would cycle."""
+    try:
+        from app.discovery.apify import APIFY_INSTAGRAM_ACTOR_ID
+        return (APIFY_INSTAGRAM_ACTOR_ID or "").strip()
+    except Exception:  # noqa: BLE001 — pricing must never break a run
+        return ""
+
+
 def _apify_price(actor_id: str) -> float:
     """$/result for an actor, chosen by id. Main actor is the default for anything
     unrecognised so a new/renamed actor still prices at the main rate, not zero."""
-    ig = os.environ.get(
-        "APIFY_IG_ACTOR_ID", "data-slayer/instagram-user-info-scraper-cookieless").strip()
-    if actor_id and actor_id == ig:
+    ig = _ig_actor_id()
+    if actor_id and ig and actor_id == ig:
         return _env_float("APIFY_USD_PER_RESULT_IG", 0.0015)
     return _env_float("APIFY_USD_PER_RESULT_MAIN", 0.002)
 

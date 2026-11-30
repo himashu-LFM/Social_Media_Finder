@@ -17,12 +17,12 @@ def test_month_window():
 
 
 def _stub_db(monkeypatch, runs=None, run_count=0):
-    monkeypatch.setattr(mr.db, "aggregate_costs", lambda s, e: {
+    monkeypatch.setattr(mr.db, "aggregate_costs", lambda s, e, strict=False: {
         "totals": {"serper_usd": 1.0, "apify_usd": 0.0, "llm_usd": 0.5,
                    "run_count": run_count},
         "by_day": [], "by_resource": {}})
     monkeypatch.setattr(mr.db, "cost_runs",
-                        lambda limit=1000, start=None, end=None: list(runs or []))
+                        lambda limit=1000, start=None, end=None, strict=False: list(runs or []))
 
 
 def test_build_report_combines_tracked_and_backfill(monkeypatch):
@@ -145,6 +145,39 @@ def test_run_errors_when_claim_fails(monkeypatch):
     monkeypatch.setattr(mr.db, "claim_report_month", lambda m, r: None)
     res = mr.run_monthly_report("2026-11")
     assert res["status"] == "error"
+
+
+def test_report_fails_loudly_on_db_error(monkeypatch):
+    # #1: a DB read error in the report path must NOT send a wrong/backfill-only
+    # report and mark the month sent — it releases the claim and reports send_failed.
+    monkeypatch.setenv("COST_REPORT_RECIPIENTS", "a@x.com")
+    monkeypatch.setattr(mr.db, "claim_report_month", lambda m, r: True)
+
+    def _boom(*a, **k):
+        raise RuntimeError("DB down")
+
+    monkeypatch.setattr(mr.db, "aggregate_costs", _boom)
+    emailed = {}
+    monkeypatch.setattr(mr.emailer, "send_report",
+                        lambda *a, **k: emailed.update(x=True) or True)
+    released = {}
+    monkeypatch.setattr(mr.db, "release_report_month", lambda m: released.update(month=m))
+    res = mr.run_monthly_report("2026-11")
+    assert res["status"] == "send_failed"
+    assert released["month"] == "2026-11"   # claim freed so a later run can retry
+    assert "x" not in emailed               # nothing was emailed
+
+
+def test_invalid_month_is_rejected(monkeypatch):
+    # #6: a malformed month must error out before claiming — never build invalid
+    # date bounds and quietly email a $0 report.
+    monkeypatch.setenv("COST_REPORT_RECIPIENTS", "a@x.com")
+
+    def _boom(*a, **k):
+        raise AssertionError("must not claim/send on an invalid month")
+
+    monkeypatch.setattr(mr.db, "claim_report_month", _boom)
+    assert mr.run_monthly_report("2026-13")["status"] == "error"
 
 
 def test_recipients_split_on_comma_and_semicolon(monkeypatch):

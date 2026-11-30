@@ -76,15 +76,19 @@ def _xlsx_safe(s: Any) -> str:
 
 
 def build_report(label: str) -> Dict[str, Any]:
-    """Combine tracked runs and windowed backfill for the month into one summary."""
+    """Combine tracked runs and windowed backfill for the month into one summary.
+
+    Reads the DB in ``strict`` mode: a failed query raises here (rather than
+    returning zeros), so run_monthly_report treats it as a send failure — it would
+    otherwise email a wrong, backfill-only total and mark the month as sent."""
     start, end = _month_window(label)
-    agg = db.aggregate_costs(start, end)
+    agg = db.aggregate_costs(start, end, strict=True)
     bf = cost_backfill.window_summary(start, end)
     t = agg["totals"]
     totals = {r: round((t.get(f"{r}_usd") or 0) + bf[f"{r}_usd"], 6)
               for r in ("serper", "apify", "llm")}
     totals["total"] = round(sum(totals.values()), 6)
-    runs = db.cost_runs(limit=None, start=start, end=end) + bf["rows"]
+    runs = db.cost_runs(limit=None, start=start, end=end, strict=True) + bf["rows"]
     runs.sort(key=lambda r: r.get("created_at") or "", reverse=True)
     return {"month": label, "start": start, "end": end, "totals": totals,
             "runs": runs, "tracked_run_count": int(t.get("run_count") or 0)}
@@ -184,6 +188,14 @@ def run_monthly_report(month: Optional[str] = None, force: bool = False) -> Dict
     """Build and email the report for ``month`` ('YYYY-MM'), or the previous month.
     Idempotent per month unless ``force``. Returns a status dict; never raises."""
     label = month or previous_month()
+
+    # Reject a malformed month early (e.g. '2026-13') so a typo can't build invalid
+    # date bounds and quietly send a $0 report. The default path is always valid.
+    try:
+        datetime.strptime(label, "%Y-%m")
+    except ValueError:
+        print(f"  [REPORT] ERROR: invalid month {label!r} — expected YYYY-MM. Report NOT sent.")
+        return {"status": "error", "month": label, "detail": "invalid month (expected YYYY-MM)"}
 
     recipients = _recipients()
     if not recipients:

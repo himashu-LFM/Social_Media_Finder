@@ -25,7 +25,9 @@ def _prices(monkeypatch):
     monkeypatch.setenv("LLM_PRICE_GPT_4O_MINI_OUTPUT_PER_1K", "0.00060")
     monkeypatch.setenv("APIFY_USD_PER_RESULT_MAIN", "0.002")
     monkeypatch.setenv("APIFY_USD_PER_RESULT_IG", "0.0015")
-    monkeypatch.setenv("APIFY_IG_ACTOR_ID", "data-slayer/ig")
+    # The IG rate keys off the actor that actually runs (apify.APIFY_INSTAGRAM_ACTOR_ID).
+    import app.discovery.apify as apify_mod
+    monkeypatch.setattr(apify_mod, "APIFY_INSTAGRAM_ACTOR_ID", "data-slayer/ig", raising=False)
 
 
 def test_records_noop_without_active_run():
@@ -87,6 +89,28 @@ def test_snapshot_prices_each_resource(_prices):
         assert snap["apify"]["estimate"] is True
         assert snap["apify"]["by_actor"]["data-slayer/ig"]["usd_per_result"] == 0.0015
         assert snap["total_usd"] == pytest.approx(0.01 + 0.0027 + 0.016)
+    finally:
+        cost.clear(job_id)
+
+
+def test_ig_priced_by_running_actor_id(monkeypatch):
+    """#5: IG results price at the IG rate using the id of the actor that actually
+    runs (apify.APIFY_INSTAGRAM_ACTOR_ID) — not a separate env var that must be kept
+    in sync. Without the fix this fell through to the main rate."""
+    monkeypatch.setenv("APIFY_USD_PER_RESULT_MAIN", "0.002")
+    monkeypatch.setenv("APIFY_USD_PER_RESULT_IG", "0.0015")
+    import app.discovery.apify as apify_mod
+    monkeypatch.setattr(apify_mod, "APIFY_INSTAGRAM_ACTOR_ID",
+                        "data-slayer~instagram-user-info-scraper-cookieless", raising=False)
+
+    job_id = "job-ig-price"
+    cost.start_run(job_id)
+    try:
+        cost.record_apify("data-slayer~instagram-user-info-scraper-cookieless", results=4)
+        cost.record_apify("tri_angle/social-media-finder", results=5)
+        by = cost.snapshot(job_id)["apify"]["by_actor"]
+        assert by["data-slayer~instagram-user-info-scraper-cookieless"]["usd_per_result"] == 0.0015
+        assert by["tri_angle/social-media-finder"]["usd_per_result"] == 0.002
     finally:
         cost.clear(job_id)
 

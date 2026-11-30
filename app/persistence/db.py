@@ -464,10 +464,12 @@ def list_runs(limit: int = 100) -> List[dict]:
 
 
 def aggregate_costs(start: Optional[str] = None,
-                    end: Optional[str] = None) -> Dict[str, Any]:
+                    end: Optional[str] = None, strict: bool = False) -> Dict[str, Any]:
     """Cost totals and a per-day, per-resource series, from stored cost_summary /
     total_cost_usd. ``start``/``end`` optional ISO bounds (inclusive/exclusive).
-    Returns an all-zero structure (never raises) when unconfigured or on error."""
+    Returns an all-zero structure (never raises) when unconfigured or on error —
+    except with ``strict=True``, which re-raises a DB error so the monthly report
+    treats a failed read as a send failure instead of emailing a wrong total."""
     empty = {"totals": {"total_usd": 0.0, "serper_usd": 0.0, "apify_usd": 0.0,
                         "llm_usd": 0.0, "run_count": 0},
              "by_day": [],
@@ -506,6 +508,8 @@ def aggregate_costs(start: Optional[str] = None,
             by_day = [_jsonable(dict(r)) for r in cur.fetchall()]
     except Exception as exc:  # noqa: BLE001 — never block a dashboard on the DB
         print(f"  [DB] aggregate_costs failed: {exc.__class__.__name__}: {exc}")
+        if strict:
+            raise
         return empty
 
     def _f(v: Any) -> float:
@@ -528,11 +532,12 @@ def aggregate_costs(start: Optional[str] = None,
 
 
 def cost_runs(limit: Optional[int] = 200, start: Optional[str] = None,
-              end: Optional[str] = None) -> List[dict]:
+              end: Optional[str] = None, strict: bool = False) -> List[dict]:
     """Per-run cost rows (newest first) for runs that recorded a cost, with the
     per-resource split from cost_summary and ``name_count``. Optional ``start``/
     ``end`` ISO bounds scope it to a window; ``limit=None`` returns all (the report
-    passes None so the table always sums to the total)."""
+    passes None so the table always sums to the total). ``strict=True`` re-raises a
+    DB error (the report path) instead of returning [] and looking like an empty month."""
     if not is_configured():
         return []
     clauses = ["j.cost_summary IS NOT NULL"]
@@ -564,6 +569,8 @@ def cost_runs(limit: Optional[int] = 200, start: Optional[str] = None,
             return [_jsonable(dict(r)) for r in cur.fetchall()]
     except Exception as exc:  # noqa: BLE001
         print(f"  [DB] cost_runs failed: {exc.__class__.__name__}: {exc}")
+        if strict:
+            raise
         return []
 
 
