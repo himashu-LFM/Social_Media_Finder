@@ -1,5 +1,5 @@
 {
-  "note": "November 2026 figures read from the vendors' own dashboards before in-tool tracking began. Serper credits are exact (priced at the $50 plan, $0.001/credit); LLM is from the OpenAI billing dashboard (daily values approximate); Apify billing gives cumulative actor totals; the Nov 1-25 portion ($18.87) has no daily split and lives under\"monthly\" below, while Nov 26 ($1.99 = through-26 minus through-25) is attributed to that day. These did not flow through the pipeline, so they have no per-run attribution. Remove this file or empty \"days\" to drop the backfill.",
+  "note": "November 2026 figures read from the vendors' own dashboards before in-tool tracking began. Serper credits are exact (priced at the $50 plan, $0.001/credit); LLM is from the OpenAI billing dashboard (daily values approximate); Apify billing gives cumulative actor totals; the Nov 1-25 portion ($18.87) has no daily split and lives under\"monthly\" below, while Nov 26 ($3.08 = cumulative through-26 $21.95 minus through-25 $18.87) is attributed to that day. These did not flow through the pipeline, so they have no per-run attribution. Remove this file or empty \"days\" to drop the backfill.",
   "monthly": {
     "apify": {
       "month": "2026-11",
@@ -23,6 +23,6 @@
     { "day": "2026-11-20", "serper_credits": 2962,  "serper_usd": 2.962,  "llm_usd": 0.67, "apify_usd": 0.0 },
     { "day": "2026-11-23", "serper_credits": 5660,  "serper_usd": 5.660,  "llm_usd": 0.82, "apify_usd": 0.0 },
     { "day": "2026-11-25", "serper_credits": 1113,  "serper_usd": 1.113,  "llm_usd": 0.09, "apify_usd": 0.0 },
-    { "day": "2026-11-26", "serper_credits": 5648,  "serper_usd": 5.648,  "llm_usd": 0.36, "apify_usd": 1.99 }
+    { "day": "2026-11-26", "serper_credits": 7678,  "serper_usd": 7.678,  "llm_usd": 0.56, "apify_usd": 3.08 }
   ]
 }
