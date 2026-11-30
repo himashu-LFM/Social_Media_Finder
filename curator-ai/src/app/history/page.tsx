@@ -43,6 +43,28 @@ function timeAgo(iso: string): string {
   return `${Math.round(h / 24)}d ago`;
 }
 
+/** Actual calendar date — shown as the primary label so an old run is easy to
+ *  place (and to line up with the dates on the Costs page) rather than counting
+ *  back "N days ago". Matches the Costs date format (e.g. "Nov 16, 2026"). */
+function fmtDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+function WhenCell({ iso }: { iso: string }) {
+  return (
+    <td className="when" title={iso}>
+      <span style={{ display: "block", fontWeight: 600, whiteSpace: "nowrap" }}>
+        {fmtDate(iso)}
+      </span>
+      <span style={{ display: "block", fontSize: 10, color: "var(--muted)" }}>
+        {timeAgo(iso)}
+      </span>
+    </td>
+  );
+}
+
 function fmtBytes(n: number | null): string {
   if (!n) return "—";
   if (n < 1024) return `${n} B`;
@@ -215,14 +237,12 @@ export default function HistoryPage() {
                 <tbody>
                   {visibleRuns.map((r) => (
                     <tr key={r.id}>
-                      <td className="when" title={r.created_at}>
-                        {timeAgo(r.created_at)}
-                      </td>
+                      <WhenCell iso={r.created_at} />
                       <td className="trunc">{r.source_filename || "Names entered manually"}</td>
                       <td className="num">{r.row_count}</td>
                       <td>
                         <span className={`sc-status ${runTone(r.status)}`}>{r.status}</span>
-                        {r.error && (
+                        {r.status === "failed" && r.error && (
                           <span
                             style={{ marginLeft: 6, fontSize: 10, color: "#fb7185" }}
                             title={r.error}
@@ -272,9 +292,7 @@ export default function HistoryPage() {
                 <tbody>
                   {visibleUploads.map((u) => (
                     <tr key={u.id}>
-                      <td className="when" title={u.created_at}>
-                        {timeAgo(u.created_at)}
-                      </td>
+                      <WhenCell iso={u.created_at} />
                       <td className="trunc" style={{ fontWeight: 600 }}>
                         {u.filename}
                       </td>

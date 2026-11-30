@@ -45,6 +45,7 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from app.common.retry import request_with_retry
+from app.common import cost
 
 # ── Primary LLM: Anthropic (Claude) ──
 # Read the user's env spelling (ANTROPIC_API_KEY) first, then the correct one.
@@ -677,7 +678,14 @@ def _call_anthropic(system_msg: str, user_msg: str) -> dict:
     }
     response = request_with_retry("POST", _ANTHROPIC_URL, headers=headers, json=body, timeout=60)
     response.raise_for_status()
-    blocks = response.json().get("content", []) or []
+    payload = response.json()
+    # Cost: token usage from the final successful response (counted once).
+    usage = payload.get("usage") or {}
+    cost.record_llm(ANTHROPIC_MODEL,
+                    usage.get("input_tokens", 0),
+                    usage.get("output_tokens", 0),
+                    provider="anthropic")
+    blocks = payload.get("content", []) or []
     content = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
     return _extract_json_obj(content)
 
@@ -699,7 +707,15 @@ def _call_openai(system_msg: str, user_msg: str) -> dict:
     }
     response = request_with_retry("POST", _OPENAI_URL, headers=headers, json=body, timeout=60)
     response.raise_for_status()
-    content = response.json()["choices"][0]["message"]["content"]
+    payload = response.json()
+    # Cost: token usage from the final successful response (only the provider that
+    # answered is counted — Anthropic raises before its record line on fallback).
+    usage = payload.get("usage") or {}
+    cost.record_llm(OPENAI_CHAT_MODEL,
+                    usage.get("prompt_tokens", 0),
+                    usage.get("completion_tokens", 0),
+                    provider="openai")
+    content = payload["choices"][0]["message"]["content"]
     return _extract_json_obj(content)
 
 

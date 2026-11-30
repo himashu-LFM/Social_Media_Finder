@@ -37,7 +37,9 @@ from __future__ import annotations
 
 import os
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import as_completed
+
+from app.common.concurrency import CtxThreadPoolExecutor
 from dataclasses import replace
 from typing import Any, Callable, Dict, List, Optional
 from urllib.parse import urlparse
@@ -1810,7 +1812,7 @@ def _row_serper_phase(
     if not pending:
         return results
     workers = min(_MAX_PLATFORM_WORKERS, len(pending))
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
+    with CtxThreadPoolExecutor(max_workers=max(1, workers)) as executor:
         for platform, result in executor.map(_task, pending):
             results[platform] = result
 
@@ -1846,7 +1848,7 @@ def _row_apify_phase(
         return platform, result
 
     workers = min(_MAX_PLATFORM_WORKERS, len(failing))
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
+    with CtxThreadPoolExecutor(max_workers=max(1, workers)) as executor:
         for platform, result in executor.map(_task, failing):
             final[platform] = result
     return final
@@ -1967,7 +1969,7 @@ def _corroborate_row(
             return platform, res
         return platform, results[platform]
 
-    with ThreadPoolExecutor(max_workers=min(_MAX_PLATFORM_WORKERS, len(rescue))) as executor:
+    with CtxThreadPoolExecutor(max_workers=min(_MAX_PLATFORM_WORKERS, len(rescue))) as executor:
         for platform, result in executor.map(_task, rescue):
             final[platform] = result
     return final
@@ -2365,7 +2367,7 @@ def run_pipeline_on_dataframe(
 
     workers = max(1, min(PIPELINE_ROW_WORKERS, total or 1))
     phase_a: List[dict] = []
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with CtxThreadPoolExecutor(max_workers=workers) as pool:
         for res in pool.map(_phase_a, rows):
             phase_a.append(res)
             # Write this row's PROVISIONAL (Serper-only) result into the frame as
@@ -2433,7 +2435,7 @@ def run_pipeline_on_dataframe(
         return r["row_label"], r["idx"], out
 
     done = 0
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with CtxThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(_phase_b, r) for r in phase_a]
         for future in as_completed(futures):
             row_label, idx, out = future.result()
