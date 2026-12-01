@@ -25,6 +25,8 @@ type Summary = {
   by_day: CostDay[];
   by_resource: { serper: number; apify: number; llm: number };
   monthly_apify?: MonthlyApify | null;
+  // Per-day count of brands that actually ran (the "Total Search Volume" card).
+  search_volume_by_day?: { day: string; brands: number }[];
 };
 
 type CostRun = {
@@ -237,6 +239,16 @@ export default function CostsPage() {
     };
   }, [days, visibleRuns, coversMonth, monthly]);
 
+  // Total Search Volume: brands that genuinely ran, summed over the selected range
+  // (same inRange filter the cost cards use, so it tracks the date picker).
+  const searchVolume = useMemo(
+    () =>
+      (summary?.search_volume_by_day ?? [])
+        .filter((d) => inRange(d.day))
+        .reduce((n, d) => n + (Number(d.brands) || 0), 0),
+    [summary, effFrom, effTo],
+  );
+
   const hasBackfill = runs.some((r) => r.backfill);
   const rangeLabel =
     effFrom || effTo
@@ -332,6 +344,16 @@ export default function CostsPage() {
               </span>
             </span>
           ))}
+          <span className="sc-stat">
+            <span className="sc-stat-label">
+              <span className="material-symbols-outlined">inventory_2</span>
+              Total Search Volume
+            </span>
+            <span className="sc-stat-value">
+              <span className="sc-stat-n">{searchVolume.toLocaleString()}</span>
+              <span className="sc-stat-pct">brands</span>
+            </span>
+          </span>
         </section>
 
         {coversMonth && monthly && (

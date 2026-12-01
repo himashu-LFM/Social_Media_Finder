@@ -78,7 +78,7 @@ def test_persist_partial_throttles_row_bound_writes(monkeypatch):
 
     writes = {"n": 0}
     monkeypatch.setattr(main.db_service, "save_job_rows",
-                        lambda jid, rows: writes.__setitem__("n", writes["n"] + 1))
+                        lambda jid, rows, executed=None: writes.__setitem__("n", writes["n"] + 1))
     monkeypatch.setattr(main, "_frame_to_rows", lambda df: [{"r": 1}])
 
     jid = "throttle-test-job"
@@ -92,6 +92,26 @@ def test_persist_partial_throttles_row_bound_writes(monkeypatch):
         # A forced call always writes, regardless of the throttle.
         main._persist_partial(jid, object(), force=True)
         assert writes["n"] == 3
+    finally:
+        main._checkpoint_state.pop(jid, None)
+
+
+def test_persist_partial_skips_the_write_when_serialisation_fails(monkeypatch):
+    """A serialisation failure (``_frame_to_rows`` -> None) must NOT persist, so a
+    good checkpoint's rows and executed_brands are never overwritten with empty/0."""
+    from app import main
+
+    writes = {"n": 0}
+    monkeypatch.setattr(main.db_service, "save_job_rows",
+                        lambda jid, rows, executed=None: writes.__setitem__("n", writes["n"] + 1))
+    monkeypatch.setattr(main, "_frame_to_rows", lambda df: None)
+
+    jid = "serialise-fail-job"
+    main._checkpoint_state[jid] = {"t": main.time.time() + 1e9, "c": 0.0}
+    try:
+        # Even a FORCED checkpoint must not write when there are no rows to persist.
+        main._persist_partial(jid, object(), force=True)
+        assert writes["n"] == 0
     finally:
         main._checkpoint_state.pop(jid, None)
 
@@ -113,12 +133,15 @@ def test_save_job_rows_issues_a_rows_only_update(monkeypatch):
     monkeypatch.setattr(db_service, "_connection", lambda: _Conn())
 
     rows = [{"Talent": "Alpha"}]
-    db_service.save_job_rows("job-123", rows)
+    db_service.save_job_rows("job-123", rows, 7)
 
     assert len(sink) == 1
     sql, params = sink[0]
     assert "UPDATE job SET rows" in sql
-    assert params == (json.dumps(rows), "job-123")
+    # Checkpoint now also carries the executed-brand count (for the dashboard's
+    # Total Search Volume card); the id stays the last bound parameter.
+    assert "executed_brands" in sql
+    assert params == (json.dumps(rows), 7, "job-123")
 
 
 def test_save_job_rows_is_a_noop_without_a_database(monkeypatch):

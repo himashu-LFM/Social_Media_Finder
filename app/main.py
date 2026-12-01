@@ -136,6 +136,8 @@ def _finalize_job(job_id: str, out_path: str, serper_path: Optional[str],
             # because the exported .xlsx is now the client's brand-report format,
             # which cannot be mapped back to the results schema.
             job["result_rows"] = rows
+            # Final authoritative executed-brand count (persisted by save_job below).
+            job["executed_brands"] = _count_executed(rows)
         for entry in job["names"]:
             entry["status"] = "done"
             entry["current_platform"] = None
@@ -341,15 +343,33 @@ def _persist_outputs(final_df: Any) -> tuple[str, Optional[str], Optional[str]]:
     return out_path, serper_path, compact_path
 
 
-def _frame_to_rows(df: Any) -> List[dict]:
-    """Result frame -> JSON-safe rows, so results survive without the .xlsx."""
+def _frame_to_rows(df: Any) -> Optional[List[dict]]:
+    """Result frame -> JSON-safe rows. ``None`` (not ``[]``) on failure, so a
+    caller keeps the last good state instead of clobbering it with an empty write."""
     try:
         export = df.reindex(columns=testing.excel_service.ordered_columns())
         return [{str(c): _cell_json(row[c]) for c in export.columns}
                 for _, row in export.iterrows()]
     except Exception as exc:  # noqa: BLE001 — persistence is best-effort
         print(f"[api_server] could not serialise rows: {exc.__class__.__name__}")
-        return []
+        return None
+
+
+def _count_executed(rows: Optional[List[dict]]) -> Optional[int]:
+    """Brands that genuinely ran (the "Total Search Volume" count): rows with any
+    "<Platform> Status" past the "Not Checked" seed. So a stalled/cancelled run
+    counts only its processed rows. ``None`` in -> ``None`` out (don't overwrite)."""
+    if rows is None:
+        return None
+    # Seed value single-sourced from the pipeline so the predicate can't drift.
+    not_run = {"", testing.STATUS_STOPPED}
+    n = 0
+    for row in rows:
+        for key, value in row.items():
+            if str(key).endswith(" Status") and str(value).strip() not in not_run:
+                n += 1
+                break
+    return n
 
 
 def _persist_partial(job_id: str, df: Any, force: bool = False) -> None:
@@ -370,7 +390,10 @@ def _persist_partial(job_id: str, df: Any, force: bool = False) -> None:
         if not due:
             return
         st["t"], st["c"] = now, 0.0
-    db_service.save_job_rows(job_id, _frame_to_rows(df))
+    rows = _frame_to_rows(df)
+    if rows is None:
+        return  # serialisation failed — don't overwrite a good checkpoint with empty/0
+    db_service.save_job_rows(job_id, rows, _count_executed(rows))
 
 
 def _clear_checkpoint_state(job_id: str) -> None:
@@ -898,7 +921,11 @@ def costs_summary(start: Optional[str] = None, end: Optional[str] = None,
                   user: Optional[Dict[str, Any]] = Depends(require_costs_access)) -> dict[str, Any]:
     start = _valid_date(start, "start")
     end = _valid_date(end, "end")
-    return cost_backfill.merge_into_summary(db_service.aggregate_costs(start, end))
+    summary = cost_backfill.merge_into_summary(db_service.aggregate_costs(start, end))
+    # Per-day executed-brand volume for the "Total Search Volume" card; the client
+    # filters it by the same date range and sums.
+    summary["search_volume_by_day"] = db_service.executed_brands_by_day()
+    return summary
 
 
 @app.post("/api/costs/report/run")
