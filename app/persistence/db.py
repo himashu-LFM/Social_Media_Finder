@@ -230,9 +230,9 @@ def save_job(job_id: str, job: Dict[str, Any], rows: Optional[List[dict]] = None
                 INSERT INTO job (id, status, source_filename, names, rows,
                                  output_path, serper_output_path, error,
                                  started_at, finished_at, duration_seconds,
-                                 cost_summary, total_cost_usd)
+                                 cost_summary, total_cost_usd, executed_brands)
                 VALUES (%s, %s, %s, %s::jsonb, %s::jsonb, %s, %s, %s, %s, %s, %s,
-                        %s::jsonb, %s)
+                        %s::jsonb, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET
                     status             = EXCLUDED.status,
                     source_filename    = COALESCE(EXCLUDED.source_filename, job.source_filename),
@@ -250,7 +250,9 @@ def save_job(job_id: str, job: Dict[str, Any], rows: Optional[List[dict]] = None
                                             ELSE COALESCE(EXCLUDED.error, job.error)
                                          END,
                     cost_summary       = COALESCE(EXCLUDED.cost_summary, job.cost_summary),
-                    total_cost_usd     = COALESCE(EXCLUDED.total_cost_usd, job.total_cost_usd)
+                    total_cost_usd     = COALESCE(EXCLUDED.total_cost_usd, job.total_cost_usd),
+                    -- Keep a checkpoint's count when this write carries none (failure path).
+                    executed_brands    = COALESCE(EXCLUDED.executed_brands, job.executed_brands)
                 """,
                 (job_id, job.get("status", "queued"), job.get("source_filename"),
                  json.dumps(job.get("names", [])),
@@ -258,29 +260,26 @@ def save_job(job_id: str, job: Dict[str, Any], rows: Optional[List[dict]] = None
                  job.get("output_path"), job.get("serper_output_path"), job.get("error"),
                  job.get("started_at"), job.get("finished_at"), job.get("duration_seconds"),
                  json.dumps(job["cost_summary"]) if job.get("cost_summary") is not None else None,
-                 job.get("total_cost_usd")),
+                 job.get("total_cost_usd"), job.get("executed_brands")),
             )
     except Exception as exc:  # noqa: BLE001
         print(f"  [DB] save_job({job_id[:8]}…) failed: {exc.__class__.__name__}: {exc}")
 
 
-def save_job_rows(job_id: str, rows: List[dict]) -> None:
-    """Persist ONLY the result rows mid-run (an incremental checkpoint).
-
-    Lighter than ``save_job``: it touches just the ``rows`` column, so a long run
-    can save partial progress without rewriting the whole job record on every
-    tick. The job row already exists (the run writes a ``running`` lifecycle row
-    before any checkpoint), so a plain UPDATE is enough; if it somehow doesn't,
-    the UPDATE matches nothing and the next lifecycle ``save_job`` inserts it.
-    Never raises — persistence is best-effort.
-    """
+def save_job_rows(job_id: str, rows: List[dict],
+                  executed_brands: Optional[int] = None) -> None:
+    """Persist the result rows mid-run (an incremental checkpoint): a rows-only
+    UPDATE that also stores ``executed_brands`` (see ``_count_executed`` in main),
+    so a crashed run keeps its last count. ``None`` leaves it untouched (COALESCE).
+    Never raises — persistence is best-effort."""
     if not is_configured():
         return
     try:
         with _connection() as conn, conn.cursor() as cur:
             cur.execute(
-                "UPDATE job SET rows = %s::jsonb WHERE id = %s",
-                (json.dumps(rows), job_id),
+                "UPDATE job SET rows = %s::jsonb, "
+                "executed_brands = COALESCE(%s, executed_brands) WHERE id = %s",
+                (json.dumps(rows), executed_brands, job_id),
             )
     except Exception as exc:  # noqa: BLE001
         print(f"  [DB] save_job_rows({job_id[:8]}…) failed: {exc.__class__.__name__}")
@@ -320,11 +319,11 @@ def load_job_rows(job_id: str) -> Optional[List[dict]]:
 
 def missing_job_columns() -> List[str]:
     """
-    Cost/heartbeat columns (migrations 006/007) absent from the ``job`` table — so
-    the startup check can warn when code deployed before the migrations instead of
-    silently persisting nothing. Returns [] when unconfigured.
+    Cost/heartbeat/executed-brand columns (migrations 006/007/009) absent from the
+    ``job`` table — so the startup check can warn when code deployed before the
+    migrations instead of silently persisting nothing. Returns [] when unconfigured.
     """
-    required = ["cost_summary", "total_cost_usd", "heartbeat_at"]
+    required = ["cost_summary", "total_cost_usd", "heartbeat_at", "executed_brands"]
     if not is_configured():
         return []
     try:
@@ -431,6 +430,28 @@ def list_uploads(limit: int = 100) -> List[dict]:
             return [_jsonable(dict(r)) for r in cur.fetchall()]
     except Exception as exc:  # noqa: BLE001
         print(f"  [DB] list_uploads failed: {exc.__class__.__name__}")
+        return []
+
+
+def executed_brands_by_day() -> List[dict]:
+    """Per-day executed-brand totals for the "Total Search Volume" card. Reads the
+    precomputed ``executed_brands`` column (never re-scans ``rows``), keyed by UTC
+    day to match the cost ``by_day`` buckets. Best-effort: ``[]`` on error."""
+    if not is_configured():
+        return []
+    try:
+        with _connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                """
+                SELECT (created_at AT TIME ZONE 'UTC')::date AS day,
+                       COALESCE(SUM(executed_brands), 0)     AS brands
+                FROM job
+                WHERE executed_brands IS NOT NULL
+                GROUP BY day ORDER BY day
+                """)
+            return [_jsonable(dict(r)) for r in cur.fetchall()]
+    except Exception as exc:  # noqa: BLE001 — never block a dashboard on the DB
+        print(f"  [DB] executed_brands_by_day failed: {exc.__class__.__name__}")
         return []
 
 
