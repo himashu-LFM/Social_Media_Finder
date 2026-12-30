@@ -1,7 +1,4 @@
-"""
-Two ways a wrong account used to be Verified: the client's YouTube link belongs to someone
-else and the model accepts it, and an account shares a handle with another one.
-"""
+"""Guards against a wrong client YouTube link and against shared handles."""
 import pytest
 
 from app.common.names import shares_a_name
@@ -113,8 +110,6 @@ def test_another_topic_alone_is_no_ground_to_doubt_the_account(monkeypatch):
 
 
 def test_without_a_confirmed_account_nothing_is_asked(monkeypatch):
-    """Ohnoitsdapopo: "Internet Personality" in the record does not contradict a police
-    officer's bio, so the record alone is no ground to doubt the account."""
     monkeypatch.setattr(vs, "is_configured", lambda: True)
     monkeypatch.setattr(vs, "_call_llm", lambda *a: pytest.fail("must not be asked"))
     assert owner_check.another_subject("Ohnoitsdapopo", [], "X", _cand(X, "Officer AJ")) == ""

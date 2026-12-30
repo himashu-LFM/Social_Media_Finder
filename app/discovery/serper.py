@@ -160,9 +160,6 @@ def _knowledge_graph(data: dict) -> Dict[str, Any]:
     return out
 
 
-# ────────────────────────────────────────────────────────────────────────────
-#  Google's hidden links
-# ────────────────────────────────────────────────────────────────────────────
 
 # Google sometimes returns this redirect instead of the profile's own address.
 _HIDDEN_LINK_MARK = "google.com/goto"
@@ -170,8 +167,7 @@ _HIDDEN_LINK_MARK = "google.com/goto"
 # Platforms whose result titles carry the account as "Name (@handle)".
 _TITLE_HANDLE_PLATFORMS = frozenset({"Instagram", "TikTok", "X", "Facebook"})
 
-# The WHOLE title must be a profile's: "Name (@handle)" and then nothing, "..." or a
-# platform suffix. Sentence punctuation or a quote before the handle means a post.
+# The whole title must be a profile's: "Name (@handle)"; a sentence means a post.
 _PROFILE_TITLE_RE = re.compile(
     r'^(?!.*[.!?"].{0,3}\(@)[^"]{1,60}?\(@([A-Za-z0-9_.]{2,30})\)\s*(?:[•|/\-–—].*|\.\.\.)?$')
 _POST_TITLE_RE = re.compile(
@@ -184,14 +180,12 @@ def _is_hidden_link(link: str) -> bool:
 
 
 def _profile_url_from_title(title: str, talent: str, platform: str) -> str:
-    """
-    The profile a hidden link points to, read from the result's own title, or "".
-
-    Not a guessed handle: Google itself printed it, for a result on this platform.
-    The name or the handle must still share a word with the talent, so an unrelated
-    account's title cannot enter the candidate list this way.
-    """
+    """The profile a hidden link points to, read from the result's title, or ""."""
     title = title or ""
+    shown, at, rest = title.partition("(@")
+    if at and name_words(shown) == name_words(talent):
+        # "Robert Downey Jr. (@...": the name's own punctuation is not a sentence end.
+        title = f"{' '.join(name_words(shown))} (@{rest}"
     match = _PROFILE_TITLE_RE.match(title)
     if platform not in _TITLE_HANDLE_PLATFORMS or not match or _POST_TITLE_RE.search(title):
         return ""
@@ -222,21 +216,15 @@ def _result_for_url(results: List[Dict[str, Any]], url: str) -> Optional[Dict[st
 #  Part A — context extraction for an existing URL
 # ────────────────────────────────────────────────────────────────────────────
 
-def context_for_url(url: str, top_results: int = 2) -> Dict[str, Any]:
-    """
-    Search the exact profile URL and return what Google says about THAT profile.
-
-    Only the result that is the profile itself is used. Google also returns pages
-    about the same subject, and their text and follower counts used to be read as
-    if they belonged to this account. Returns ``{}`` on failure so the caller can
-    proceed with what it has.
-    """
+def context_for_url(url: str) -> Dict[str, Any]:
+    """Search the exact profile URL and return what Google says about that profile only,
+    or ``{}`` on failure."""
     if not is_configured() or not url:
         return {}
     if url in _CONTEXT_CACHE:
         return _CONTEXT_CACHE[url]
     try:
-        data = serper_search_raw(url, num_results=max(top_results, 5))
+        data = serper_search_raw(url, num_results=5)
     except RuntimeError:
         raise
     except Exception as exc:  # noqa: BLE001
@@ -244,7 +232,7 @@ def context_for_url(url: str, top_results: int = 2) -> Dict[str, Any]:
         return {}
 
     organic = data.get("organic", []) or []
-    results = [_organic_fields(item) for item in organic[:top_results]]
+    results = [_organic_fields(item) for item in organic]
     kg = _knowledge_graph(data)
 
     context: Dict[str, Any] = {}
@@ -413,9 +401,7 @@ def discover_by_site(talent: str, platform: str, top_n: int = 1,
         print(f"  [SERPER] site-search failed '{query}': {exc}")
         return []
 
-    # The knowledge-graph panel is ALREADY in this same response — attach it to the
-    # chosen candidate (no extra API call) so the LLM gets real identity evidence
-    # instead of just a one-line snippet.
+    # The knowledge-graph panel comes with this response, so it costs no extra call.
     organic = data.get("organic", []) or []
     kg = _knowledge_graph(data)
 
@@ -441,8 +427,7 @@ def discover_by_site(talent: str, platform: str, top_n: int = 1,
             continue
         seen.add(norm)
         meta = _organic_fields(item)
-        # Counts from this result's own text only: a count from another result is
-        # another account's. The knowledge graph lets the LLM confirm identity.
+        # Counts from this result's own text only.
         meta.update(_parse_counts(meta.get("title", "") + " " + meta.get("snippet", "")))
         if kg:
             meta["knowledge_graph"] = kg

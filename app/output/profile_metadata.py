@@ -85,8 +85,7 @@ _HTML_CACHE_MAXSIZE = 64
 _HTML_CACHE_MAXCHARS = 150_000_000
 
 
-# Facebook page name per URL as its page plugin reports it: "" = Facebook answered
-# and has no such page. "No answer" is never stored, so it can be asked again.
+# Page name per URL from Facebook's page plugin; "" = no such page.
 _FB_PLUGIN_CACHE: Dict[str, str] = {}
 
 # Instagram URLs already given their second attempt this run (see ``_fetch_html``).
@@ -108,19 +107,12 @@ def clear_cache() -> None:
 _FB_PLUGIN_URL = "https://www.facebook.com/plugins/page.php"
 _FB_PLUGIN_NAME_RE = re.compile(r'"pageName"\s*:\s*("(?:[^"\\]|\\.)*")')
 _FB_PLUGIN_TITLE_RE = re.compile(r'title="([^"]{2,90})"')
-# Present in every real plugin answer, page or no page. A login wall or an error page
-# does not carry it, so a blocked server is never read as "no such page".
+# In every real plugin answer, so a login wall is never read as "no such page".
 _FB_PLUGIN_MARK = "PagePlugin"
 
 
 def facebook_plugin_name(url: str) -> Optional[str]:
-    """
-    The page's name from Facebook's public page plugin.
-
-    Returns the name when the page is live, "" when Facebook answered but shows no
-    such page, and None when it gave no usable answer (blocked, error, timeout).
-    An answer without a name is asked for once more: live pages miss occasionally.
-    """
+    """The page's name from Facebook's page plugin; "" = no such page, None = no answer."""
     if url in _FB_PLUGIN_CACHE:
         return _FB_PLUGIN_CACHE[url]
     name: Optional[str] = None
@@ -149,10 +141,8 @@ def facebook_plugin_name(url: str) -> Optional[str]:
 
 
 def _facebook_page_is_dead(url: str) -> bool:
-    """Facebook 200s for everything, so a 404 probe is useless. It also serves the
-    generic shell for LIVE pages on some days, so the shell alone proves nothing:
-    the page counts as dead only when the page plugin has no such page either.
-    Blocked/empty/unanswered -> kept."""
+    """Facebook answers 200 for everything, so a page is dead only when the page plugin
+    has no such page either. Blocked/empty -> kept."""
     facts = _load_page(url)
     if facts is None or facts["og_present"] or not facts["fb_shell"]:
         return False
@@ -267,8 +257,7 @@ def _fetch_html(url: str) -> str:
     on ~1 MB pages. A failed/blocked fetch is NOT cached, so a transient block can be
     retried on a later pass rather than frozen as empty for the rest of the run.
 
-    Instagram gets one more round after a pause, once per URL per run: the private
-    flag is only on the full page, so a page that never opened hides a private account."""
+    Instagram gets one more round per run: the private flag is only on the full page."""
     cached = _HTML_CACHE.get(url)
     if cached is not None:
         return cached
@@ -365,13 +354,7 @@ def _clean_display_name(og_title: str) -> str:
 
 
 def _add_unread_facts(meta: Dict[str, Any], url: str, platform: str, html: str) -> None:
-    """
-    Record what a page that did not open leaves us without, in place.
-
-    Facebook: take the page name from the page plugin instead. Instagram: without the
-    full page we cannot tell whether the account is private, so say so
-    (``private_unknown``) rather than let silence read as "public".
-    """
+    """Fill what an unopened page left out: Facebook's name, Instagram's ``private_unknown``."""
     if platform == "Facebook" and not meta.get("display_name"):
         name = facebook_plugin_name(url)
         if name:

@@ -1,12 +1,4 @@
-"""
-Saved answers for the accuracy benchmark.
-
-Every outside answer the pipeline needs (Google, the model, Apify, Wikipedia, profile
-pages) goes through ``requests``. ``Answers`` sits at that one point: it replays a saved
-answer when it has one, and either fetches and saves it, or reports it as missing.
-
-No key, token or request header is ever saved.
-"""
+"""Saved answers for the accuracy benchmark. No key, token or request header is saved."""
 from __future__ import annotations
 
 import base64
@@ -106,6 +98,8 @@ class Answers:
                 answers.used.add(ask)
             # A fresh run still reuses Google and anything fetched a moment ago.
             again = answers.fresh and host != GOOGLE and ask not in answers.fetched
+            if saved is not None and answers.fetch and host in _SERVICES:
+                again = again or not _is_answer(saved, host)
             if saved is not None and not again:
                 return answers._unpack(saved)
             with answers._lock:
@@ -120,11 +114,10 @@ class Answers:
             except requests.RequestException as exc:
                 row = {"error": exc.__class__.__name__}
             with answers._lock:
-                # A failure is saved only if nothing better is known, and is asked again
-                # by the tool's own retries.
-                if _is_answer(row) or ask not in answers._data:
+                # A failure never replaces a good answer.
+                if _is_answer(row, host) or ask not in answers._data:
                     answers._data[ask] = row
-                if _is_answer(row):
+                if _is_answer(row, host):
                     answers.fetched.add(ask)
             if "error" in row:
                 raise requests.ConnectionError(row["error"])
@@ -145,8 +138,7 @@ class Answers:
         return len(rows)
 
 
-# YouTube, Facebook and Instagram pages are megabytes of player and layout code. Kept is
-# what a reader of the page can use, in page order: tags, links and account flags.
+# These pages are megabytes; keep only the tags, links and account flags.
 _BIG_PAGES = ("youtube.com", "facebook.com", "instagram.com")
 _KEEP_RE = re.compile(
     r"""<title\b.*?</title>|<(?:meta|link|a)\b[^>]*>|\btitle="[^"]{2,90}"|PagePlugin
@@ -165,8 +157,14 @@ def _reduce(html: str) -> str:
     return "\n".join(k for k in kept if k.startswith(("<meta", "<title")) or not _LAYOUT_RE.search(k))
 
 
-def _is_answer(row: dict) -> bool:
-    return "error" not in row and row["status"] not in (429, 500, 502, 503, 504)
+# A 4xx is a real answer from a website but a failure from a paid service.
+_SERVICES = frozenset({GOOGLE, "api.openai.com", "api.anthropic.com", "api.apify.com"})
+
+
+def _is_answer(row: dict, host: str) -> bool:
+    if "error" in row or row["status"] in (429, 500, 502, 503, 504):
+        return False
+    return row["status"] < 400 or host not in _SERVICES
 
 
 def _without_secrets(url: str) -> str:

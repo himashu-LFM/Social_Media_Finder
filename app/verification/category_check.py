@@ -1,15 +1,4 @@
-"""
-category_check.py  —  Does a found account fit the client's category and title?
-================================================================================
-
-The search is by name only, so "Martin" the TV show and Martin the actor return the
-same accounts. The record's own category ("TV Shows", "Talent", …) tells them apart.
-These checks read what an account says about itself — display name and bio, or that
-account's own Google result when the page is unreadable — and never search anything.
-
-They say what KIND of account it is, not WHOSE it is: "ok" is permission to go on to
-the ordinary checks, never a reason to verify.
-"""
+"""Does a found account fit the client's category and title? It never verifies an account."""
 
 from __future__ import annotations
 
@@ -26,8 +15,7 @@ KIND_UNKNOWN = "unknown"
 #: Categories that name a work rather than a person or an organisation.
 WORK_CATEGORIES = frozenset({"movies", "tv shows", "video game", "podcasts"})
 
-#: Categories where, without a Wikipedia match, an account must clearly show the title.
-#: "sports" covers events such as "3 Point Contest".
+#: Without a Wikipedia match, an account here must clearly show the title.
 TITLE_CATEGORIES = frozenset({"movies", "tv shows", "video game", "sports"})
 
 #: A single-word name shorter than this is too common for a shared handle to prove.
@@ -38,8 +26,7 @@ _FORMAT_WORDS = frozenset({
     "episode", "episodes", "sitcom", "podcast", "pod", "game", "games", "trailer",
     "documentary", "doc", "anime", "miniseries", "franchise", "docuseries",
 })
-# Format words that people and bands also use in their own names ("The Game", "TV on
-# the Radio"), so they do not mark a Talent record's account as a title.
+# Format words people and bands also use in their names ("The Game").
 _FORMAT_WORDS_PEOPLE_USE = frozenset({
     "tv", "show", "podcast", "pod", "game", "games", "film", "films",
 })
@@ -48,6 +35,7 @@ _NEUTRAL_WORDS = _FORMAT_WORDS | frozenset({
     "official", "the", "a", "an", "of", "and", "on", "us", "uk", "usa", "global", "page",
     "account", "channel", "hq", "netflix", "hulu", "hbo", "max", "bravo", "fox", "nbc",
     "abc", "cbs", "prime", "video", "disney", "apple", "peacock", "paramount", "amc", "bbc",
+    "fx",
 })
 _SMALL_WORDS = frozenset({"the", "a", "an", "of", "and"})
 
@@ -62,10 +50,13 @@ _PERSON_RE = re.compile(
     r"player|coach|model|influencer|creator|entrepreneur|filmmaker|director|producer|mom|dad|"
     r"wife|husband|father|mother|he/him|she/her|i am|i'm|my (?:life|music|book|new)|"
     r"artist|record label|bookings?|\d{2}[ -]years?[ -]old)\b", re.I)
+# Credits such as "From creator Christopher Storer" do not say who owns the account.
+_CREDIT_RE = re.compile(
+    r"\b(?:from|by|with|starring)\s+(?:[\w'-]+\s+){0,3}?"
+    r"(?:actor|actress|comedian|host|author|writer|creator|filmmaker|director|producer)s?\b", re.I)
 _WORK_ENTITY_RE = re.compile(
     r"\b(?:film|television|tv|series|miniseries|video game|podcast|anime|sitcom)\b", re.I)
-# Instagram's own category for an account. Accounts often have none and some are odd, so
-# it only rules an account out: a film's account is never a "Musician/band".
+# Instagram's own category; it only rules an account out.
 _IG_WORK_RE = re.compile(r"\b(?:movie|film|tv show|tv season|tv series|episode|video game|"
                          r"podcast|fictional character)\b", re.I)
 _IG_NOT_A_TITLE_RE = re.compile(
@@ -76,7 +67,8 @@ _IG_NOT_A_TITLE_RE = re.compile(
     r"product/service|local business|company|doctor|medical)\b", re.I)
 _NETWORK_IN_HANDLE_RE = re.compile(
     r"(?:on|official)?(?:netflix|hulu|hbo|hbomax|bravo|peacock|paramount|paramountplus|amc|"
-    r"bbc|abc|nbc|cbs|starz|disneyplus|appletv|primevideo)(?:official)?")
+    r"bbc|abc|nbc|cbs|starz|disneyplus|appletv|primevideo|fx|fxx|fxnetworks|showtime|syfy|"
+    r"tnt|tbs|cw|thecw|freeform|crunchyroll|tubi)(?:official)?")
 _MENTION_RE = re.compile(r"\(?@[\w.]+\)?")
 # Where the account name ends in a Google result title: "Name (@handle) • Instagram".
 _TITLE_NAME_END_RE = re.compile(r"\(@|[•|]| - ")
@@ -91,8 +83,7 @@ def categories(category: str) -> set:
 
 
 def wiki_conflicts_with_category(category: str, is_person: bool, entity_type: str) -> bool:
-    """True when the Wikipedia entity is a person for a title, or a title for a talent.
-    A band or duo is a talent, so only works conflict with "Talent"."""
+    """True when Wikipedia has a person for a title, or a title for a talent."""
     parts = categories(category)
     if parts and parts <= WORK_CATEGORIES:
         return is_person
@@ -117,8 +108,7 @@ def _instagram_category(cand: Dict[str, Any]) -> str:
 
 
 def _named_as_a_work(name: str, shown: str, cand: Dict[str, Any]) -> bool:
-    """Does the account's name, handle or Instagram category say it is a film, show or
-    game? The title's own words do not count."""
+    """Does its name, handle or Instagram category say it is a film, show or game?"""
     if _FORMAT_RE.search(re.sub(re.escape(name), " ", shown, flags=re.I)):
         return True
     rest = _handle(cand).replace(squash(name), "", 1)
@@ -137,22 +127,18 @@ def _handle_is_the_title(name: str, cand: Dict[str, Any]) -> bool:
 
 def _one_word_title_kind(name: str, shown: str, cand: Dict[str, Any],
                          about_a_work: bool, is_person: bool) -> str:
-    """
-    "Hershey", "Martin", "Storm": a name search returns companies, people and bands, and
-    a post about the film is not proof. The account's own name, handle or category has to
-    say it is a film or show, or its own page has to, under exactly this title.
-    """
+    """One-word titles match companies and people, so the account must say it is a title."""
     if _named_as_a_work(name, shown, cand):
         return KIND_OK                       # its bio may still name an actor or producer
     if is_person:
         return KIND_MISMATCH
-    if _extra_words(name, shown) and not (about_a_work and _handle_is_the_title(name, cand)):
+    if extra_words(name, shown) and not (about_a_work and _handle_is_the_title(name, cand)):
         return KIND_MISMATCH
     read_on_its_page = bool((cand.get("meta") or {}).get("bio"))
     return KIND_OK if about_a_work and read_on_its_page else KIND_UNKNOWN
 
 
-def _extra_words(name: str, shown: str) -> List[str]:
+def extra_words(name: str, shown: str) -> List[str]:
     """Words in the account's name that are not the title's: "Lawrence" for "Martin"."""
     want = set(name_words(name))
     return [w for w in name_words(shown)
@@ -177,7 +163,8 @@ def account_kind(name: str, category: str, cand: Dict[str, Any]) -> str:
     want = set(name_words(name))
     # The title's own words say nothing about the owner: "Wife and Dog".
     is_person = bool(_PERSON_RE.search(
-        re.sub(r"[^\W_]+", lambda w: " " if set(name_words(w.group())) <= want else w.group(), bio)))
+        re.sub(r"[^\W_]+", lambda w: " " if set(name_words(w.group())) <= want else w.group(),
+               _CREDIT_RE.sub(" ", bio))))
     if parts & WORK_CATEGORIES:
         # The title itself may hold a format word, so it is blanked out first.
         about_a_work = bool(_FORMAT_RE.search(
@@ -196,16 +183,14 @@ def account_kind(name: str, category: str, cand: Dict[str, Any]) -> str:
 
 def _is_the_wrong_account_seen_elsewhere(name: str, category: str, kind: str,
                                          cand: Dict[str, Any]) -> bool:
-    """For a handle that is the wrong kind on another platform: is this the same account?
-    Yes when nothing here says otherwise, or when a one-word title's account carries
-    another name ("Martin Lawrence") and only its text mentions some show."""
+    """For a handle of the wrong kind on another platform: is this the same account?"""
     if kind == KIND_UNKNOWN:
         return True
     title = strip_release_year(name)
     shown = _MENTION_RE.sub("", account_text(cand)["display_name"])
     return bool(categories(category) & WORK_CATEGORIES
                 and len(set(name_words(title)) - _NEUTRAL_WORDS) <= 1
-                and _extra_words(title, shown))
+                and extra_words(title, shown))
 
 
 def is_vouched_for(cand: Dict[str, Any]) -> bool:
@@ -222,13 +207,7 @@ def wrong_kind_handles(name: str, category: str, candidates: List[dict]) -> set:
 
 def split_by_category(name: str, category: str, candidates: List[dict],
                       wrong_elsewhere: Collection[str] = ()) -> "tuple[List[dict], set]":
-    """
-    ``(candidates that fit, urls of the kept ones whose category is unclear)``.
-
-    Accounts of the wrong kind are left out. An unclear one stays, but the caller must
-    not let it be Verified. ``wrong_elsewhere`` holds handles that are the wrong kind on
-    another platform: @martinlawrence is the actor on TikTok, so on Instagram too.
-    """
+    """``(candidates that fit, urls of the kept ones whose category is unclear)``."""
     kept: List[dict] = []
     unclear: set = set()
     for cand in candidates:
@@ -271,21 +250,14 @@ def _distinctive(words: set) -> set:
 
 
 def names_no_title_word(name: str, cand: Dict[str, Any]) -> bool:
-    """True when neither the account's name nor its handle holds one distinctive word of
-    the title — a studio or distributor account rather than the title's own."""
+    """True when neither the account's name nor its handle holds a word of the title."""
     distinctive = _distinctive(_title_words(name))
     shown = squash(account_text(cand)["display_name"]) + " " + _handle(cand)
     return bool(distinctive) and not any(w in shown for w in distinctive)
 
 
 def shows_title(name: str, cand: Dict[str, Any]) -> bool:
-    """
-    Does the account clearly belong to this title? Used when there is no Wikipedia
-    record, where sharing one word of the title used to be enough.
-
-    The order matters: the full title anywhere in its text settles it; a display name
-    that shares no word with the title rules it out before the handle is considered.
-    """
+    """Does the account clearly belong to this title? Used without a Wikipedia record."""
     meta = cand.get("meta") or {}
     want = _title_words(name)
     text = " ".join(str(meta.get(k) or "") for k in

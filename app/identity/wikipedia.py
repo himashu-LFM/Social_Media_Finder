@@ -571,8 +571,7 @@ def fetch_wiki_metadata(
         meta.is_person = _QID_HUMAN in instance_of_qids
         meta.entity_type = next((labels[q] for q in instance_of_qids if q in labels), "")
 
-        # A person's page on a TV show's row (or a film's page on a talent's row) is the
-        # wrong subject under the right name: none of its facts or links may be used.
+        # A person's page on a TV show's row (or the reverse) is the wrong subject.
         if category_check.wiki_conflicts_with_category(
                 category, meta.is_person, meta.entity_type):
             print(f"  [WIKI-META] '{talent}' is '{category}' for the client but "

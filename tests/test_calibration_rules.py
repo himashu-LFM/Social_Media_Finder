@@ -1,7 +1,4 @@
-"""
-Rules from the December 2026 review of the live extreme-cases run. Each test is a case
-that went wrong, or a right account that a stricter rule must not lose.
-"""
+"""Rules from the December 2026 calibration review."""
 import pytest
 
 from app.common.names import core_name

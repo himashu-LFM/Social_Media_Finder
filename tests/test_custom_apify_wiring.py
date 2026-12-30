@@ -40,8 +40,7 @@ def no_free_links(monkeypatch):
 def _enable_apify(monkeypatch, links):
     monkeypatch.setattr(vp.apify_service, "instagram_configured", lambda: True)
     monkeypatch.setattr(vp.apify_service, "instagram_bio_links", lambda url: dict(links))
-    # Input-handle validation also reads the IG profile; keep it offline (it does not
-    # open, so the handle waits for a human but still sources the rest of the row).
+    # Keep the Instagram input check offline.
     monkeypatch.setattr(vp.apify_service, "instagram_profile", lambda url: {})
 
 

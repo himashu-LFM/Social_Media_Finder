@@ -378,8 +378,7 @@ def _authenticity_block(talent: str, ground_truth: Dict[str, Any],
     return ""
 
 
-# ── A name match is not enough ───────────────────────────────────────────────
-# These withhold Verified when the only thing we really know is that names agree.
+# Withhold Verified when only the names agree.
 
 # Text every profile page or search result carries, whoever owns the account.
 _BOILERPLATE_RE = re.compile(
@@ -393,8 +392,7 @@ _MIN_SNIPPET_WORDS = 4
 # Chinese, Japanese, Korean, Thai and Lao run words together, so count letters instead.
 _MIN_UNSPACED_LETTERS = 8
 
-#: Sources that vouch for a link by themselves. On Facebook the client's and Wikidata's
-#: links are often stale, so there the page still has to be read.
+#: Client and Wikidata links are often stale on Facebook, so that page must be read.
 _VOUCHED_SOURCES = frozenset({"input", "wikidata", "official_website", "bio"})
 _VOUCHED_SOURCES_FACEBOOK = frozenset({"official_website", "bio"})
 
@@ -414,10 +412,7 @@ def _has_cross_reference(cand: Dict[str, Any]) -> bool:
 
 
 def _page_was_read(name: str, cand: Dict[str, Any]) -> bool:
-    """
-    True when we saw the account's own words: its page, or enough of that page's text
-    in Google's result. A follower count is not the account's words.
-    """
+    """True when we saw the account's own words, on its page or in Google's result."""
     meta = cand.get("meta") or {}
     if meta.get("bio") or meta.get("display_name") or meta.get("verified"):
         return True
@@ -481,11 +476,7 @@ def describes_a_third_party(cand: Dict[str, Any]) -> bool:
 
 def _is_the_sites_studio_channel(platform: str, ground_truth: Dict[str, Any],
                                  cand: Dict[str, Any]) -> bool:
-    """
-    A studio's YouTube channel that is official for this title: the title's own website
-    links to the channel, and the channel links back to that website or names the title.
-    A fan channel can write the title in its description but cannot get the first link.
-    """
+    """A studio channel is official when the title's website and the channel point to each other."""
     meta = cand.get("meta") or {}
     if (platform != "YouTube" or not cand.get("on_official_website")
             or not meta.get("display_name") or describes_a_third_party(cand)
@@ -864,8 +855,7 @@ def verify_platform(
         return VerificationResult(platform=platform, status=STATUS_NOT_FOUND,
                                   reason="No candidate links to verify.")
 
-    # The search is by name only, so check each account against the client's category
-    # before the model sees it.
+    # The search is by name only, so check the client's category first.
     subject = str(wiki_meta.get("name") or "")
     category = _client_category(wiki_meta)
     fitting, unclear_category = category_check.split_by_category(subject, category, candidates)
@@ -980,8 +970,7 @@ def verify_platform(
             status = STATUS_MANUAL
             reason = f"{block} {reason or ''}".strip()
 
-    # Verified on the name alone, on a studio's account, or on an account whose category
-    # is unclear: a human decides.
+    # A name-only match, a studio account or an unclear category needs a human.
     held = False
     if status == STATUS_VERIFIED and best:
         chosen = next((c for c in candidates if c.get("url") == best), None)

@@ -325,8 +325,7 @@ def _title_matches_name(title: str, name: str) -> bool:
     a missed QID degrades to thin ground truth (a Manual Review), while a wrong
     QID produces a confident wrong answer.
 
-    Accents and a release year the client added in brackets are ignored: the article
-    for "The Innocent (2026)" is titled without the year.
+    Accents and a bracketed release year are ignored.
     """
     name_tokens = {t for t in name_words(strip_release_year(name)) if len(t) > 1}
     return bool(name_tokens) and name_tokens.issubset(name_words(title))

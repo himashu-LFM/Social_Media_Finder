@@ -1,17 +1,4 @@
-"""
-owner_check.py  —  Who runs this account?
-=========================================
-
-The company in a film, its actor and its studio all post about it, so "is this account
-related to the title?" gets a yes for every one of them. This asks a different, separate
-question: who RUNS the account? (``who_runs``, films, TV shows and games only)
-
-For people and organisations, an account that only shares a handle with another one can
-still be a namesake's. ``another_subject`` reads the account and looks for signs of that.
-
-The answers can only lower a result. They never verify anything, and are never asked
-about a link the client, Wikidata, the official website or a confirmed profile gave us.
-"""
+"""Who runs this account? The answers can only lower a result, never verify one."""
 
 from __future__ import annotations
 
@@ -47,8 +34,7 @@ Another job, topic, tone or audience, a nickname, a missing middle name, a busin
 basis is what the answer rests on: "full name" (another middle or last name), "organisation" (it belongs to another school, company or team), "place" (it is based somewhere else), "topic" (job, subject, tone or audience), "mention" (someone or something the text only mentions or denies a link to), "none".
 Reply with JSON only: {"answer": "...", "basis": "...", "why": "max 12 words"}"""
 
-# What can show that two accounts with one handle are two subjects. Not "topic": the model
-# offers it for people who simply post about something else on another platform.
+# "topic" does not count: people post about different things on each platform.
 _TELLS_SUBJECTS_APART = frozenset({"full name", "organisation", "organization", "place"})
 
 
@@ -59,8 +45,7 @@ def applies(category: str) -> bool:
 
 def who_runs(name: str, record: Dict[str, Any], platform: str,
              cand: Dict[str, Any]) -> "tuple[str, str]":
-    """``(owner, why)`` for one account. ``("", "")`` when the model gave no usable
-    answer: no answer changes nothing."""
+    """``(owner, why)`` for one account, ``("", "")`` when the model gave no answer."""
     if not verifier.is_configured():
         return "", ""
     record = {str(k).lower(): str(v or "").replace("\n", ", ") for k, v in (record or {}).items()}
@@ -91,10 +76,7 @@ def who_runs(name: str, record: Dict[str, Any], platform: str,
 
 def another_subject(name: str, confirmed: List[str], platform: str,
                     cand: Dict[str, Any]) -> str:
-    """Why this account belongs to someone else with the same name or handle, or ""
-    when nothing shows that. It is compared with the confirmed accounts only: the client's
-    category ("Internet Personality") is too broad to contradict a police officer's bio. No
-    answer from the model changes nothing."""
+    """Why this account is someone else's than the confirmed ones, or ""."""
     text = category_check.account_text(cand)
     if not confirmed or not verifier.is_configured() or not (text["display_name"] or text["bio"]):
         return ""

@@ -1,8 +1,4 @@
-"""
-The 11 agreed account-matching changes: finding more real accounts (1-3), keeping wrong
-ones out (4-10) and protecting the client's own links (11). Names and handles are the
-real cases that led to each rule.
-"""
+"""Account-matching rules, tested on the real cases that led to them."""
 import pytest
 
 from app.common.names import fold_accents, strip_release_year
@@ -196,8 +192,6 @@ def test_wikipedia_type_against_category(category, is_person, entity, conflict):
 
 
 def test_same_wikipedia_link_is_judged_per_category(monkeypatch):
-    """A person's page is unusable on the TV show's row, but the next row (the actor,
-    same link) must still get it."""
     wk._METADATA_CACHE.clear()
     entity = {"labels": {"en": {"value": "Martin Lawrence"}}, "claims": {}}
     monkeypatch.setattr(wd, "_wikipedia_url_to_qid", lambda u: "Q1")
@@ -428,8 +422,6 @@ def test_dead_facebook_page_found_by_the_tool_is_dropped_without_wikipedia(monke
 ])
 def test_handle_shown_to_be_a_person_elsewhere_is_not_offered_for_a_show(
         monkeypatch, name, category, shown, text, kept):
-    """TikTok's @martinlawrence is the actor, so the Instagram one is too, even when its
-    Google text mentions a show; an account that says it is the show stays."""
     res = _no_wiki_row(monkeypatch, name, category, found={
         "TikTok": [_cand("https://www.tiktok.com/@martinlawrence", display_name="Martin Lawrence")],
         "Instagram": [_cand("https://www.instagram.com/martinlawrence",

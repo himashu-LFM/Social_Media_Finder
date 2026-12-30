@@ -1,11 +1,4 @@
-"""
-names.py  —  Small helpers for comparing names written in different ways
-========================================================================
-
-Shared by the identity, verification and pipeline layers so a name folds the same
-way everywhere: "Hermanos Gutiérrez" and "Hermanos Gutierrez" must match in the
-Wikipedia check AND in the guards that run after it, or one step undoes the other.
-"""
+"""Helpers for comparing names written in different ways."""
 
 from __future__ import annotations
 
@@ -13,8 +6,7 @@ import re
 import unicodedata
 from typing import List
 
-# A release year the client appends to a title: "The Innocent (2026)". Only the
-# bracketed form — "1917" and "Blade Runner 2049" carry a year as part of the name.
+# Bracketed years only: "1917" and "Blade Runner 2049" carry a year in the name.
 _BRACKETED_YEAR_RE = re.compile(r"\s*\((?:19|20)\d{2}\)")
 
 
@@ -29,8 +21,7 @@ def strip_release_year(name: str) -> str:
     return _BRACKETED_YEAR_RE.sub("", name or "").strip() or (name or "")
 
 
-# What the client adds in brackets to tell two titles or people apart. A country is not
-# here: "Spotify (Japan)" is a different account from "Spotify".
+# Not countries: "Spotify (Japan)" is a different account from "Spotify".
 _BRACKETED_QUALIFIER_RE = re.compile(
     r"\s*\((?:netflix|hulu|hbo(?: max)?|max|amc\+?|britbox|shudder|peacock|starz|showtime|"
     r"(?:amazon )?prime(?: video)?|amazon|apple tv\+?|disney\+?|paramount\+?|bbc|itv|tubi|"
@@ -45,9 +36,7 @@ _HONORIFIC_RE = re.compile(
 
 
 def core_name(name: str) -> str:
-    """The name as an encyclopedia titles it: "Time (BritBox)" -> "Time", "Speaker Mike
-    Johnson" -> "Mike Johnson". Only for checking a link the client gave us; a search
-    needs the fuller name."""
+    """The name as Wikipedia titles it: "Time (BritBox)" -> "Time"."""
     core = _BRACKETED_QUALIFIER_RE.sub("", strip_release_year(name)).strip()
     return _HONORIFIC_RE.sub("", core).strip() or name
 
@@ -62,8 +51,7 @@ def squash(text: str) -> str:
     return "".join(name_words(text))
 
 
-# Words many unrelated accounts share, so one of them alone does not tie an account to a
-# name: "Ohio Attorney General", "Governor Shapiro", "ABC 7 News".
+# Words many unrelated accounts share, so one alone proves nothing.
 _COMMON_WORDS = frozenset({
     "the", "a", "an", "of", "and", "for", "with", "in", "on", "at", "to", "by", "new",
     "tv", "news", "media", "official", "channel", "show", "live", "studio", "group", "band",
@@ -78,12 +66,7 @@ _COMMON_WORDS = frozenset({
 
 
 def shares_a_name(name: str, shown: str, bio: str = "", handle: str = "") -> bool:
-    """
-    Does an account carry anything of this name? One distinctive word is enough ("Class
-    Tech Tips" by Dr. Monica Burns), as are the initials of a longer name or two common
-    words together ("NY Senate Republicans"). Deliberately loose: False means the account
-    never mentions the name at all.
-    """
+    """Loose check: False means the account never mentions this name at all."""
     words = name_words(core_name(name))
     distinctive = [w for w in words if w not in _COMMON_WORDS and len(w) > 1] or words
     if not distinctive:

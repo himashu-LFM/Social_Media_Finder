@@ -67,9 +67,7 @@ _APIFY_BASE = "https://api.apify.com/v2"
 APIFY_INSTAGRAM_ACTOR_ID = os.environ.get("APIFY_INSTAGRAM_ACTOR_ID", "").strip()
 APIFY_INSTAGRAM_INPUT = os.environ.get("APIFY_INSTAGRAM_INPUT", "").strip()
 
-# ── YouTube channel reader (backup) ──────────────────────────────────────────
-# Used only when the channel page itself cannot be read. Priced per channel; the
-# better-known channel actors charge per video.
+# Backup YouTube reader, used only when the channel page cannot be read.
 APIFY_YOUTUBE_ACTOR_ID = os.environ.get(
     "APIFY_YOUTUBE_ACTOR_ID", "apidojo~youtube-channel-information-scraper").strip()
 
@@ -133,7 +131,7 @@ def instagram_configured() -> bool:
 # profile for VALIDATION (its own name/bio) and for BIO-LINK sourcing (the links
 # it lists) then costs ONE actor run, not two. Cleared per run via clear_cache().
 _IG_ITEM_CACHE: Dict[str, Optional[dict]] = {}
-# Accounts the batch reader already failed on this run, so they are not paid for again.
+# Accounts the actor already failed on this run, so they are not paid for again.
 _IG_UNREADABLE: set = set()
 _YT_CACHE: Dict[str, Dict[str, Any]] = {}
 
@@ -150,6 +148,8 @@ def _fetch_instagram_item(username: str) -> Optional[dict]:
     None when the run failed or the actor reported an error. Never raises."""
     if username in _IG_ITEM_CACHE:
         return _IG_ITEM_CACHE[username]
+    if username.lower() in _IG_UNREADABLE:
+        return None
     item: Optional[dict] = None
     try:
         items = _run_named_actor(APIFY_INSTAGRAM_ACTOR_ID, _instagram_input(username))
@@ -160,11 +160,11 @@ def _fetch_instagram_item(username: str) -> Optional[dict]:
             item = cand
     except Exception as exc:  # noqa: BLE001 — reading must never raise
         print(f"  [APIFY-IG] run failed for {username}: {exc.__class__.__name__}")
-    # Cache only a successful read. A transient failure is NOT cached, so a later
-    # caller (e.g. bio-link sourcing after validation) can retry rather than
-    # inheriting the failure.
+    # Remembered for the run, so a failing actor is paid for once per account.
     if item is not None:
         _IG_ITEM_CACHE[username] = item
+    else:
+        _IG_UNREADABLE.add(username.lower())
     return item
 
 
@@ -197,8 +197,7 @@ def _instagram_meta(item: dict) -> Dict[str, Any]:
 
 
 def instagram_profiles(profile_urls: List[str]) -> Dict[str, Dict[str, Any]]:
-    """Read several Instagram accounts in ONE actor run: ``{url: metadata}`` for those
-    that opened. Used for accounts the search found. Never raises."""
+    """Read several Instagram accounts in one actor run: ``{url: metadata}``."""
     if not instagram_configured():
         return {}
     names = {url: social_urls.handle_from_url(url, "Instagram").lstrip("@").lower()
@@ -223,8 +222,7 @@ def instagram_profiles(profile_urls: List[str]) -> Dict[str, Dict[str, Any]]:
 
 
 def youtube_profile(channel_url: str) -> Dict[str, Any]:
-    """A channel's own name, description and links from the backup actor: ``{display_name,
-    bio, channel_id, links}``, or {} when it cannot be read. Never raises."""
+    """A channel's name, bio, id and links from the backup actor, or {}."""
     if not (APIFY_TOKEN and APIFY_YOUTUBE_ACTOR_ID) or not channel_url:
         return {}
     if channel_url in _YT_CACHE:
@@ -282,8 +280,7 @@ def _instagram_input(username: str) -> dict:
 
 
 def _instagram_batch_inputs(usernames: List[str]) -> List[dict]:
-    """Actor input for several usernames: one run when the input takes a list of them,
-    else one run each."""
+    """One actor run for all usernames when its input takes a list, else one each."""
     single = _instagram_input("{username}")
     if single.get("usernames") == ["{username}"]:
         return [{**single, "usernames": list(usernames)}]

@@ -40,7 +40,7 @@ import re
 from concurrent.futures import as_completed
 
 from app.common.concurrency import CtxThreadPoolExecutor
-from app.common.names import core_name, name_words, shares_a_name
+from app.common.names import core_name, name_words, shares_a_name, squash
 from dataclasses import replace
 from typing import Any, Callable, Collection, Dict, List, Optional
 from urllib.parse import unquote, urlparse
@@ -219,14 +219,12 @@ def _apify_only_candidates(
     return candidates
 
 
-# Instagram accounts the tool found that are read with Apify, per row. Google shows only
-# their name and followers, which is how a band's account got offered for a TV show.
+# Instagram accounts found by the tool that are read with Apify, per row.
 _INSTAGRAM_READ_LIMIT = 3
 
 
 def _read_found_instagram(candidates: List[dict], talent: str) -> None:
-    """Attach the accounts' own name, bio, privacy and category, in place. The likeliest
-    ones are read, in one actor run; an account that does not open is left as it was."""
+    """Attach the likeliest accounts' own name, bio, privacy and category, in place."""
     unread = [c for c in candidates
               if c.get("url") and not c.get("_ig_read") and not (
                   c.get("source") == "apify" and (c.get("meta") or {}).get("bio"))]
@@ -285,8 +283,7 @@ def _drop_missing_profiles(candidates: List[dict], platform: str) -> List[dict]:
     check is conservative, so only a candidate we are certain is dead is dropped;
     all other platforms pass through untouched.
 
-    A client-supplied Facebook page is kept even so: the check misses some live pages,
-    and ``_hold_unconfirmed_client_page`` then sends it to Manual Review.
+    A client-supplied Facebook page is kept: the check misses some live pages.
     """
     kept: List[dict] = []
     for cand in candidates:
@@ -423,8 +420,7 @@ def _chosen_candidate(result: VerificationResult, candidates: List[dict]) -> Opt
 
 
 def _hold_for_human(result: VerificationResult, why: str, confidence: int) -> VerificationResult:
-    """Manual Review that cross-platform corroboration must not undo (``held``): it
-    could otherwise re-verify the link, or drop it to Not Found."""
+    """Manual Review that cross-platform corroboration must not undo."""
     result.status = STATUS_MANUAL
     result.held = True
     result.confidence = min(result.confidence or confidence, confidence)
@@ -434,8 +430,7 @@ def _hold_for_human(result: VerificationResult, why: str, confidence: int) -> Ve
 
 def _hold_unread_instagram(result: VerificationResult, candidates: List[dict],
                            platform: str) -> VerificationResult:
-    """An Instagram page that never opened may be private, so an account the tool found
-    is not Verified on it. The client's own handle keeps its existing treatment."""
+    """An unopened Instagram page may be private, so a found account is not Verified on it."""
     if platform != "Instagram" or result.status != STATUS_VERIFIED:
         return result
     chosen = _chosen_candidate(result, candidates)
@@ -447,8 +442,7 @@ def _hold_unread_instagram(result: VerificationResult, candidates: List[dict],
 
 def _hold_unconfirmed_client_page(result: VerificationResult, candidates: List[dict],
                                   platform: str) -> VerificationResult:
-    """The client's own Facebook page that Facebook would not confirm: keep the link,
-    but a human checks it."""
+    """Keep the client's Facebook page that could not be confirmed, for a human to check."""
     if platform != "Facebook" or result.status == STATUS_WRONG:
         return result
     chosen = _chosen_candidate(result, candidates)
@@ -461,8 +455,7 @@ def _hold_unconfirmed_client_page(result: VerificationResult, candidates: List[d
 
 def _clear_own_wrong_link(result: VerificationResult,
                           candidates: List[dict]) -> VerificationResult:
-    """A link the tool found itself and then judged Wrong is not an answer: report Not
-    Found and name the link in the reason. A client-supplied link still shows as Wrong."""
+    """Report a link the tool itself found and judged Wrong as Not Found."""
     if result.status != STATUS_WRONG or not result.best_candidate:
         return result
     chosen = _chosen_candidate(result, candidates) or {}
@@ -525,12 +518,7 @@ def _check_owner(result: VerificationResult, candidates: List[dict], platform: s
                  name: str, record: Optional[Dict[str, str]],
                  decide_again: Callable[[List[dict]], VerificationResult],
                  ) -> VerificationResult:
-    """
-    Films, shows and games: a link the tool found must be run by the title itself.
-
-    An actor's, band's or company's account is dropped and the remaining accounts are
-    decided again; a studio's or fan's goes to a human. Nothing here raises a result.
-    """
+    """Films, shows and games: a found link must be run by the title itself."""
     if (result.status not in (STATUS_VERIFIED, STATUS_MANUAL)
             or not owner_check.applies(_row_taxonomy(record)[0])):
         return result
@@ -927,8 +915,9 @@ def _adopt_backlink_discoveries(
     therefore the other platforms that same channel lists are first-party too.
     Each step is checked; only the last one is inherited.
 
-    Fills empty cells only. A platform the pipeline already Verified keeps its own
-    result, so this can add coverage but never overwrite a finding.
+    Fills empty cells only. A platform the pipeline already Verified, a cell held for a
+    human and a platform where the client gave another link keep their own result, so
+    this can add coverage but never overwrite a finding.
     """
     if not options.is_custom:
         return results
@@ -947,6 +936,10 @@ def _adopt_backlink_discoveries(
                 continue
             if out.get(other) and out[other].status in _GOOD_STATUSES:
                 continue          # never overwrite a finding we already trust
+            if out.get(other) and out[other].held and out[other].best_candidate:
+                continue          # a human was asked to look at this one
+            if _conflicts_with_client_link(other, url, input_handles or {}):
+                continue
             if url in rejected:
                 continue          # an analyst's rejection outranks the bio
             out[other] = VerificationResult(
@@ -1133,6 +1126,15 @@ def _prefer_supplied_handle(
     )
 
 
+def _is_the_clients_link(result: VerificationResult) -> bool:
+    return bool(result.best_candidate) and (result.source or "").startswith("Input file")
+
+
+def _needs_apify_backup(result: VerificationResult) -> bool:
+    return (result.status not in _GOOD_STATUSES
+            and not (result.held and result.best_candidate))
+
+
 def _apify_backup_platform(
     talent: str,
     platform: str,
@@ -1167,6 +1169,10 @@ def _apify_backup_platform(
 
     print(f"  [BACKUP] {platform} | {talent} -> Apify ('{phase1.status}' from Serper)")
     apify_result = _verify(platform, wiki_meta, apify_cands, options)
+    # Apify may confirm a client's link but never swap it.
+    if (phase1.status == STATUS_MANUAL and _is_the_clients_link(phase1)
+            and not _same_profile(apify_result.best_candidate or "", serper_url, platform)):
+        return phase1
     # Keep the better of the two LLM verdicts.
     return apify_result if _score(apify_result) >= _score(phase1) else phase1
 
@@ -1206,17 +1212,14 @@ def _unopened_input_result(platform: str, url: str) -> VerificationResult:
 
 
 def _is_an_anchor(result: Optional[VerificationResult]) -> bool:
-    """May this client handle help find and confirm the rest of the row? Yes when it is
-    Verified, and when its page merely did not open: nothing speaks against it."""
+    """May this client handle help confirm the rest of the row?"""
     return bool(result and result.best_candidate
                 and (result.status == STATUS_VERIFIED
                      or result.source == _UNOPENED_INPUT_SOURCE))
 
 
 def _confirmed_handles(resolved: Dict[str, VerificationResult]) -> Dict[str, str]:
-    """Handles that may corroborate or back-link the rest of the row: Verified ones, and
-    a client handle whose page did not open. A client handle that was read and flagged
-    (Manual Review) is deliberately excluded."""
+    """Handles that may corroborate the rest of the row; a flagged one is excluded."""
     return {
         platform: result.best_candidate
         for platform, result in (resolved or {}).items()
@@ -1247,8 +1250,6 @@ def _read_input_profile(platform: str, url: str) -> "tuple[Optional[dict], bool]
         meta = profile_metadata.fetch_profile_metadata(url, "YouTube") or {}
         if meta.get("display_name") or meta.get("bio"):
             return meta, True
-        # No name read, by the page or by the backup reader. Say so when the channel is
-        # positively missing (404).
         try:
             missing = profile_metadata.profile_is_missing(url, "YouTube")
         except Exception:  # noqa: BLE001 — a probe failure is not evidence of a bad handle
@@ -1323,16 +1324,19 @@ def _validate_input_handle(
             reason=(f"The supplied profile's name ('{shown}') does not include the "
                     "talent's surname — likely a different person; manual review needed."),
         )
-    # A channel that never mentions the name is another person's: the model has accepted
-    # "weezer" for an attorney general, and a Verified channel then vouches for the rest of
-    # the row. Films, shows and games are exempt: clients give the studio's channel there.
+    # A channel that never mentions the name is another person's. Titles are exempt:
+    # clients give the studio's channel there.
     if (platform == "YouTube"
             and not (category_check.categories(_row_taxonomy(wiki_meta.input_metadata)[0])
                      & category_check.WORK_CATEGORIES)
             and not any(shares_a_name(n, str(meta.get("display_name") or ""),
                                       str(meta.get("bio") or ""),
                                       social_urls.handle_from_url(url, platform))
-                        for n in {talent, wiki_meta.name, wiki_meta.talent} if n)):
+                        for n in {talent, wiki_meta.name, wiki_meta.talent} if n)
+            # The whole alias must match: some are a bare first name.
+            and not any(_is_named_after(str(meta.get("display_name") or ""),
+                                        social_urls.handle_from_url(url, platform), alias)
+                        for alias in wiki_meta.aliases)):
         shown = str(meta.get("display_name") or "")[:60]
         return VerificationResult(
             platform=platform, best_candidate=url, status=STATUS_MANUAL, held=True,
@@ -1378,9 +1382,28 @@ def _is_named_after(shown: str, handle: str, name: str) -> bool:
     return set(words) <= set(name_words(shown)) or in_the_handle
 
 
+# Words around a name that do not make it another account.
+_NAME_FILLER = frozenset({"news", "real", "dr", "mr", "mrs", "ms", "jr", "sr", "ii", "iii"})
+_HANDLE_FILLER_RE = re.compile(
+    r"(?:the|real|official|iam|im|its|mrs?|ms|dr|jr|sr|tv|news|hq|page|channel|movie|film|"
+    r"show|series|podcast|game|usa?|uk|\d)*")
+
+
+def _is_named_exactly(shown: str, handle: str, name: str) -> bool:
+    """Named after the subject and nothing more, unlike "MrBeast Gaming"."""
+    if not _is_named_after(shown, handle, name):
+        return False
+    core = core_name(name)
+    if shown:
+        return set(category_check.extra_words(core, shown)) <= _NAME_FILLER
+    rest = squash(handle)
+    for word in sorted(name_words(core), key=len, reverse=True):
+        rest = rest.replace(word, "", 1)
+    return bool(_HANDLE_FILLER_RE.fullmatch(rest))
+
+
 def _live_bio_link_name(platform: str, url: str) -> Optional[str]:
-    """What the linked page calls itself when it is live ("" when it is live but the
-    platform shows no name), or None when it is dead, private or could not be opened."""
+    """The linked page's name, "" when live without one, None when dead or unreadable."""
     if profile_metadata.profile_is_missing(url, platform):
         return None
     if platform == "X":
@@ -1400,8 +1423,8 @@ def _validate_bio_candidate(
     options: search_options.SearchOptions,
 ) -> Optional[VerificationResult]:
     """
-    Check a profile the client's own confirmed page links to. Live and named after the
-    subject is enough: the owner published it. Anything else is judged like a search hit.
+    Check a profile the client's own confirmed page links to. Live and named exactly as
+    the subject is enough: the owner published it. Anything else is judged like a search hit.
 
     The link was published by the client's own trusted profile, so it is first-party
     evidence — recorded as such so a genuine account is not lost to thin metadata —
@@ -1412,8 +1435,8 @@ def _validate_bio_candidate(
     """
     shown = _live_bio_link_name(platform, url)
     if (shown is not None
-            and _is_named_after(shown, social_urls.handle_from_url(url, platform),
-                                wiki_meta.name or wiki_meta.talent)
+            and _is_named_exactly(shown, social_urls.handle_from_url(url, platform),
+                                  wiki_meta.name or wiki_meta.talent)
             and not verification_service.declares_non_official(url, shown)):
         return VerificationResult(
             platform=platform, best_candidate=url, status=STATUS_VERIFIED, confidence=95,
@@ -1439,8 +1462,7 @@ def _validate_bio_candidate(
 
 
 def _conflicts_with_client_link(platform: str, url: str, input_handles: Dict[str, str]) -> bool:
-    """The client gave another link for this platform: theirs is checked on its own and a
-    bio never replaces it."""
+    """The client gave another link for this platform."""
     given = input_handles.get(platform, "")
     return bool(given) and not _same_profile(given, url, platform)
 
@@ -1448,11 +1470,7 @@ def _conflicts_with_client_link(platform: str, url: str, input_handles: Dict[str
 def _confirm_instagram_from_youtube(
     results: Dict[str, VerificationResult], name: str, category: str,
 ) -> Dict[str, VerificationResult]:
-    """
-    An Instagram account in doubt is Verified when the row's Verified YouTube channel links
-    to that same account. Its page must have opened and be public. A studio's channel links
-    to the studio's Instagram, so a film's or show's channel must carry the title.
-    """
+    """Verify a doubtful Instagram account that the row's Verified YouTube channel links to."""
     instagram, youtube = results.get("Instagram"), results.get("YouTube")
     if (not instagram or not youtube or instagram.status != STATUS_MANUAL
             or not instagram.best_candidate or youtube.status != STATUS_VERIFIED):
@@ -1907,8 +1925,7 @@ def _pick_no_wiki_candidate(
 
 
 def _describe_confirmed(resolved: Dict[str, VerificationResult]) -> List[str]:
-    """The row's Verified Instagram and YouTube accounts in their own words. Both pages were
-    read when they were confirmed, so this comes from the run's cache."""
+    """The row's Verified Instagram and YouTube accounts in their own words."""
     lines = []
     for platform in sorted(_TRUSTED_INPUT_PLATFORMS):
         result = resolved.get(platform)
@@ -1924,8 +1941,7 @@ def _hold_another_subject(result: VerificationResult, candidates: List[dict], pl
                           name: str, record: Optional[Dict[str, str]],
                           known_profiles: Dict[str, str],
                           confirmed: Callable[[], List[str]]) -> VerificationResult:
-    """An account Verified only because its handle matches another one: read what it says
-    about itself, and leave it to a human when that is another person or organisation."""
+    """Hold an account that shares a handle but describes someone else."""
     chosen = _chosen_candidate(result, candidates)
     if (result.status != STATUS_VERIFIED or chosen is None
             or category_check.is_vouched_for(chosen)
@@ -1947,11 +1963,7 @@ def _decide_no_wiki_platform(
     record: Optional[Dict[str, str]] = None,
     confirmed: Callable[[], List[str]] = list,
 ) -> VerificationResult:
-    """
-    Decide one no-Wikipedia platform: accounts of the wrong category are left out, the
-    best of the rest is picked, and the pick is then checked against what a name search
-    alone cannot settle — the client's own link, the full title, a short common name.
-    """
+    """Decide one platform of a row without a Wikipedia page."""
     fitting, unclear_category = category_check.split_by_category(
         talent, category, candidates, wrong_elsewhere)
     if candidates and not fitting:
@@ -2201,7 +2213,7 @@ def _row_apify_phase(
 ) -> Dict[str, VerificationResult]:
     """Phase 2 for one row: Apify backup for the platforms Serper didn't Verify."""
     final = dict(phase1)
-    failing = [p for p, r in phase1.items() if r.status not in _GOOD_STATUSES]
+    failing = [p for p, r in phase1.items() if _needs_apify_backup(r)]
     if not failing:
         return final
 
@@ -2327,9 +2339,17 @@ def _corroborate_row(
             # above only covers a cell the guard ALREADY downgraded; a parent/system
             # account that reached Manual via an evidence shortfall (held=False) isn't
             # excluded, and rescue can promote it to Verified — so re-check it here. The
-            # guard reads the URL/display name (reliable), unlike the private flag, which
-            # ``held`` already handles; private is deliberately NOT re-detected here.
+            # guard reads the URL/display name.
             res = _guard_subentity(res, [cand], wiki_meta.name or talent, platform)
+            # Repeat the private and owner checks; the owner is not asked about a client's link.
+            if res.status == STATUS_VERIFIED:
+                if (cand.get("meta") or {}).get("private"):
+                    cand[_PRIVATE_REVIEW_FLAG] = True
+                res = _route_private_to_manual(res, [cand])
+                if not _is_the_clients_link(results[platform]):
+                    res = _hold_unread_instagram(res, [cand], platform)
+                    res = _check_owner(res, [cand], platform, wiki_meta.name or talent,
+                                       wiki_meta.input_metadata, lambda rest: res)
         except Exception as exc:  # noqa: BLE001
             print(f"  [CORROBORATE] {platform} | {talent} error: {exc.__class__.__name__}")
             return platform, results[platform]
@@ -2366,26 +2386,36 @@ def _is_the_rows_own_studio(channel_url: str, record: Optional[Dict[str, str]]) 
     return ""
 
 
+def _is_the_titles_own_channel(name: str, url: str) -> bool:
+    """Does this channel carry the title, and not as a fan page?"""
+    meta = profile_metadata.fetch_profile_metadata(url, "YouTube") or {}
+    return (category_check.shows_title(name, {"url": url, "meta": {
+                "display_name": str(meta.get("display_name") or "")}})
+            and not verification_service.declares_non_official(
+                url, str(meta.get("display_name") or "")))
+
+
 def _apply_yt_distributor_override(
     results: Dict[str, VerificationResult], distributor_url: str,
-    record: Optional[Dict[str, str]] = None,
+    record: Optional[Dict[str, str]] = None, name: str = "", rejected: str = "",
 ) -> Dict[str, VerificationResult]:
-    """
-    Surface the studio's YouTube channel the client gave for this title. It is Verified
-    when it is named after the network or studio in the same row, else a flagged fallback.
+    """Show the studio's YouTube channel the client gave when no title channel was found.
 
-    The input carried a shared channel ("<channel>|<title>") that is not this
-    title's own, so it was kept out of discovery. If discovery then found no
-    title-specific channel, we still show the distributor URL — flagged Manual
-    Review — instead of a bare "Not Found", so the analyst has the lead. A real
-    title channel that discovery DID find is left untouched.
+    Verified when named after the row's network or studio, else Manual Review. A title's own
+    channel is kept, and a channel an analyst rejected is not offered again.
     """
-    if not distributor_url:
+    if not distributor_url or (rejected and _same_profile(distributor_url, rejected, "YouTube")):
         return results
     yt = results.get("YouTube")
     if yt and yt.status == STATUS_VERIFIED:
         return results  # discovery confirmed a title-specific channel — keep it
     studio = _is_the_rows_own_studio(distributor_url, record)
+    if (studio and name and yt and yt.best_candidate and yt.status == STATUS_MANUAL
+            and _is_the_titles_own_channel(name, yt.best_candidate)):
+        note = f"The client also gave the studio's channel: {distributor_url}."
+        if note in (yt.reason or ""):
+            return results
+        return {**results, "YouTube": replace(yt, reason=f"{note} {yt.reason or ''}".strip())}
     if studio:
         return {**results, "YouTube": VerificationResult(
             platform="YouTube", best_candidate=distributor_url, status=STATUS_VERIFIED,
@@ -2413,7 +2443,9 @@ def _finish_row(results: Dict[str, VerificationResult], row: Dict[str, Any],
     record = row.get("record") or {}
     results = _confirm_instagram_from_youtube(
         results, row.get("talent", ""), _row_taxonomy(record)[0])
-    return _apply_yt_distributor_override(results, row.get("yt_distributor", ""), record)
+    return _apply_yt_distributor_override(
+        results, row.get("yt_distributor", ""), record, row.get("talent", ""),
+        ((row.get("decisions") or {}).get("rejected") or {}).get("YouTube") or "")
 
 
 def _assemble_row_out(results: Dict[str, VerificationResult],
@@ -2556,7 +2588,8 @@ def _resolve_row_result(
             talent, input_handles, input_metadata, decisions, options,
             resolved, platform_progress)
         final = _finish_row(
-            final, {"talent": talent, "yt_distributor": yt_distributor_url, "record": input_metadata})
+            final, {"talent": talent, "yt_distributor": yt_distributor_url,
+                    "record": input_metadata, "decisions": decisions})
         return _assemble_row_out(final)  # no Wikipedia ground truth for this row
 
     # Phase 1 — Serper-primary discovery + verification.
@@ -2567,7 +2600,7 @@ def _resolve_row_result(
                                resolved=resolved)
 
     # Phase 2 — Apify backup, only if some platform isn't Verified.
-    failing = [p for p, r in phase1.items() if r.status not in _GOOD_STATUSES]
+    failing = [p for p, r in phase1.items() if _needs_apify_backup(r)]
     if failing:
         if apify_candidates is None:
             try:
@@ -2584,7 +2617,8 @@ def _resolve_row_result(
     # (Verified) on other platforms this run.
     final = _corroborate_row(talent, wiki_meta, final, options=options)
     final = _finish_row(
-            final, {"talent": talent, "yt_distributor": yt_distributor_url, "record": input_metadata})
+            final, {"talent": talent, "yt_distributor": yt_distributor_url,
+                    "record": input_metadata, "decisions": decisions})
     return _assemble_row_out(final, wiki_meta.wikipedia_url or wiki_url)
 
 
@@ -2619,8 +2653,7 @@ def _clean_wiki_url(raw: str, talent: str = "") -> str:
     The cell is sometimes two URLs mashed together (no separator) or whitespace-
     separated — e.g. ``http://…/wiki/Bitsie_Tullochhttp://…/wiki/Bitsie_Tulloch``.
     Left as-is, the REST-summary title becomes a concatenation and the call 404s.
-    Keep the first URL whose page is named after the talent, else the first one: the
-    cell for "Speaker Mike Johnson" lists the "Michael Johnson" name page before his own.
+    Keep the first URL whose page is named after the talent, else the first one.
     """
     s = (raw or "").strip()
     if not s:
@@ -2780,7 +2813,8 @@ def run_pipeline_on_dataframe(
         return {"idx": idx, "row_label": row_label, "talent": talent,
                 "wiki_meta": wiki_meta, "wiki_url": wiki_url, "phase1": phase1,
                 "cancelled": False, "has_wiki": has_wiki,
-                "yt_distributor": yt_distributor, "record": input_metadata}
+                "yt_distributor": yt_distributor, "record": input_metadata,
+                "decisions": decisions_by_talent.get(talent.lower(), {})}
 
     workers = max(1, min(PIPELINE_ROW_WORKERS, total or 1))
     phase_a: List[dict] = []
@@ -2791,7 +2825,8 @@ def run_pipeline_on_dataframe(
             # soon as it is known — the same assembly the Serper companion uses
             # below — so a checkpoint during Phase A, or a stop before the Apify
             # batch, preserves it. Phase B overwrites it with the fuller result.
-            prov = _finish_row(res["phase1"], res)
+            # Reused below: finishing a row can read paid pages.
+            prov = res["finished"] = _finish_row(res["phase1"], res)
             wiki_out = res["wiki_meta"].wikipedia_url or res.get("wiki_url", "")
             for col, val in _assemble_row_out(prov, wiki_out).items():
                 df.at[res["row_label"], col] = val
@@ -2808,7 +2843,7 @@ def run_pipeline_on_dataframe(
     failing_talents = sorted({
         r["talent"] for r in phase_a
         if not r.get("cancelled") and r.get("has_wiki")  # no-wiki rows: no Apify backup
-        and any(v.status not in _GOOD_STATUSES for v in r["phase1"].values())
+        and any(_needs_apify_backup(v) for v in r["phase1"].values())
     })
     if stopped:
         print("[PIPELINE] Stop requested — skipping the Apify backup pass; "
@@ -2829,13 +2864,12 @@ def run_pipeline_on_dataframe(
         # Apify/LLM calls — partial results are still saved and viewable.
         wiki_out = r["wiki_meta"].wikipedia_url or r.get("wiki_url", "")
         if r.get("cancelled") or _is_cancelled(should_cancel):
-            return r["row_label"], r["idx"], _assemble_row_out(r["phase1"], wiki_out)
+            return r["row_label"], r["idx"], _assemble_row_out(r["finished"], wiki_out)
         # No-wiki rows are already final from Phase 0 + Serper corroboration — no
         # Apify backup, no LLM cross-platform corroboration (both need a verdict
         # to adjudicate, which only the Wikipedia flow has).
         if not r.get("has_wiki"):
-            final = _finish_row(r["phase1"], r)
-            return r["row_label"], r["idx"], _assemble_row_out(final, wiki_out)
+            return r["row_label"], r["idx"], _assemble_row_out(r["finished"], wiki_out)
         try:
             final = _row_apify_phase(
                 r["talent"], r["wiki_meta"], r["phase1"], apify_map.get(r["talent"], {}),
@@ -2846,8 +2880,7 @@ def run_pipeline_on_dataframe(
             out = _assemble_row_out(final, wiki_out)
         except Exception as exc:  # noqa: BLE001
             print(f"  [PIPELINE] Apify phase failed for '{r['talent']}': {exc}")
-            final = _finish_row(r["phase1"], r)
-            out = _assemble_row_out(final, wiki_out)
+            out = _assemble_row_out(r["finished"], wiki_out)
         return r["row_label"], r["idx"], out
 
     done = 0
@@ -2870,8 +2903,7 @@ def run_pipeline_on_dataframe(
     serper_df = df.copy()
     for r in phase_a:
         wiki_out = r["wiki_meta"].wikipedia_url or r.get("wiki_url", "")
-        phase1 = _finish_row(r["phase1"], r)
-        for col, val in _assemble_row_out(phase1, wiki_out).items():
+        for col, val in _assemble_row_out(r["finished"], wiki_out).items():
             serper_df.at[r["row_label"], col] = val
     df.attrs["serper_df"] = serper_df
 
