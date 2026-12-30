@@ -46,6 +46,9 @@ import requests
 
 from app.common.retry import request_with_retry
 from app.common import cost
+from app.common.names import name_words, squash, strip_release_year
+from app.output.profile_metadata import host_of
+from app.verification import category_check
 
 # ── Primary LLM: Anthropic (Claude) ──
 # Read the user's env spelling (ANTROPIC_API_KEY) first, then the correct one.
@@ -194,7 +197,7 @@ def _third_party_framing(cand: Dict[str, Any]) -> str:
 
 
 def _tokens(text: str) -> List[str]:
-    return [t for t in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(t) > 1]
+    return [t for t in name_words(text) if len(t) > 1]
 
 
 def _is_ordered_subsequence(needle: List[str], haystack: List[str]) -> bool:
@@ -375,6 +378,72 @@ def _authenticity_block(talent: str, ground_truth: Dict[str, Any],
     return ""
 
 
+# Withhold Verified when only the names agree.
+
+# Text every profile page or search result carries, whoever owns the account.
+_BOILERPLATE_RE = re.compile(
+    r"[\d][\d.,]*\s*[KMB]?\+?\s+(?:followers|following|posts|likes|subscribers|videos|"
+    r"talking about this|were here)|see (?:instagram )?photos(?: and videos)? from|"
+    r"instagram photos and videos|log ?in|sign ?up|forgot (?:account|password)\??|"
+    r"on (?:instagram|facebook|tiktok|x)|facebook|instagram|tiktok|\bx\b|twitter|official|"
+    r"\(@[\w.]+\)|@[\w.]+", re.I)
+_LETTER_WORD_RE = re.compile(r"[^\W\d_]{3,}")
+_MIN_SNIPPET_WORDS = 4
+# Chinese, Japanese, Korean, Thai and Lao run words together, so count letters instead.
+_MIN_UNSPACED_LETTERS = 8
+
+#: Client and Wikidata links are often stale on Facebook, so that page must be read.
+_VOUCHED_SOURCES = frozenset({"input", "wikidata", "official_website", "bio"})
+_VOUCHED_SOURCES_FACEBOOK = frozenset({"official_website", "bio"})
+
+_WORK_ENTITY_TYPES = frozenset({
+    "film", "movies", "movie", "tv shows", "tv show", "television series",
+    "video game", "film series",
+})
+
+
+def _is_unspaced_letter(ch: str) -> bool:
+    return (ch.isalpha() and ord(ch) > 0x2E7F) or 0x0E00 <= ord(ch) <= 0x0EFF
+
+
+def _has_cross_reference(cand: Dict[str, Any]) -> bool:
+    meta = cand.get("meta") or {}
+    return bool(meta.get("anchor_handle_match") or meta.get("backlink_to_client_profile"))
+
+
+def _page_was_read(name: str, cand: Dict[str, Any]) -> bool:
+    """True when we saw the account's own words, on its page or in Google's result."""
+    meta = cand.get("meta") or {}
+    if meta.get("bio") or meta.get("display_name") or meta.get("verified"):
+        return True
+    snippet = str(meta.get("snippet") or (
+        meta.get("serper_snippet") if _snippet_is_first_party(cand) else "") or "")
+    words = (set(_LETTER_WORD_RE.findall(_BOILERPLATE_RE.sub(" ", snippet).lower()))
+             - set(_LETTER_WORD_RE.findall((name or "").lower())))
+    unspaced = sum(_is_unspaced_letter(ch) for word in words for ch in word)
+    return len(words) >= _MIN_SNIPPET_WORDS or unspaced >= _MIN_UNSPACED_LETTERS
+
+
+def _name_only_block(platform: str, ground_truth: Dict[str, Any],
+                     cand: Dict[str, Any]) -> "tuple[str, bool]":
+    """``(reason to withhold Verified or "", whether to hold it for a human)``."""
+    source = cand.get("source")
+    facebook = platform == "Facebook"
+    vouched = source in (_VOUCHED_SOURCES_FACEBOOK if facebook else _VOUCHED_SOURCES)
+    cross_reference = _has_cross_reference(cand)
+    # On Facebook a reused handle does not show that the page is live.
+    if (not vouched and not (cross_reference and not facebook)
+            and not _page_was_read(str(ground_truth.get("name") or ""), cand)):
+        return "The profile page could not be read, so only its name matches.", facebook
+
+    is_work = str(ground_truth.get("entity_type", "")).strip().lower() in _WORK_ENTITY_TYPES
+    if (is_work and source != "input" and not cross_reference
+            and not any(ground_truth.get(k) for k in _IDENTITY_SIGNALS)):
+        return ("Only the title is known for this work, so a different work with the same "
+                "name cannot be ruled out."), False
+    return "", False
+
+
 def _handle_from(url: str) -> str:
     m = re.search(r"(?:https?://)?[^/]+/(?:@|c/|channel/|user/)?([^/?#]+)", url or "")
     return m.group(1) if m else ""
@@ -393,6 +462,30 @@ def _handle_declares_non_official(cand: Dict[str, Any]) -> str:
             if token in squashed:
                 return token
     return ""
+
+
+def declares_non_official(url: str, shown: str = "") -> bool:
+    """A fan, tribute or parody account by its own handle or name."""
+    return bool(_handle_declares_non_official({"url": url, "meta": {"username": shown}}))
+
+
+def describes_a_third_party(cand: Dict[str, Any]) -> bool:
+    """An account that says it is ABOUT the subject: "fan page", "news on ..."."""
+    return bool(_third_party_framing(cand))
+
+
+def _is_the_sites_studio_channel(platform: str, ground_truth: Dict[str, Any],
+                                 cand: Dict[str, Any]) -> bool:
+    """A studio channel is official when the title's website and the channel point to each other."""
+    meta = cand.get("meta") or {}
+    if (platform != "YouTube" or not cand.get("on_official_website")
+            or not meta.get("display_name") or describes_a_third_party(cand)
+            or declares_non_official(cand.get("url", ""), str(meta["display_name"]))):
+        return False
+    site = host_of(str(ground_truth.get("official_website") or ""))
+    title = squash(strip_release_year(str(ground_truth.get("name") or "")))
+    return bool(site and site in (meta.get("linked_hosts") or [])
+                or len(title) >= 4 and title in squash(str(meta.get("bio") or "")))
 
 
 @dataclass
@@ -597,7 +690,7 @@ def _flatten_candidate(i: int, cand: dict) -> dict:
         "cross_source_agreement": meta.get("found_by_serper_and_apify", ""),
     }
     # Fold in anything else observed (serper_results, dates, sitelinks, …).
-    handled = set(entry) | {"image", "found_by_serper_and_apify"}
+    handled = set(entry) | {"image", "found_by_serper_and_apify", "private_unknown", "linked_hosts"}
     extra = {k: v for k, v in meta.items() if k not in handled and v not in ("", None, [], {})}
     if extra:
         entry["other_metadata"] = extra
@@ -736,6 +829,16 @@ def _call_llm(system_msg: str, user_msg: str) -> dict:
     return _call_openai(system_msg, user_msg)
 
 
+def _client_category(wiki_meta: Dict[str, Any]) -> str:
+    """The category column of the client's own row, or ""."""
+    provided = {str(k).lower(): v for k, v in (wiki_meta.get("provided_metadata") or {}).items()}
+    for key in ("title_category", "category", "brand_type"):
+        value = str(provided.get(key) or "").strip()
+        if value:
+            return value
+    return ""
+
+
 def verify_platform(
     platform: str,
     wiki_meta: Dict[str, Any],
@@ -751,6 +854,16 @@ def verify_platform(
     if not candidates:
         return VerificationResult(platform=platform, status=STATUS_NOT_FOUND,
                                   reason="No candidate links to verify.")
+
+    # The search is by name only, so check the client's category first.
+    subject = str(wiki_meta.get("name") or "")
+    category = _client_category(wiki_meta)
+    fitting, unclear_category = category_check.split_by_category(subject, category, candidates)
+    if not fitting:
+        return VerificationResult(
+            platform=platform, status=STATUS_NOT_FOUND,
+            reason=category_check.wrong_category_reason(category, candidates))
+    candidates = fitting
 
     valid_urls = {c.get("url", "") for c in candidates if c.get("url")}
 
@@ -857,6 +970,26 @@ def verify_platform(
             status = STATUS_MANUAL
             reason = f"{block} {reason or ''}".strip()
 
+    # A name-only match, a studio account or an unclear category needs a human.
+    held = False
+    if status == STATUS_VERIFIED and best:
+        chosen = next((c for c in candidates if c.get("url") == best), None)
+        if chosen is not None:
+            block, held = _name_only_block(platform, wiki_meta, chosen)
+            if (not block and category_check.categories(category) & category_check.WORK_CATEGORIES
+                    and chosen.get("source") not in ("input", "bio")
+                    and category_check.names_no_title_word(subject, chosen)
+                    and not _is_the_sites_studio_channel(platform, wiki_meta, chosen)):
+                block, held = ("The account name does not mention the title; it may be a "
+                               "studio or distributor."), True
+            if not block and best in unclear_category:
+                block = category_check.unclear_category_reason(category)
+            if block:
+                status = STATUS_MANUAL
+                confidence = min(confidence, 70)
+                reason = f"{block} {reason or ''}".strip()
+                print(f"  [VERIFY] {platform} not proven beyond the name -> manual review")
+
     # FINAL OVERRIDE. An explicit non-official token in the chosen handle itself
     # ("…Unofficial", "…Fanpage", "parody", "tribute") self-declares the account is
     # NOT the person's own, so it collapses to Wrong whatever the guards above
@@ -885,6 +1018,7 @@ def verify_platform(
         rejected=rejected if isinstance(rejected, list) else [rejected],
         decision=decision,
         source_meta=chosen_meta,
+        held=held and status == STATUS_MANUAL,
     )
     print(f"  [VERIFY] {platform} -> {status} ({confidence}) | {best or '(none)'}")
     return result

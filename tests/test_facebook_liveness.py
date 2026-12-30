@@ -26,6 +26,7 @@ def test_fb_real_page_is_not_dead(monkeypatch):
 
 
 def test_fb_dead_vanity_is_dead(monkeypatch):
+    monkeypatch.setattr(pm, "facebook_plugin_name", lambda u: "")
     pm.clear_cache(); monkeypatch.setattr(pm, "_fetch_html", lambda u: DEAD)
     assert pm._facebook_page_is_dead("https://www.facebook.com/uga.edu") is True
 
@@ -50,6 +51,7 @@ def _route_fb(monkeypatch):
 
 
 def test_drop_missing_drops_a_dead_facebook_candidate(monkeypatch):
+    monkeypatch.setattr(pm, "facebook_plugin_name", lambda u: "")
     pm.clear_cache(); monkeypatch.setattr(pm, "_fetch_html", lambda u: DEAD)
     _route_fb(monkeypatch)
     cands = [{"url": "https://www.facebook.com/uga.edu", "source": "serper", "meta": {}}]

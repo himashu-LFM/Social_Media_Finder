@@ -1,0 +1,3876 @@
+[
+ {
+  "id": 1,
+  "name": "Human",
+  "kind": "hard",
+  "why": "1 aam shabd, film",
+  "row": {
+   "title": "Human - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Limited\nStudio - Independent",
+   "genre": "Horror",
+   "primary_genre": "Horror",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-23",
+   "network": "Dark Sky Films",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/human_2025",
+   "imdb_id": "http://www.imdb.com/title/tt30294376"
+  },
+  "answers": {},
+  "studio": [
+   "darkskyfilms",
+   "dsf2006",
+   "ucnvh4agpzlnbr0z9-fajaqw"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Hexed",
+  "kind": "hard",
+  "why": "1 shabd, film",
+  "row": {
+   "title": "Hexed - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Adventure\nAnimation\nComedy\nFamily\nFantasy",
+   "primary_genre": "Animation",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-25",
+   "network": "Walt Disney Animation Studios",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Hexed_(2026_film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/hexed_2026",
+   "imdb_id": "http://www.imdb.com/title/tt38077943"
+  },
+  "answers": {},
+  "studio": [
+   "disneyanimation",
+   "uc_976xmxpgzia290hqtk-9g"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "The Devils",
+  "kind": "hard",
+  "why": "aam shabd, sports teams ka bhi naam",
+  "row": {
+   "title": "The Devils - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Limited\nStudio - Major",
+   "genre": "Biography\nDrama\nHistory",
+   "primary_genre": "Biography",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-16",
+   "network": "Warner Bros.",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Devils_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/the_devils",
+   "imdb_id": "http://www.imdb.com/title/tt0066993"
+  },
+  "answers": {},
+  "studio": [
+   "ucjmjdm5prkbulvizdyywb6g",
+   "warnerbros",
+   "warnerbrospictures"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Cliffhanger (2027)",
+  "kind": "hard",
+  "why": "saal wala naam, purani film bhi hai",
+  "row": {
+   "title": "Cliffhanger (2027) - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Language Type - English\nRelease - Wide\nStudio - Independent",
+   "genre": "Action\nAdventure\nThriller",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2027-02-24",
+   "network": "Row K Entertainment",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Cliffhanger_(2026_film)\nhttp://en.wikipedia.org/wiki/Cliffhanger_(2027_film)\nhttp://en.wikipedia.org/wiki/Cliffhanger_(upcoming_film)\nhttp://en.wikipedia.org/wiki/Untitled_Cliffhanger_film",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/cliffhanger",
+   "imdb_id": "http://www.imdb.com/title/tt1441251"
+  },
+  "answers": {},
+  "studio": [
+   "rowkpresents",
+   "ucc54ww8efdutggxlsyg3vbg"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Hershey",
+  "kind": "hard",
+  "why": "film, par naam chocolate brand ka",
+  "row": {
+   "title": "Hershey - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Biography\nDrama\nHistory\nRomance",
+   "primary_genre": "Biography",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-25",
+   "network": "Angel Studios",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Hershey_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/hershey",
+   "imdb_id": "http://www.imdb.com/title/tt17055444/"
+  },
+  "answers": {},
+  "studio": [
+   "angelstudiosinc",
+   "ucqijtywmledsfqmqay0ygma"
+  ],
+  "must_not": {
+   "Instagram": [
+    "hersheycompany",
+    "hersheys",
+    "hersheyschocolateworld"
+   ],
+   "Facebook": [
+    "hersheycompany",
+    "hersheys",
+    "hersheyschocolateworld"
+   ],
+   "YouTube": [
+    "hersheycompany",
+    "hersheys",
+    "hersheyschocolateworld"
+   ],
+   "TikTok": [
+    "hersheycompany",
+    "hersheys",
+    "hersheyschocolateworld"
+   ],
+   "X": [
+    "hersheycompany",
+    "hersheys",
+    "hersheyschocolateworld"
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "name": "Time (BritBox)",
+  "kind": "hard",
+  "why": "1 shabd, magazine ka bhi naam",
+  "row": {
+   "title": "Time (BritBox) - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - English\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Crime\nDrama",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-22",
+   "network": "BritBox",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Time_(2021_TV_series)",
+   "imdb_id": "http://www.imdb.com/title/tt13138834"
+  },
+  "answers": {},
+  "studio": [
+   "britbox",
+   "uc0yd7ryo26cabkox4rjkczg"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "Storm",
+  "kind": "hard",
+  "why": "1 aam shabd, TV",
+  "row": {
+   "title": "Storm - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - Other\nNetwork - Streaming\nProgram Type - TV Movie",
+   "genre": "Action\nDrama\nRomance",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2027-01-15",
+   "network": "Amazon Prime Video",
+   "imdb_id": "http://www.imdb.com/title/tt40639469"
+  },
+  "answers": {},
+  "studio": [
+   "amazonmgmstudios",
+   "amazonstudios",
+   "primevideo",
+   "ucf5cjdjvsfvtvihkfmkawaa",
+   "ucqjwttnahheg5w4un0udnuq"
+  ],
+  "must_not": {
+   "Instagram": [
+    "join.the.storm",
+    "jointhestorm"
+   ],
+   "Facebook": [
+    "join.the.storm",
+    "jointhestorm"
+   ],
+   "YouTube": [
+    "join.the.storm",
+    "jointhestorm"
+   ],
+   "TikTok": [
+    "join.the.storm",
+    "jointhestorm"
+   ],
+   "X": [
+    "join.the.storm",
+    "jointhestorm"
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "name": "Under Siege (Netflix)",
+  "kind": "hard",
+  "why": "purani film ka bhi naam",
+  "row": {
+   "title": "Under Siege (Netflix) - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - Other\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Drama\nHistory\nThriller",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-06",
+   "network": "Netflix",
+   "imdb_id": "http://www.imdb.com/title/tt37762350"
+  },
+  "answers": {},
+  "studio": [
+   "netflix",
+   "newonnetflix",
+   "ucwoa1zgywlbqmigxe4qlvuw"
+  ]
+ },
+ {
+  "id": 9,
+  "name": "Beat Bobby Flay: Holiday Throwdown",
+  "kind": "hard",
+  "why": "special, main show ka account",
+  "row": {
+   "title": "Beat Bobby Flay: Holiday Throwdown - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Prime Time\nLanguage Type - English\nNetwork - Ad Supported Cable\nProgram Type - Series",
+   "genre": "Reality",
+   "primary_genre": "Reality",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-17",
+   "network": "Food Network",
+   "imdb_id": "http://www.imdb.com/title/tt33883905"
+  },
+  "answers": {},
+  "studio": [
+   "foodnetwork",
+   "foodnetworktv",
+   "uc8y-jrv8or3s2ix4vidkzta"
+  ]
+ },
+ {
+  "id": 10,
+  "name": "The Devil's Plan",
+  "kind": "hard",
+  "why": "accent/apostrophe, Netflix show",
+  "row": {
+   "title": "The Devil's Plan - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - Other\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Game Show\nReality",
+   "primary_genre": "Game Show",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-10",
+   "network": "Netflix",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Devil's_Plan",
+   "imdb_id": "http://www.imdb.com/title/tt27995115"
+  },
+  "answers": {},
+  "studio": [
+   "netflix",
+   "newonnetflix",
+   "ucwoa1zgywlbqmigxe4qlvuw"
+  ]
+ },
+ {
+  "id": 11,
+  "name": "Stronghold 4",
+  "kind": "hard",
+  "why": "game series ka 4th part",
+  "row": {
+   "title": "Stronghold 4 - DAR",
+   "title_category": "Video Game",
+   "title_sub_category": "Developer - FireFly Studios\nPlatform - PC",
+   "genre": "Rts (Real Time Strategy)\nStrategy",
+   "primary_genre": "Strategy",
+   "companies": "Pristine Brand",
+   "released_on": "2026-12-07",
+   "network": "Firefly Studios",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Stronghold_4"
+  },
+  "answers": {},
+  "studio": [
+   "fireflyworlds",
+   "ucwfwzwvciat2ucntguyf_2a"
+  ],
+  "must": {
+   "YouTube": [
+    "fireflyworlds",
+    "Verified"
+   ]
+  }
+ },
+ {
+  "id": 12,
+  "name": "Mr. Beat",
+  "kind": "hard",
+  "why": "MrBeast se milta naam",
+  "row": {
+   "title": "Mr. Beat - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Education",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mr._Beat",
+   "imdb_id": "http://www.imdb.com/name/nm13067205"
+  },
+  "answers": {
+   "Instagram": [
+    "iammrbeat"
+   ],
+   "Facebook": [
+    "iammrbeat"
+   ],
+   "YouTube": [
+    "iammrbeat",
+    "ucmyeselo6axbrcuspf7s9dq"
+   ],
+   "TikTok": [
+    "iammrbeat"
+   ],
+   "X": [
+    "beatmastermatt"
+   ]
+  }
+ },
+ {
+  "id": 13,
+  "name": "Mr. Harris",
+  "kind": "hard",
+  "why": "bahut aam naam",
+  "row": {
+   "title": "Mr. Harris - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "YouTube": [
+    "mrharrisedu",
+    "uc6-z_7kapx4nyo6jt8-_0kg"
+   ]
+  }
+ },
+ {
+  "id": 14,
+  "name": "BTS",
+  "kind": "hard",
+  "why": "3 akshar ka naam",
+  "row": {
+   "title": "BTS - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Content Type - Music & Entertainment\nTalent Location - Korea, South\nTalent Nationality - South Korean\nTalent Post Language - Korean\nTalent Subtype - Musician - Group\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/BTS\nhttp://en.wikipedia.org/wiki/BTS_(band)",
+   "imdb_id": "http://www.imdb.com/name/nm7808003/"
+  },
+  "answers": {
+   "Instagram": [
+    "bts.bighitofficial"
+   ],
+   "Facebook": [
+    "bangtan.official"
+   ],
+   "YouTube": [
+    "bts",
+    "uclkaepwjdylmxsltoffvsyq"
+   ],
+   "TikTok": [
+    "bts_official_bighit"
+   ],
+   "X": [
+    "bts_bighit"
+   ]
+  }
+ },
+ {
+  "id": 15,
+  "name": "Nina Turner",
+  "kind": "hard",
+  "why": "politician, kai accounts",
+  "row": {
+   "title": "Nina Turner - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Nina_Turner",
+   "imdb_id": "http://www.imdb.com/name/nm5842445"
+  },
+  "answers": {
+   "Instagram": [
+    "ninaturnerohio"
+   ],
+   "Facebook": [
+    "ninaturner.oh"
+   ],
+   "YouTube": [
+    "ninaturner1366",
+    "ucoaktu2gst_xwlush9gsslg"
+   ],
+   "TikTok": [
+    "ninaturneroh"
+   ],
+   "X": [
+    "ninaturner"
+   ]
+  }
+ },
+ {
+  "id": 16,
+  "name": "Noah Ryan (Comedian)",
+  "kind": "hard",
+  "why": "aam naam",
+  "row": {
+   "title": "Noah Ryan (Comedian) - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "noahryancomedy"
+   ],
+   "YouTube": [
+    "noahryancomedy",
+    "ucd8nkx9ghi5_e2fa3e1as3g"
+   ],
+   "TikTok": [
+    "noahryancomedy"
+   ],
+   "X": [
+    "noahryancomedy"
+   ]
+  }
+ },
+ {
+  "id": 17,
+  "name": "Lights Out Podcast",
+  "kind": "hard",
+  "why": "aam naam ka podcast",
+  "row": {
+   "title": "Lights Out Podcast - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - Podcaster\nTalent Type - Media Personality",
+   "companies": "Pristine Brand",
+   "imdb_id": "http://www.imdb.com/title/tt15021548"
+  },
+  "answers": {
+   "Instagram": [
+    "lightsoutcast"
+   ],
+   "Facebook": [
+    "lightsoutcast"
+   ],
+   "YouTube": [
+    "lightsoutpodcast",
+    "uc2rpfy8db0fiu-ise_pqrla"
+   ],
+   "TikTok": [
+    "lightsoutcast"
+   ],
+   "X": [
+    "lightsoutcast"
+   ]
+  }
+ },
+ {
+  "id": 18,
+  "name": "Cavinder Twins",
+  "kind": "hard",
+  "why": "do log, alag accounts bhi",
+  "row": {
+   "title": "Cavinder Twins - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Subtype - Athlete - Basketball\nTalent Type - Athlete\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "cavindertwins"
+   ],
+   "Facebook": [
+    "102656189454629"
+   ],
+   "YouTube": [
+    "thecavindertwins",
+    "ucq2cgdty3gtzjurtcx09v_a"
+   ],
+   "TikTok": [
+    "cavindertwins"
+   ]
+  }
+ },
+ {
+  "id": 19,
+  "name": "Speaker Mike Johnson",
+  "kind": "hard",
+  "why": "aam naam, kai official accounts",
+  "row": {
+   "title": "Speaker Mike Johnson - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Michael_Johnson\nhttp://en.wikipedia.org/wiki/Mike_Johnson_(Louisiana_politician)"
+  },
+  "answers": {
+   "Instagram": [
+    "speakermjohnson"
+   ],
+   "Facebook": [
+    "speakerjohnson"
+   ],
+   "YouTube": [
+    "speakerjohnson",
+    "uczqbepeiadefvatsa53fx2q"
+   ],
+   "X": [
+    "speakerjohnson"
+   ]
+  }
+ },
+ {
+  "id": 20,
+  "name": "Lisa Fletcher",
+  "kind": "hard",
+  "why": "aam naam",
+  "row": {
+   "title": "Lisa Fletcher - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Journalist",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Lisa_Fletcher",
+   "imdb_id": "http://www.imdb.com/name/nm1783064"
+  },
+  "answers": {
+   "Instagram": [
+    "lisa_fletch"
+   ],
+   "Facebook": [
+    "lisafletcherreports"
+   ],
+   "X": [
+    "lisa_fletch"
+   ]
+  }
+ },
+ {
+  "id": 21,
+  "name": "MozART group official",
+  "kind": "hard",
+  "why": "naam me official",
+  "row": {
+   "title": "MozART group official - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "mozartgroup4"
+   ],
+   "Facebook": [
+    "mozartgroup"
+   ],
+   "YouTube": [
+    "mozartgrouptv",
+    "ucvgvs7vubt5jhxcegi6lhga"
+   ]
+  }
+ },
+ {
+  "id": 22,
+  "name": "Spotify (Japan)",
+  "kind": "hard",
+  "why": "desh wala account vs global",
+  "row": {
+   "title": "Spotify (Japan) - DAR",
+   "title_category": "Music and Entertainment",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "spotifyjp"
+   ],
+   "Facebook": [
+    "spotifyjp"
+   ],
+   "YouTube": [
+    "spotifyjp",
+    "ucgfc9pixmpxd9-53lqy-mdq"
+   ],
+   "TikTok": [
+    "spotifyjp"
+   ],
+   "X": [
+    "spotifyjp"
+   ]
+  }
+ },
+ {
+  "id": 23,
+  "name": "Spotify - Ireland",
+  "kind": "hard",
+  "why": "desh wala account vs global",
+  "row": {
+   "title": "Spotify - Ireland - DAR",
+   "title_category": "Music and Entertainment",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "spotifyuk"
+   ],
+   "Facebook": [
+    "spotifyireland"
+   ],
+   "X": [
+    "spotifyireland"
+   ]
+  }
+ },
+ {
+  "id": 24,
+  "name": "National Geographic Travel",
+  "kind": "hard",
+  "why": "parent brand natgeo",
+  "row": {
+   "title": "National Geographic Travel - DAR",
+   "title_category": "Publishers",
+   "companies": "Pristine Brand",
+   "network": "National Geographic"
+  },
+  "answers": {
+   "Instagram": [
+    "natgeotravel"
+   ],
+   "Facebook": [
+    "natgeotravel"
+   ],
+   "TikTok": [
+    "natgeo_travel"
+   ],
+   "X": [
+    "natgeotravel"
+   ]
+  },
+  "studio": [
+   "natgeo",
+   "nationalgeographic",
+   "ucpvm7bg6pxko1pr6k5kxg9a"
+  ]
+ },
+ {
+  "id": 25,
+  "name": "NIAC",
+  "kind": "hard",
+  "why": "chhota naam",
+  "row": {
+   "title": "NIAC - DAR",
+   "title_category": "Government Entities",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "niacouncil"
+   ],
+   "YouTube": [
+    "niacouncil",
+    "ucsvyoioqofgknj7e7-afkva"
+   ],
+   "TikTok": [
+    "niacouncil"
+   ],
+   "X": [
+    "niacouncil"
+   ]
+  }
+ },
+ {
+  "id": 26,
+  "name": "Tony Lewis Jr.",
+  "kind": "hard",
+  "why": "Jr. wala naam",
+  "row": {
+   "title": "Tony Lewis Jr. - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "imdb_id": "http://www.imdb.com/name/nm9039572"
+  },
+  "answers": {
+   "Instagram": [
+    "mrtonylewisjr"
+   ],
+   "X": [
+    "mrtonylewisjr"
+   ]
+  }
+ },
+ {
+  "id": 27,
+  "name": "My Therapist Says",
+  "kind": "hard",
+  "why": "aam jumla",
+  "row": {
+   "title": "My Therapist Says - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "mytherapistsays"
+   ],
+   "YouTube": [
+    "mythrpstsays",
+    "ucrixnvsbyecr7a71_ctmtpa"
+   ],
+   "TikTok": [
+    "mythrpstsays"
+   ],
+   "X": [
+    "mythrpstsays"
+   ]
+  }
+ },
+ {
+  "id": 28,
+  "name": "Matt Grant",
+  "kind": "hard",
+  "why": "bahut aam naam",
+  "row": {
+   "title": "Matt Grant - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - International\nTalent Type - Politician",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "mattgrantkxan"
+   ]
+  }
+ },
+ {
+  "id": 29,
+  "name": "Ohnoitsdapopo",
+  "kind": "hard",
+  "why": "ajeeb spelling",
+  "row": {
+   "title": "Ohnoitsdapopo - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "ohnoitsdapopo"
+   ],
+   "Facebook": [
+    "ohnoitsdapopo"
+   ],
+   "YouTube": [
+    "ohnoitsdapopo",
+    "ucinargaype6kxt0hppwnuta"
+   ],
+   "X": [
+    "ohnoitsdapopo"
+   ]
+  }
+ },
+ {
+  "id": 30,
+  "name": "Marie Gluesenkamp Perez",
+  "kind": "hard",
+  "why": "politician, kai accounts",
+  "row": {
+   "title": "Marie Gluesenkamp Perez - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Marie_Gluesenkamp_Perez",
+   "imdb_id": "http://www.imdb.com/name/nm14217704"
+  },
+  "answers": {
+   "Instagram": [
+    "mgpforcongress"
+   ],
+   "Facebook": [
+    "mgpforcongress"
+   ],
+   "YouTube": [
+    "mariegluesenkampperez9088",
+    "ucwptbtzdt2ip6fhbvpgbn8a"
+   ],
+   "TikTok": [
+    "mgpforcongress"
+   ],
+   "X": [
+    "mgpforcongress"
+   ]
+  }
+ },
+ {
+  "id": 31,
+  "name": "Namo Abdulla",
+  "kind": "hard",
+  "why": "kam jaana naam",
+  "row": {
+   "title": "Namo Abdulla - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Journalist",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "namo_abdulla"
+   ],
+   "YouTube": [
+    "namoabdulla"
+   ],
+   "X": [
+    "namo_abdulla"
+   ]
+  }
+ },
+ {
+  "id": 32,
+  "name": "Liberty Doll",
+  "kind": "hard",
+  "why": "aam shabd",
+  "row": {
+   "title": "Liberty Doll - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Internet Personality - Content Creator\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "imdb_id": "http://www.imdb.com/name/nm14104207"
+  },
+  "answers": {
+   "Instagram": [
+    "thelibertydoll"
+   ],
+   "Facebook": [
+    "thelibertydoll"
+   ],
+   "YouTube": [
+    "libertydoll",
+    "ucaegjv59flxgnn5bjdlsd3q"
+   ],
+   "TikTok": [
+    "liberty.doll"
+   ],
+   "X": [
+    "thelibertydoll"
+   ]
+  }
+ },
+ {
+  "id": 33,
+  "name": "Mike Lindell",
+  "kind": "hard",
+  "why": "kai fan/parody accounts",
+  "row": {
+   "title": "Mike Lindell - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Entrepreneur",
+   "companies": "Pristine Brand",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mike_Lindell",
+   "imdb_id": "http://www.imdb.com/name/nm7768324"
+  },
+  "answers": {
+   "Instagram": [
+    "michaeljlindell"
+   ],
+   "Facebook": [
+    "realmikelindell"
+   ],
+   "YouTube": [
+    "mikelindell4557",
+    "ucvo28_xno3ixadfenelob-g"
+   ],
+   "TikTok": [
+    "realmikejlindell"
+   ],
+   "X": [
+    "realmikelindell"
+   ]
+  }
+ },
+ {
+  "id": 34,
+  "name": "Monica Casey",
+  "kind": "hard",
+  "why": "aam naam",
+  "row": {
+   "title": "Monica Casey - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Journalist",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "monicacaseynews"
+   ],
+   "Facebook": [
+    "monicacaseynews"
+   ],
+   "YouTube": [
+    "monicacasey8077",
+    "uctvyeffy6e1nml_73f9zblq"
+   ],
+   "TikTok": [
+    "monicacaseynews"
+   ],
+   "X": [
+    "monicacaseynews"
+   ]
+  }
+ },
+ {
+  "id": 35,
+  "name": "Muslims of the World",
+  "kind": "hard",
+  "why": "aam jumla",
+  "row": {
+   "title": "Muslims of the World - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Type - Internet Personality",
+   "companies": "Pristine Brand"
+  },
+  "answers": {
+   "Instagram": [
+    "muslimsoftheworld"
+   ],
+   "TikTok": [
+    "muslimsoftheworld1"
+   ]
+  }
+ },
+ {
+  "id": 36,
+  "name": "The Cat in the Hat",
+  "kind": "hard",
+  "why": "purani film/kitaab ka bhi naam",
+  "row": {
+   "title": "The Cat in the Hat - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Language Type - English\nRelease - Wide\nStudio - Major",
+   "genre": "Adventure\nAnimation\nComedy\nFamily\nFantasy",
+   "primary_genre": "Animation",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-06",
+   "network": "Warner Bros.",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(2026_film)\nhttp://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(disambiguation)\nhttp://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/the_cat_in_the_hat",
+   "imdb_id": "http://www.imdb.com/title/tt2321555"
+  },
+  "answers": {
+   "Instagram": [
+    "catinthehatmovie"
+   ],
+   "Facebook": [
+    "catinthehatmovie"
+   ],
+   "TikTok": [
+    "catinthehatmovie"
+   ],
+   "X": [
+    "catinthehat"
+   ]
+  },
+  "studio": [
+   "ucjmjdm5prkbulvizdyywb6g",
+   "warnerbros",
+   "warnerbrospictures"
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Clayface",
+  "kind": "hard",
+  "why": "DC character ka naam",
+  "row": {
+   "title": "Clayface - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Horror\nSci Fi\nThriller",
+   "primary_genre": "Horror",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-23",
+   "network": "Warner Bros.",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Clayface_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/clayface",
+   "imdb_id": "http://www.imdb.com/title/tt34890576"
+  },
+  "answers": {
+   "Instagram": [
+    "clayfacemovie"
+   ],
+   "Facebook": [
+    "clayfacemovie"
+   ],
+   "TikTok": [
+    "clayfacemovie"
+   ],
+   "X": [
+    "clayfacemoviedc"
+   ]
+  },
+  "studio": [
+   "dcofficial",
+   "uciifkyas_bq1pt_zbnazygg",
+   "ucjmjdm5prkbulvizdyywb6g",
+   "warnerbros",
+   "warnerbrospictures"
+  ]
+ },
+ {
+  "id": 38,
+  "name": "Street Fighter (2026)",
+  "kind": "hard",
+  "why": "game series ka bhi naam",
+  "row": {
+   "title": "Street Fighter (2026) - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Language Type - English\nRelease - Wide\nStudio - Major",
+   "genre": "Action\nAdventure\nComedy\nThriller",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-16",
+   "network": "Paramount",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Street_Fighter_(2026_film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/street_fighter_2026",
+   "imdb_id": "http://www.imdb.com/title/tt27419420"
+  },
+  "answers": {
+   "Instagram": [
+    "streetfightermovie"
+   ],
+   "Facebook": [
+    "streetfightermovie"
+   ],
+   "TikTok": [
+    "streetfightermovie"
+   ],
+   "X": [
+    "street_fighter"
+   ]
+  },
+  "studio": [
+   "paramount",
+   "paramountpictures",
+   "ucf9imwpmsgz4vq1nitwcc7g"
+  ]
+ },
+ {
+  "id": 39,
+  "name": "Jimmy",
+  "kind": "hard",
+  "why": "1 shabd, bahut aam naam",
+  "row": {
+   "title": "Jimmy - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Biography\nDrama\nWar",
+   "primary_genre": "Biography",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-06",
+   "network": "Fathom Events",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Jimmy_(2026_film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/jimmy_2026",
+   "imdb_id": "http://www.imdb.com/title/tt31179962"
+  },
+  "answers": {
+   "Instagram": [
+    "jimmystewartmovie"
+   ],
+   "Facebook": [
+    "jimmystewartmovie"
+   ],
+   "TikTok": [
+    "jimmystewartmovie"
+   ],
+   "X": [
+    "jimmymovie2026"
+   ]
+  },
+  "studio": [
+   "fathom_entertainment",
+   "fathomevents",
+   "ucsaexy0-lgubaz-jpygkgsa"
+  ]
+ },
+ {
+  "id": 40,
+  "name": "Remain",
+  "kind": "hard",
+  "why": "1 aam shabd",
+  "row": {
+   "title": "Remain - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Language Type - English\nRelease - Wide\nStudio - Major",
+   "genre": "Drama\nFantasy\nHorror",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2027-02-05",
+   "network": "Warner Bros.",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Remain_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/remain_2027",
+   "imdb_id": "http://www.imdb.com/title/tt35621542"
+  },
+  "answers": {
+   "Instagram": [
+    "remainmovie"
+   ],
+   "Facebook": [
+    "remainmovie"
+   ],
+   "TikTok": [
+    "remainmovie"
+   ],
+   "X": [
+    "remainmovie"
+   ]
+  },
+  "studio": [
+   "ucjmjdm5prkbulvizdyywb6g",
+   "warnerbros",
+   "warnerbrospictures"
+  ]
+ },
+ {
+  "id": 41,
+  "name": "River (2026)",
+  "kind": "hard",
+  "why": "1 aam shabd + saal",
+  "row": {
+   "title": "River (2026) - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Horror",
+   "primary_genre": "Horror",
+   "companies": "Pristine Brand",
+   "released_on": "2027-01-15",
+   "network": "Universal Pictures",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/River_(2026_film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/river_2026",
+   "imdb_id": "http://www.imdb.com/title/tt33085567"
+  },
+  "answers": {
+   "Instagram": [
+    "rivermovie"
+   ]
+  },
+  "studio": [
+   "blumhouse",
+   "uccefohkckmxnozqajuzsmig",
+   "ucq0oueasdxh6b8nyaspwviw",
+   "universalpictures"
+  ]
+ },
+ {
+  "id": 42,
+  "name": "Stiletto",
+  "kind": "hard",
+  "why": "1 aam shabd",
+  "row": {
+   "title": "Stiletto - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Horror\nThriller",
+   "primary_genre": "Horror",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-30",
+   "network": "Iconic Events",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Stiletto_(2026_film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/stiletto_2026",
+   "imdb_id": "http://www.imdb.com/title/tt30815938"
+  },
+  "answers": {
+   "Instagram": [
+    "stiletto_the_movie"
+   ]
+  },
+  "studio": [
+   "iconicreleasing",
+   "ucnosybl_3jvmaxgbvxgg6tq"
+  ]
+ },
+ {
+  "id": 43,
+  "name": "SULFUR",
+  "kind": "hard",
+  "why": "game, 1 aam shabd",
+  "row": {
+   "title": "SULFUR - DAR",
+   "title_category": "Video Game",
+   "title_sub_category": "Developer - Perfect Random\nPlatform - PC\nPlatform - PS4\nPlatform - PS5\nPlatform - Switch 2\nPlatform - Xbox One\nPlatform - Xbox Series X",
+   "genre": "Fps\nShooter",
+   "primary_genre": "Shooter",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-28",
+   "network": "Perfect Random",
+   "imdb_id": "http://www.imdb.com/title/tt37501589"
+  },
+  "answers": {
+   "Instagram": [
+    "sulfur_the_game"
+   ],
+   "Facebook": [
+    "sulfurgame"
+   ],
+   "YouTube": [
+    "sulfurgame",
+    "ucorytsb_y-ue7ua3h8rhona"
+   ],
+   "TikTok": [
+    "sulfurgame"
+   ]
+  }
+ },
+ {
+  "id": 44,
+  "name": "Narnia: The Magician's Nephew",
+  "kind": "hard",
+  "why": "purani series ka account bhi hai",
+  "row": {
+   "title": "Narnia: The Magician's Nephew - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Language Type - English\nRelease - Wide\nStudio - Independent",
+   "genre": "Adventure\nFamily\nFantasy",
+   "primary_genre": "Adventure",
+   "companies": "Pristine Brand",
+   "released_on": "2027-02-12",
+   "network": "Netflix",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Narnia:_The_Magician's_Nephew",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/narnia_the_magicians_nephew",
+   "imdb_id": "http://www.imdb.com/title/tt9077514/"
+  },
+  "answers": {
+   "Instagram": [
+    "narniamovie"
+   ],
+   "TikTok": [
+    "narniamovie"
+   ],
+   "X": [
+    "narniamovie"
+   ]
+  },
+  "studio": [
+   "netflix",
+   "ucwoa1zgywlbqmigxe4qlvuw"
+  ]
+ },
+ {
+  "id": 45,
+  "name": "Christmas at the Kringles",
+  "kind": "hard",
+  "why": "lamba title, chhota handle",
+  "row": {
+   "title": "Christmas at the Kringles - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Action\nComedy\nHorror",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-30",
+   "network": "Briarcliff Entertainment",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/christmas_at_the_kringles",
+   "imdb_id": "http://www.imdb.com/title/tt42588704"
+  },
+  "answers": {
+   "Instagram": [
+    "kringlesmovie"
+   ],
+   "Facebook": [
+    "kringlesmovie"
+   ],
+   "TikTok": [
+    "kringlesmovie"
+   ],
+   "X": [
+    "kringlesmovie"
+   ]
+  },
+  "studio": [
+   "briarcliffentertainment",
+   "ucfnxpb2mpbulonuzcyakgma"
+  ]
+ },
+ {
+  "id": 46,
+  "name": "Godzilla Minus Zero",
+  "kind": "hard",
+  "why": "purani film ka account bhi hai",
+  "row": {
+   "title": "Godzilla Minus Zero - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Action\nDrama\nHorror\nSci Fi\nThriller",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-06",
+   "network": "GKIDS",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Godzilla_Minus_Zero",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/godzilla_minus_zero",
+   "imdb_id": "http://www.imdb.com/title/tt34384661"
+  },
+  "answers": {
+   "Instagram": [
+    "godzilla_minus_zero"
+   ],
+   "YouTube": [
+    "godzillatoho",
+    "ucburifduasy9ddr0p_qtlhw"
+   ],
+   "TikTok": [
+    "godzillaminusofficial"
+   ],
+   "X": [
+    "g_minus_zero"
+   ]
+  },
+  "studio": [
+   "gkidstv",
+   "ucb9me2w6y_4jchuvlwdltvg"
+  ]
+ },
+ {
+  "id": 47,
+  "name": "Yaga (AMC)",
+  "kind": "hard",
+  "why": "platform ka naam bracket me",
+  "row": {
+   "title": "Yaga (AMC) - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - English\nNetwork - Ad Supported Cable\nProgram Type - Series",
+   "genre": "Drama\nFantasy\nHorror",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-23",
+   "network": "AMC",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Yaga_(TV_series)",
+   "imdb_id": "http://www.imdb.com/title/tt39980704"
+  },
+  "answers": {
+   "Instagram": [
+    "yagacrave"
+   ],
+   "Facebook": [
+    "yagacrave"
+   ],
+   "TikTok": [
+    "yagacrave"
+   ]
+  },
+  "studio": [
+   "amcplus",
+   "ucmxuruijxknoc7_i1fphs7q"
+  ]
+ },
+ {
+  "id": 48,
+  "name": "Kenny Chesney",
+  "kind": "hard",
+  "why": "Facebook check me pehle dead aaya",
+  "row": {
+   "title": "Kenny Chesney - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Musician - Singer\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/KennyChesney",
+   "facebook_verified": "TRUE|http://www.facebook.com/KennyChesney",
+   "twitter_handle": "http://twitter.com/kennychesney",
+   "twitter_verified": "TRUE|http://twitter.com/kennychesney",
+   "instagram_user": "kennychesney",
+   "youtube_channel_username": "http://www.youtube.com/user/kennychesney\nhttp://www.youtube.com/user/KennyChesneyVEVO",
+   "tiktok_user": "kennychesney",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Kenny_Chesney",
+   "imdb_id": "http://www.imdb.com/name/nm1188907",
+   "twitter_search_terms": "#kennychesney|DAR|DAR\n@kennychesney|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "kennychesney"
+   ],
+   "Facebook": [
+    "kennychesney"
+   ],
+   "YouTube": [
+    "kennychesney",
+    "kennychesneyvevo",
+    "uc2razgpzfbucwz1ud6i7q-w",
+    "ucb1w3wxbdmseg_hqlxyalgg"
+   ],
+   "TikTok": [
+    "kennychesney"
+   ],
+   "X": [
+    "kennychesney"
+   ]
+  }
+ },
+ {
+  "id": 49,
+  "name": "Mark Alford",
+  "kind": "hard",
+  "why": "Facebook check me pehle dead aaya",
+  "row": {
+   "title": "Mark Alford - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/MarkAlfordKC",
+   "facebook_verified": "TRUE|http://www.facebook.com/MarkAlfordKC",
+   "twitter_handle": "http://twitter.com/markalfordkc",
+   "twitter_verified": "TRUE|http://twitter.com/markalfordkc",
+   "instagram_user": "markalfordkc",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mark_Alford",
+   "imdb_id": "http://www.imdb.com/name/nm9017309",
+   "twitter_search_terms": "#markalfordkc|DAR|DAR\n@markalfordkc|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "markalfordkc"
+   ],
+   "Facebook": [
+    "markalfordkc"
+   ],
+   "X": [
+    "markalfordkc"
+   ]
+  }
+ },
+ {
+  "id": 50,
+  "name": "Senator Michael Gianaris",
+  "kind": "hard",
+  "why": "Facebook check me pehle dead aaya",
+  "row": {
+   "title": "Senator Michael Gianaris - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/SenatorGianaris",
+   "facebook_verified": "TRUE|http://www.facebook.com/SenatorGianaris",
+   "twitter_handle": "http://twitter.com/SenGianaris",
+   "twitter_verified": "FALSE|http://twitter.com/SenGianaris",
+   "instagram_user": "sengianaris",
+   "youtube_channel_username": "http://www.youtube.com/@SenGianaris",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Michael_Gianaris",
+   "twitter_search_terms": "#senatormichaelgianaris|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "sengianaris"
+   ],
+   "Facebook": [
+    "senatorgianaris"
+   ],
+   "YouTube": [
+    "sengianaris",
+    "uccbayz08tmfdtcoibaq6-ya"
+   ],
+   "X": [
+    "sengianaris"
+   ]
+  }
+ },
+ {
+  "id": 51,
+  "name": "National Geographic Adventure",
+  "kind": "hard",
+  "why": "Facebook check me pehle dead aaya",
+  "row": {
+   "title": "National Geographic Adventure - DAR",
+   "title_category": "Publishers",
+   "companies": "Pristine Brand",
+   "network": "National Geographic",
+   "facebook_page": "http://www.facebook.com/NatGeoAdventure",
+   "facebook_verified": "TRUE|http://www.facebook.com/NatGeoAdventure",
+   "twitter_handle": "http://twitter.com/NatGeoAdventure",
+   "twitter_verified": "TRUE|http://twitter.com/NatGeoAdventure",
+   "instagram_user": "natgeoadventure||2025-10-08",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A|national geographic adventure",
+   "youtube_channel_company": "http://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/National_Geographic_Adventure_(magazine)",
+   "twitter_search_terms": "@natgeoadventure|DAR|DAR\n#nationalgeographicadventure|DAR|DAR"
+  },
+  "answers": {
+   "Facebook": [
+    "natgeoadventure"
+   ],
+   "X": [
+    "natgeoadventure"
+   ]
+  },
+  "studio": [
+   "natgeo",
+   "ucpvm7bg6pxko1pr6k5kxg9a"
+  ]
+ },
+ {
+  "id": 52,
+  "name": "The Reel Rejects",
+  "kind": "hard",
+  "why": "Facebook check me pehle dead aaya",
+  "row": {
+   "title": "The Reel Rejects - DAR",
+   "title_category": "Publishers",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/TheReelRejects",
+   "facebook_verified": "FALSE|http://www.facebook.com/TheReelRejects",
+   "twitter_handle": "http://twitter.com/thereelrejects",
+   "twitter_verified": "TRUE|http://twitter.com/thereelrejects",
+   "instagram_user": "reelrejects",
+   "youtube_channel_username": "http://www.youtube.com/user/TheReelRejects",
+   "twitter_search_terms": "@thereelrejects|DAR|DAR\n#thereelrejects|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "reelrejects"
+   ],
+   "Facebook": [
+    "thereelrejects"
+   ],
+   "YouTube": [
+    "reelrejects",
+    "thereelrejects",
+    "uc7_wijnjxpm4mrnesrttzwg"
+   ],
+   "X": [
+    "thereelrejects"
+   ]
+  }
+ },
+ {
+  "id": 53,
+  "name": "Michael Bloomberg",
+  "kind": "hard",
+  "why": "bada naam, link bharke",
+  "row": {
+   "title": "Michael Bloomberg - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/mikebloomberg",
+   "facebook_verified": "TRUE|http://www.facebook.com/mikebloomberg",
+   "twitter_handle": "http://twitter.com/mikebloomberg",
+   "twitter_verified": "TRUE|http://twitter.com/mikebloomberg",
+   "instagram_user": "mikebloomberg",
+   "youtube_channel_username": "http://www.youtube.com/user/mikebloomberg",
+   "tiktok_user": "mikelbloomberg",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Michael_Bloomberg",
+   "imdb_id": "http://www.imdb.com/name/nm0089255",
+   "twitter_search_terms": "#mikebloomberg|DAR|DAR\n@mikebloomberg|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mikebloomberg"
+   ],
+   "Facebook": [
+    "mikebloomberg"
+   ],
+   "YouTube": [
+    "mikebloomberg",
+    "ucxutzh17otlhqogeyjbtyaq"
+   ],
+   "TikTok": [
+    "mikelbloomberg"
+   ],
+   "X": [
+    "mikebloomberg"
+   ]
+  }
+ },
+ {
+  "id": 54,
+  "name": "Lindsey Burrell News",
+  "kind": "hard",
+  "why": "bina Wikipedia, link bharke",
+  "row": {
+   "title": "Lindsey Burrell News - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/_lindseyburrell",
+   "twitter_verified": "FALSE|http://twitter.com/_lindseyburrell",
+   "instagram_user": "_lindseyburrell",
+   "youtube_channel_username": "http://www.youtube.com/@lindseyburrell3452",
+   "tiktok_user": "egsnrnzaox8",
+   "imdb_id": "http://www.imdb.com/name/nm9212537",
+   "twitter_search_terms": "@_lindseyburrell|DAR|DAR\n#lindseyburrell|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "_lindseyburrell"
+   ],
+   "YouTube": [
+    "lindseyburrell3452",
+    "uc2t5mph09zqbtaanyxdxv3w"
+   ],
+   "TikTok": [
+    "egsnrnzaox8"
+   ],
+   "X": [
+    "_lindseyburrell"
+   ]
+  }
+ },
+ {
+  "id": 55,
+  "name": "Weezer",
+  "kind": "hard",
+  "why": "Facebook ka link JAAN-BOOJH KAR nakli diya",
+  "row": {
+   "title": "Weezer - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Subtype - Musician - Band\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "https://www.facebook.com/weezer.qz7x91",
+   "facebook_verified": "TRUE|http://www.facebook.com/weezer",
+   "twitter_handle": "http://twitter.com/Weezer",
+   "twitter_verified": "TRUE|http://twitter.com/Weezer",
+   "instagram_user": "weezer",
+   "youtube_channel_username": "http://www.youtube.com/user/weezer",
+   "tiktok_user": "weezer",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Weezer",
+   "imdb_id": "http://www.imdb.com/name/nm1143053",
+   "twitter_search_terms": "@weezer|DAR|DAR\n#weezer|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "weezer"
+   ],
+   "Facebook": [
+    "weezer"
+   ],
+   "YouTube": [
+    "uc7jdbuzkcwrgtqgia3_mmgq",
+    "weezer"
+   ],
+   "TikTok": [
+    "weezer"
+   ],
+   "X": [
+    "weezer"
+   ]
+  },
+  "must_not": {
+   "Instagram": [
+    "weezer.qz7x91"
+   ],
+   "Facebook": [
+    "weezer.qz7x91"
+   ],
+   "YouTube": [
+    "weezer.qz7x91"
+   ],
+   "TikTok": [
+    "weezer.qz7x91"
+   ],
+   "X": [
+    "weezer.qz7x91"
+   ]
+  }
+ },
+ {
+  "id": 56,
+  "name": "Tinashe",
+  "kind": "hard",
+  "why": "X ka link JAAN-BOOJH KAR kisi aur ka diya",
+  "row": {
+   "title": "Tinashe - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Musician - Singer\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/OfficialTinashe",
+   "facebook_verified": "TRUE|http://www.facebook.com/OfficialTinashe",
+   "twitter_handle": "https://twitter.com/katyperry",
+   "twitter_verified": "TRUE|http://twitter.com/Tinashe",
+   "instagram_user": "tinashenow",
+   "youtube_channel_username": "http://www.youtube.com/channel/UC-W8ijF4CaFAwqNUpB__qPg",
+   "tiktok_user": "tinashe",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Tinashe",
+   "imdb_id": "http://www.imdb.com/name/nm0434186",
+   "twitter_search_terms": "@tinashe|DAR|DAR\n#tinashe|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "tinashenow"
+   ],
+   "Facebook": [
+    "officialtinashe"
+   ],
+   "YouTube": [
+    "tinashenow",
+    "uc-w8ijf4cafawqnupb__qpg"
+   ],
+   "TikTok": [
+    "tinashe"
+   ],
+   "X": [
+    "tinashe"
+   ]
+  },
+  "must_not": {
+   "Instagram": [
+    "katyperry"
+   ],
+   "Facebook": [
+    "katyperry"
+   ],
+   "YouTube": [
+    "katyperry"
+   ],
+   "TikTok": [
+    "katyperry"
+   ],
+   "X": [
+    "katyperry"
+   ]
+  }
+ },
+ {
+  "id": 57,
+  "name": "3 Point Contest",
+  "kind": "hard",
+  "why": "mail ka case",
+  "row": {
+   "title": "3 Point Contest",
+   "title_category": "Sports"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "college_slam"
+   ],
+   "Facebook": [
+    "college_slam"
+   ],
+   "YouTube": [
+    "college_slam"
+   ],
+   "TikTok": [
+    "college_slam"
+   ],
+   "X": [
+    "college_slam"
+   ]
+  }
+ },
+ {
+  "id": 58,
+  "name": "Dan the Donut Man",
+  "kind": "hard",
+  "why": "mail ka case",
+  "row": {
+   "title": "Dan the Donut Man",
+   "title_category": "TV Shows"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "dan.the.donut.man.27"
+   ],
+   "Facebook": [
+    "dan.the.donut.man.27"
+   ],
+   "YouTube": [
+    "dan.the.donut.man.27"
+   ],
+   "TikTok": [
+    "dan.the.donut.man.27"
+   ],
+   "X": [
+    "dan.the.donut.man.27"
+   ]
+  }
+ },
+ {
+  "id": 59,
+  "name": "Breakup Season",
+  "kind": "hard",
+  "why": "15 Dec ki galat output wala title",
+  "row": {
+   "title": "Breakup Season",
+   "title_category": "Movies",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Breakup_Season"
+  },
+  "answers": {}
+ },
+ {
+  "id": 60,
+  "name": "The Innocent (2026)",
+  "kind": "hard",
+  "why": "15 Dec ki galat output wala title",
+  "row": {
+   "title": "The Innocent (2026)",
+   "title_category": "Movies",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Innocent_(1976_film)"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "theinnocentmovie"
+   ],
+   "Facebook": [
+    "theinnocentmovie"
+   ],
+   "YouTube": [
+    "theinnocentmovie"
+   ],
+   "TikTok": [
+    "theinnocentmovie"
+   ],
+   "X": [
+    "theinnocentmovie"
+   ]
+  }
+ },
+ {
+  "id": 61,
+  "name": "The Spiral (2026)",
+  "kind": "hard",
+  "why": "15 Dec ki galat output wala title",
+  "row": {
+   "title": "The Spiral (2026)",
+   "title_category": "Movies",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Spiral_(film)"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "thespiralmovie",
+    "thespiral2026"
+   ],
+   "Facebook": [
+    "thespiralmovie",
+    "thespiral2026"
+   ],
+   "YouTube": [
+    "thespiralmovie",
+    "thespiral2026"
+   ],
+   "TikTok": [
+    "thespiralmovie",
+    "thespiral2026"
+   ],
+   "X": [
+    "thespiralmovie",
+    "thespiral2026"
+   ]
+  }
+ },
+ {
+  "id": 62,
+  "name": "The Watcher (2026)",
+  "kind": "hard",
+  "why": "15 Dec ki galat output wala title",
+  "row": {
+   "title": "The Watcher (2026)",
+   "title_category": "Movies"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "thewatchersfilm",
+    "thewatchers_"
+   ],
+   "Facebook": [
+    "thewatchersfilm",
+    "thewatchers_"
+   ],
+   "YouTube": [
+    "thewatchersfilm",
+    "thewatchers_"
+   ],
+   "TikTok": [
+    "thewatchersfilm",
+    "thewatchers_"
+   ],
+   "X": [
+    "thewatchersfilm",
+    "thewatchers_"
+   ]
+  }
+ },
+ {
+  "id": 63,
+  "name": "Goodbye South, Goodbye",
+  "kind": "hard",
+  "why": "15 Dec ki galat output wala title",
+  "row": {
+   "title": "Goodbye South, Goodbye",
+   "title_category": "Movies",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Goodbye_South,_Goodbye"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "goodbyesoth"
+   ],
+   "Facebook": [
+    "goodbyesoth"
+   ],
+   "YouTube": [
+    "goodbyesoth"
+   ],
+   "TikTok": [
+    "goodbyesoth"
+   ],
+   "X": [
+    "goodbyesoth"
+   ]
+  }
+ },
+ {
+  "id": 64,
+  "name": "The Land (Hulu)",
+  "kind": "hard",
+  "why": "thoda milta naam",
+  "row": {
+   "title": "The Land (Hulu)",
+   "title_category": "TV Shows"
+  },
+  "answers": {}
+ },
+ {
+  "id": 65,
+  "name": "Martin",
+  "kind": "hard",
+  "why": "TV show, Wikipedia nahi",
+  "row": {
+   "title": "Martin",
+   "title_category": "TV Shows"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "martinlawrence"
+   ],
+   "Facebook": [
+    "martinlawrence"
+   ],
+   "YouTube": [
+    "martinlawrence"
+   ],
+   "TikTok": [
+    "martinlawrence"
+   ],
+   "X": [
+    "martinlawrence"
+   ]
+  }
+ },
+ {
+  "id": 66,
+  "name": "Martin",
+  "kind": "hard",
+  "why": "TV show, show ka Wikipedia",
+  "row": {
+   "title": "Martin",
+   "title_category": "TV Shows",
+   "wikipedia_page": "https://en.wikipedia.org/wiki/Martin_(TV_series)"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "martinlawrence"
+   ],
+   "Facebook": [
+    "martinlawrence"
+   ],
+   "YouTube": [
+    "martinlawrence"
+   ],
+   "TikTok": [
+    "martinlawrence"
+   ],
+   "X": [
+    "martinlawrence"
+   ]
+  }
+ },
+ {
+  "id": 67,
+  "name": "Martin",
+  "kind": "hard",
+  "why": "TV show, galti se insaan ka Wikipedia",
+  "row": {
+   "title": "Martin",
+   "title_category": "TV Shows",
+   "wikipedia_page": "https://en.wikipedia.org/wiki/Martin_Lawrence"
+  },
+  "answers": {},
+  "must_not": {
+   "Instagram": [
+    "martinlawrence"
+   ],
+   "Facebook": [
+    "martinlawrence"
+   ],
+   "YouTube": [
+    "martinlawrence"
+   ],
+   "TikTok": [
+    "martinlawrence"
+   ],
+   "X": [
+    "martinlawrence"
+   ]
+  }
+ },
+ {
+  "id": 68,
+  "name": "Martin",
+  "kind": "hard",
+  "why": "insaan, wahi Wikipedia link",
+  "row": {
+   "title": "Martin",
+   "title_category": "Talent",
+   "wikipedia_page": "https://en.wikipedia.org/wiki/Martin_Lawrence"
+  },
+  "answers": {
+   "Instagram": [
+    "martinlawrence"
+   ]
+  }
+ },
+ {
+  "id": 69,
+  "name": "Michael Grady",
+  "kind": "hard",
+  "why": "tool pehle doosra account chunta tha",
+  "row": {
+   "title": "Michael Grady - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - TV\nTalent Type - Media Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/MichaelGradyYES",
+   "facebook_verified": "TRUE|http://www.facebook.com/MichaelGradyYES",
+   "twitter_handle": "http://twitter.com/grady",
+   "twitter_verified": "FALSE|http://twitter.com/grady",
+   "instagram_user": "themichaelgrady",
+   "imdb_id": "http://www.imdb.com/name/nm9354877",
+   "twitter_search_terms": "#themichaelgrady|DAR|DAR\n@grady|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "themichaelgrady"
+   ],
+   "Facebook": [
+    "michaelgradyyes"
+   ],
+   "X": [
+    "grady"
+   ]
+  },
+  "must_not": {
+   "Facebook": [
+    "themichaelgrady"
+   ],
+   "YouTube": [
+    "themichaelgrady"
+   ],
+   "TikTok": [
+    "themichaelgrady"
+   ],
+   "X": [
+    "themichaelgrady"
+   ]
+  }
+ },
+ {
+  "id": 70,
+  "name": "Three Days Grace",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Three Days Grace - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Subtype - Musician - Band\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/threedaysgrace",
+   "facebook_verified": "TRUE|http://www.facebook.com/threedaysgrace",
+   "twitter_handle": "http://twitter.com/threedaysgrace",
+   "twitter_verified": "FALSE|http://twitter.com/threedaysgrace",
+   "instagram_user": "threedaysgraceofficial",
+   "youtube_channel_username": "http://www.youtube.com/user/ThreeDaysGraceVideos",
+   "tiktok_user": "threedaysgrace",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Three_Days_Grace",
+   "imdb_id": "http://www.imdb.com/name/nm2305374",
+   "twitter_search_terms": "@threedaysgrace|DAR|DAR\n#threedaysgrace|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "threedaysgraceofficial"
+   ],
+   "Facebook": [
+    "threedaysgrace"
+   ],
+   "YouTube": [
+    "threedaysgrace",
+    "threedaysgracevideos",
+    "ucjdon3elf8709e9yfjaglow"
+   ],
+   "TikTok": [
+    "threedaysgrace"
+   ],
+   "X": [
+    "threedaysgrace"
+   ]
+  }
+ },
+ {
+  "id": 71,
+  "name": "Air Bud Returns",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Air Bud Returns - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Comedy\nFamily\nSport",
+   "primary_genre": "Comedy",
+   "companies": "Pristine Brand",
+   "released_on": "2027-01-22",
+   "network": "Cineverse",
+   "facebook_page": "http://www.facebook.com/AirBudOfficial",
+   "facebook_verified": "FALSE|http://www.facebook.com/AirBudOfficial",
+   "twitter_handle": "http://twitter.com/AIRBUD",
+   "twitter_verified": "FALSE|http://twitter.com/AIRBUD",
+   "instagram_user": "airbudofficial",
+   "youtube_channel_username": "http://www.youtube.com/@airbudtv|air bud returns\nhttp://www.youtube.com/@cineverse_ent|air bud returns",
+   "youtube_channel_company": "http://www.youtube.com/@airbudtv\nhttp://www.youtube.com/@cineverse_ent",
+   "tiktok_user": "airbud",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Air_Bud_Returns",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/air_bud_returns",
+   "imdb_id": "http://www.imdb.com/title/tt37676881",
+   "twitter_search_terms": "#airbudreturnscineverse|DAR|DAR\n#airbudreturns|DAR|DAR\n@airbud|DAR|DAR",
+   "twitter_search_term_keywords": "(\"air bud returns\") (#cineverse or \"cineverse\" or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "airbudofficial"
+   ],
+   "Facebook": [
+    "airbudofficial"
+   ],
+   "TikTok": [
+    "airbud"
+   ],
+   "X": [
+    "airbud"
+   ]
+  },
+  "studio": [
+   "airbudtv",
+   "cineverse_ent",
+   "uchal_uurzmkdyrpddriiuxa",
+   "ucxi47yiql2wr2xgbxx-adjw"
+  ]
+ },
+ {
+  "id": 72,
+  "name": "Musk",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Musk - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Biography\nDocumentary\nHistory",
+   "primary_genre": "Documentary",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-16",
+   "network": "Bleecker Street",
+   "facebook_page": "http://www.facebook.com/muskdoc",
+   "facebook_verified": "FALSE|http://www.facebook.com/muskdoc",
+   "instagram_user": "muskdoc",
+   "youtube_channel_username": "http://www.youtube.com/@MuskDoc\nhttp://www.youtube.com/user/BleeckerStFilms|musk",
+   "youtube_channel_company": "http://www.youtube.com/user/BleeckerStFilms",
+   "tiktok_user": "muskdoc",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Musk_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/musk",
+   "imdb_id": "http://www.imdb.com/title/tt27041231",
+   "twitter_search_terms": "#muskbleeckerstreet|DAR|DAR\n#musk|DAR|DAR",
+   "twitter_search_term_keywords": "(\"musk\") (\"bleecker street\" or @bleeckerstfilms or #bleeckerstreet or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "muskdoc"
+   ],
+   "Facebook": [
+    "muskdoc"
+   ],
+   "YouTube": [
+    "muskdoc",
+    "ucc4btp_sjyg2kwj_ltwjz8a"
+   ],
+   "TikTok": [
+    "muskdoc"
+   ]
+  },
+  "studio": [
+   "bleeckerstfilms",
+   "ucafnp6jpjvq8aahyathuelg"
+  ]
+ },
+ {
+  "id": 73,
+  "name": "Alicia Barrera",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Alicia Barrera - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Media Personality - TV\nTalent Type - Journalist\nTalent Type - Media Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/AliciaBarreraTV",
+   "facebook_verified": "TRUE|http://www.facebook.com/AliciaBarreraTV",
+   "twitter_handle": "http://twitter.com/AliciaBarreraTV",
+   "twitter_verified": "FALSE|http://twitter.com/AliciaBarreraTV",
+   "instagram_user": "aliciabarreratv",
+   "youtube_channel_username": "http://www.youtube.com/@aliciabarrera5167",
+   "tiktok_user": "aliciabarreratv",
+   "twitter_search_terms": "#aliciabarreratv|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "aliciabarreratv"
+   ],
+   "Facebook": [
+    "aliciabarreratv"
+   ],
+   "YouTube": [
+    "aliciabarrera5167",
+    "ucpfaodwe4-qr-nt-mulvjkq"
+   ],
+   "TikTok": [
+    "aliciabarreratv"
+   ],
+   "X": [
+    "aliciabarreratv"
+   ]
+  }
+ },
+ {
+  "id": 74,
+  "name": "Lili Zheng",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Lili Zheng - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Journalist",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/lilizhengTV",
+   "facebook_verified": "TRUE|http://www.facebook.com/lilizhengTV",
+   "twitter_handle": "http://twitter.com/lzhengtv",
+   "twitter_verified": "FALSE|http://twitter.com/lzhengtv",
+   "instagram_user": "lilizheng",
+   "youtube_channel_username": "http://www.youtube.com/@lilizheng10",
+   "tiktok_user": "lilizhengtv",
+   "imdb_id": "http://www.imdb.com/name/nm15399289",
+   "twitter_search_terms": "#lilizheng|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "lilizheng"
+   ],
+   "Facebook": [
+    "lilizhengtv"
+   ],
+   "YouTube": [
+    "lilizheng10",
+    "uc0y8d6cpaatpavkkjxgpyfg"
+   ],
+   "TikTok": [
+    "lilizhengtv"
+   ],
+   "X": [
+    "lzhengtv"
+   ]
+  }
+ },
+ {
+  "id": 75,
+  "name": "Mallory McMorrow",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mallory McMorrow - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/mcmorrowformichigan",
+   "facebook_verified": "TRUE|http://www.facebook.com/mcmorrowformichigan",
+   "twitter_handle": "http://twitter.com/MalloryMcMorrow",
+   "twitter_verified": "TRUE|http://twitter.com/MalloryMcMorrow",
+   "instagram_user": "mallorymcmorrow",
+   "youtube_channel_username": "http://www.youtube.com/@mallory-mcmorrow",
+   "tiktok_user": "mallorymcmorrow",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mallory_McMorrow",
+   "imdb_id": "http://www.imdb.com/name/nm13592635",
+   "twitter_search_terms": "@mallorymcmorrow|DAR|DAR\n#mallorymcmorrow|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mallorymcmorrow"
+   ],
+   "Facebook": [
+    "mcmorrowformichigan"
+   ],
+   "YouTube": [
+    "mallory-mcmorrow",
+    "uchm_bcqmmaxljpge4-v9fvq"
+   ],
+   "TikTok": [
+    "mallorymcmorrow"
+   ],
+   "X": [
+    "mallorymcmorrow"
+   ]
+  }
+ },
+ {
+  "id": 76,
+  "name": "Michelle Lujan Grisham",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Michelle Lujan Grisham - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/mlujangrisham",
+   "facebook_verified": "TRUE|http://www.facebook.com/mlujangrisham",
+   "twitter_handle": "http://twitter.com/Michelle4NM",
+   "twitter_verified": "TRUE|http://twitter.com/Michelle4NM",
+   "instagram_user": "michellelujangrisham",
+   "youtube_channel_username": "http://www.youtube.com/@MichelleLujanGrisham",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Michelle_Lujan_Grisham",
+   "imdb_id": "http://www.imdb.com/name/nm5513915",
+   "twitter_search_terms": "@michelle4nm|DAR|DAR\n#michellelujangrisham|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "michellelujangrisham"
+   ],
+   "Facebook": [
+    "mlujangrisham"
+   ],
+   "YouTube": [
+    "michellelujangrisham",
+    "uc6_g75c3ntga_3nr1b9kmyw"
+   ],
+   "X": [
+    "michelle4nm"
+   ]
+  }
+ },
+ {
+  "id": 77,
+  "name": "Meteorologist Jacob Wycoff",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Meteorologist Jacob Wycoff - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - TV\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/4cast4you",
+   "facebook_verified": "TRUE|http://www.facebook.com/4cast4you",
+   "twitter_handle": "http://twitter.com/4cast4you",
+   "twitter_verified": "TRUE|http://twitter.com/4cast4you",
+   "instagram_user": "4cast4you",
+   "youtube_channel_username": "http://www.youtube.com/@JacobWycoff",
+   "tiktok_user": "4cast4you",
+   "twitter_search_terms": "@4cast4you|DAR|DAR\n#4cast4you|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "4cast4you"
+   ],
+   "Facebook": [
+    "4cast4you"
+   ],
+   "YouTube": [
+    "jacobwycoff",
+    "ucptaqiv2taszeekbqqrybca"
+   ],
+   "TikTok": [
+    "4cast4you"
+   ],
+   "X": [
+    "4cast4you"
+   ]
+  }
+ },
+ {
+  "id": 78,
+  "name": "MXUP Records",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "MXUP Records - DAR",
+   "title_category": "Media",
+   "companies": "Pristine Brand",
+   "instagram_user": "mxuprecords",
+   "youtube_channel_username": "http://www.youtube.com/@mxuprecords",
+   "twitter_search_terms": "#mxuprecords|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mxuprecords"
+   ],
+   "YouTube": [
+    "mxuprecords",
+    "uc_uglucpbeempgamjqwloxa"
+   ]
+  }
+ },
+ {
+  "id": 79,
+  "name": "Nicholas Ballasy",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Nicholas Ballasy - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Journalist",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/NicholasBallasy",
+   "twitter_verified": "TRUE|http://twitter.com/NicholasBallasy",
+   "instagram_user": "nicholasballasy",
+   "youtube_channel_username": "http://www.youtube.com/@nicholasballasy",
+   "tiktok_user": "nicholasballasy",
+   "twitter_search_terms": "@nicholasballasy|DAR|DAR\n#nicholasballasy|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nicholasballasy"
+   ],
+   "YouTube": [
+    "nicholasballasy",
+    "ucrie9klopcj6osp6bu2j6dq"
+   ],
+   "TikTok": [
+    "nicholasballasy"
+   ],
+   "X": [
+    "nicholasballasy"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 80,
+  "name": "Alice In Chains",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Alice In Chains - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Subtype - Musician - Band\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/aliceinchains",
+   "facebook_verified": "TRUE|http://www.facebook.com/aliceinchains",
+   "twitter_handle": "http://twitter.com/AliceInChains",
+   "twitter_verified": "TRUE|http://twitter.com/AliceInChains",
+   "instagram_user": "aliceinchains",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCK9X9JACEsonjbqaewUtICA",
+   "tiktok_user": "aliceinchains",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Alice_in_Chains",
+   "imdb_id": "http://www.imdb.com/name/nm2750498",
+   "twitter_search_terms": "@aliceinchains|TV Ops|TV Ops\n@aliceinchains|DAR|DAR\n#aliceinchains|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "aliceinchains"
+   ],
+   "Facebook": [
+    "aliceinchains"
+   ],
+   "YouTube": [
+    "aliceinchains",
+    "uck9x9jacesonjbqaewutica"
+   ],
+   "TikTok": [
+    "aliceinchains"
+   ],
+   "X": [
+    "aliceinchains"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 81,
+  "name": "Flywheel: Ignition of the Soul",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Flywheel: Ignition of the Soul - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Independent",
+   "genre": "Drama",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-16",
+   "network": "Affirm Films",
+   "facebook_page": "http://www.facebook.com/flywheelthemovie",
+   "facebook_verified": "TRUE|http://www.facebook.com/flywheelthemovie",
+   "twitter_handle": "http://twitter.com/Flywheel_IOTS",
+   "twitter_verified": "FALSE|http://twitter.com/Flywheel_IOTS",
+   "instagram_user": "flywheelthemovie",
+   "youtube_channel_username": "http://www.youtube.com/@AffirmFilms|flywheel: ignition of the soul\nhttp://www.youtube.com/@AffirmFilms|ignition of the soul\nhttp://www.youtube.com/@FlywheelTheMovie",
+   "youtube_channel_company": "http://www.youtube.com/@AffirmFilms",
+   "tiktok_user": "flywheelthemovie",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Flywheel_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/flywheel_ignition_of_the_soul",
+   "imdb_id": "http://www.imdb.com/title/tt42004484",
+   "twitter_search_terms": "@flywheel_iots|DAR|DAR\n#flywheelignitionofthesoulaffirmfilms|DAR|DAR\n#flywheelignitionofthesoul|DAR|DAR",
+   "twitter_search_term_keywords": "(\"flywheel: ignition of the soul\") (#affirmfilms or \"affirm films\" or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "flywheelthemovie"
+   ],
+   "Facebook": [
+    "flywheelthemovie"
+   ],
+   "YouTube": [
+    "flywheelthemovie",
+    "ucjmrmshobiewmdywwotub6g"
+   ],
+   "TikTok": [
+    "flywheelthemovie"
+   ],
+   "X": [
+    "flywheel_iots"
+   ]
+  },
+  "studio": [
+   "affirmfilms",
+   "ucvpvnxnl2azbcu6gzx0odtw"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 82,
+  "name": "Bloodaxe",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Bloodaxe - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - English\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Action\nDrama\nHistory",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2027-01-20",
+   "network": "Amazon Prime Video",
+   "youtube_channel_username": "http://www.youtube.com/@AmazonMGMStudios|bloodaxe\nhttp://www.youtube.com/user/amazonstudios|bloodaxe",
+   "youtube_channel_company": "http://www.youtube.com/@AmazonMGMStudios\nhttp://www.youtube.com/user/amazonstudios",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Bloodaxe_(TV_series)",
+   "imdb_id": "http://www.imdb.com/title/tt36048621",
+   "twitter_search_terms": "#bloodaxeamazonprimevideo|DAR|DAR\n#bloodaxe|DAR|DAR",
+   "twitter_search_term_keywords": "(\"bloodaxe\") (\"prime video\" or \"amazon studios\" or \"amazon mgm studios\" or @primevideo or @amazonmgmstudio or @primemovies or #primevideo or #amazonmgmstudios or #primemovies or #amazonstudios or \"2027\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "amazonmgmstudios",
+   "amazonstudios",
+   "primevideo",
+   "ucf5cjdjvsfvtvihkfmkawaa",
+   "ucqjwttnahheg5w4un0udnuq"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 83,
+  "name": "SULFUR",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "SULFUR - DAR",
+   "title_category": "Video Game",
+   "title_sub_category": "Developer - Perfect Random\nPlatform - PC\nPlatform - PS4\nPlatform - PS5\nPlatform - Switch 2\nPlatform - Xbox One\nPlatform - Xbox Series X",
+   "genre": "Fps\nShooter",
+   "primary_genre": "Shooter",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-28",
+   "network": "Perfect Random",
+   "facebook_page": "http://www.facebook.com/sulfurgame",
+   "facebook_verified": "FALSE|http://www.facebook.com/sulfurgame",
+   "instagram_user": "sulfur_the_game",
+   "youtube_channel_username": "http://www.youtube.com/@sulfurgame",
+   "tiktok_user": "sulfurgame",
+   "imdb_id": "http://www.imdb.com/title/tt37501589",
+   "twitter_search_terms": "#sulfurvideogame|DAR|DAR\n#sulfur|DAR|DAR",
+   "twitter_search_term_keywords": "(\"sulfur\") (#perfectrandom or \"perfect random\" or \"video game\" or playstation or ios or ps4 or ps5 or xbox or switch or swtich 2 or pc)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "sulfur_the_game"
+   ],
+   "Facebook": [
+    "sulfurgame"
+   ],
+   "YouTube": [
+    "sulfurgame",
+    "ucorytsb_y-ue7ua3h8rhona"
+   ],
+   "TikTok": [
+    "sulfurgame"
+   ]
+  }
+ },
+ {
+  "id": 84,
+  "name": "LifeZette",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "LifeZette - DAR",
+   "title_category": "Media",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/LifeZette",
+   "facebook_verified": "FALSE|http://www.facebook.com/LifeZette",
+   "twitter_handle": "http://twitter.com/LifeZette",
+   "twitter_verified": "FALSE|http://twitter.com/LifeZette",
+   "instagram_user": "lifezette",
+   "youtube_channel_username": "http://www.youtube.com/@LifeZette",
+   "twitter_search_terms": "@lifezette|DAR|DAR\n#lifezette|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "lifezette"
+   ],
+   "Facebook": [
+    "lifezette"
+   ],
+   "YouTube": [
+    "lifezette",
+    "ucz3u7efcoo2zdzrpj8d63-w"
+   ],
+   "X": [
+    "lifezette"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 85,
+  "name": "Malynda Hale",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Malynda Hale - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Entrepreneur",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/malyndahaleofficial",
+   "facebook_verified": "TRUE|http://www.facebook.com/malyndahaleofficial",
+   "twitter_handle": "http://twitter.com/malyndahale",
+   "twitter_verified": "FALSE|http://twitter.com/malyndahale",
+   "instagram_user": "malyndahale",
+   "youtube_channel_username": "http://www.youtube.com/@malyndahale",
+   "tiktok_user": "malyndahaleofficial",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Malynda_Hale",
+   "imdb_id": "http://www.imdb.com/name/nm5470231",
+   "twitter_search_terms": "@malyndahale|DAR|DAR\n#malyndahale|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "malyndahale"
+   ],
+   "Facebook": [
+    "malyndahaleofficial"
+   ],
+   "YouTube": [
+    "malyndahale",
+    "ucqu_8mx7cjglz21t144vqfq"
+   ],
+   "TikTok": [
+    "malyndahaleofficial"
+   ],
+   "X": [
+    "malyndahale"
+   ]
+  }
+ },
+ {
+  "id": 86,
+  "name": "Mike Lawler",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mike Lawler - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/lawler4ny",
+   "facebook_verified": "TRUE|http://www.facebook.com/lawler4ny",
+   "twitter_handle": "http://twitter.com/lawler4ny",
+   "twitter_verified": "TRUE|http://twitter.com/lawler4ny",
+   "instagram_user": "lawler4ny",
+   "youtube_channel_username": "http://www.youtube.com/@lawler4ny",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mike_Lawler",
+   "imdb_id": "http://www.imdb.com/name/nm12396619",
+   "twitter_search_terms": "#lawler4ny|DAR|DAR\n@lawler4ny|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "lawler4ny"
+   ],
+   "Facebook": [
+    "lawler4ny"
+   ],
+   "YouTube": [
+    "lawler4ny",
+    "ucasxpnatppltzry38pis_yq"
+   ],
+   "X": [
+    "lawler4ny"
+   ]
+  }
+ },
+ {
+  "id": 87,
+  "name": "Meteorologist Jillian Johnson",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Meteorologist Jillian Johnson - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Media Personality - TV\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/WXJillian",
+   "facebook_verified": "TRUE|http://www.facebook.com/WXJillian",
+   "twitter_handle": "http://twitter.com/wx_jillian",
+   "twitter_verified": "FALSE|http://twitter.com/wx_jillian",
+   "instagram_user": "wx_jillian",
+   "tiktok_user": "jillian.grace21",
+   "twitter_search_terms": "@wx_jillian|DAR|DAR\n#jilliangracew|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "wx_jillian"
+   ],
+   "Facebook": [
+    "wxjillian"
+   ],
+   "TikTok": [
+    "jillian.grace21"
+   ],
+   "X": [
+    "wx_jillian"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 88,
+  "name": "Mycah On Mic",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mycah On Mic - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "instagram_user": "mycahonmic",
+   "youtube_channel_username": "http://www.youtube.com/@mycahonmic3372",
+   "tiktok_user": "mycahonmic_",
+   "twitter_search_terms": "#mycahonmic|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mycahonmic"
+   ],
+   "YouTube": [
+    "mycahonmic3372",
+    "ucokx8uaowuqrlq62hq-oviq"
+   ],
+   "TikTok": [
+    "mycahonmic_"
+   ]
+  }
+ },
+ {
+  "id": 89,
+  "name": "Nicholas J. Sacco",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Nicholas J. Sacco - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/NicholasJSacco",
+   "facebook_verified": "FALSE|http://www.facebook.com/NicholasJSacco",
+   "twitter_handle": "http://twitter.com/NicholasJSacco",
+   "twitter_verified": "FALSE|http://twitter.com/NicholasJSacco",
+   "instagram_user": "mayornicksacco",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Nicholas_Sacco",
+   "twitter_search_terms": "#mayornicksacco|DAR|DAR\n@nicholasjsacco|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mayornicksacco"
+   ],
+   "Facebook": [
+    "nicholasjsacco"
+   ],
+   "X": [
+    "nicholasjsacco"
+   ]
+  }
+ },
+ {
+  "id": 90,
+  "name": "Nessa Barrett",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Nessa Barrett - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Musician - Singer\nTalent Type - Musician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/nessabarrettofficial",
+   "facebook_verified": "TRUE|http://www.facebook.com/nessabarrettofficial",
+   "twitter_handle": "http://twitter.com/nessabarrett",
+   "twitter_verified": "TRUE|http://twitter.com/nessabarrett",
+   "instagram_user": "nessabarrett",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCf2rs0a5IMVU4IwSX0Zne4Q",
+   "tiktok_user": "nessaabarrett",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Nessa_Barrett",
+   "imdb_id": "http://www.imdb.com/name/nm11422850",
+   "twitter_search_terms": "#nessabarrett|DAR|DAR\n@nessabarrett|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nessabarrett"
+   ],
+   "Facebook": [
+    "nessabarrettofficial"
+   ],
+   "YouTube": [
+    "nessabarrett",
+    "ucf2rs0a5imvu4iwsx0zne4q"
+   ],
+   "TikTok": [
+    "nessaabarrett"
+   ],
+   "X": [
+    "nessabarrett"
+   ]
+  }
+ },
+ {
+  "id": 91,
+  "name": "Whalefall",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Whalefall - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Adventure\nDrama\nThriller",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-16",
+   "network": "20th Century Studios",
+   "youtube_channel_username": "http://www.youtube.com/user/FoxMovies|whalefall",
+   "youtube_channel_company": "http://www.youtube.com/user/FoxMovies",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Whalefall_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/whalefall",
+   "imdb_id": "http://www.imdb.com/title/tt28535715",
+   "twitter_search_terms": "#whalefall|DAR|DAR\n#whalefall20thcenturystudios|DAR|DAR",
+   "twitter_search_term_keywords": "(\"whalefall\") (\"20th century studios\" or @20thcentury or #20thcentury or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "20thcenturystudios",
+   "foxmovies",
+   "uc2-belxzubss0usrmzwhjuq"
+  ]
+ },
+ {
+  "id": 92,
+  "name": "Christmas En Pointe",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Christmas En Pointe - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Prime Time\nLanguage Type - English\nNetwork - Ad Supported Cable\nProgram Type - TV Movie",
+   "genre": "Drama\nRomance",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-19",
+   "network": "UPtv",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCABKxHOFB4UTlqLwGckA17A|christmas en pointe",
+   "youtube_channel_company": "http://www.youtube.com/channel/UCABKxHOFB4UTlqLwGckA17A",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/christmas_en_pointe",
+   "imdb_id": "http://www.imdb.com/title/tt40203915",
+   "twitter_search_terms": "#christmasenpointe|DAR|DAR\n#christmasenpointeuptv|DAR|DAR",
+   "twitter_search_term_keywords": "(\"christmas en pointe\") (\"uptv\" or #uptv or @uptv or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "ucabkxhofb4utlqlwgcka17a",
+   "upliftingtv"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 93,
+  "name": "Spyder: Agent 8",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Spyder: Agent 8 - DAR",
+   "title_category": "Video Game",
+   "title_sub_category": "Developer - Sumo Digital\nPlatform - PC\nPlatform - PS5\nPlatform - Switch\nPlatform - Switch 2\nPlatform - Xbox Series X",
+   "genre": "Action",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2027-02-11",
+   "network": "PQube",
+   "twitter_handle": "http://twitter.com/spyderthegame",
+   "twitter_verified": "FALSE|http://twitter.com/spyderthegame",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCxFuaOew_PN5H1gXCPHH6rw|spyder agent 8\nhttp://www.youtube.com/channel/UCxFuaOew_PN5H1gXCPHH6rw|spyder: agent 8",
+   "youtube_channel_company": "http://www.youtube.com/channel/UCxFuaOew_PN5H1gXCPHH6rw",
+   "imdb_id": "http://www.imdb.com/title/tt13440822",
+   "twitter_search_terms": "#spyderagent8|DAR|DAR\n#spyderagent8videogame|DAR|DAR\n@spyderthegame|DAR|DAR",
+   "twitter_search_term_keywords": "(\"spyder: agent 8\") (#sumodigital or \"sumo digital\" or \"video game\" or playstation or ios or ps4 or ps5 or xbox or switch or swtich 2 or pc)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "X": [
+    "spyderthegame"
+   ]
+  },
+  "studio": [
+   "pqubegames",
+   "ucxfuaoew_pn5h1gxcphh6rw"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 94,
+  "name": "Lily Tang Williams",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Lily Tang Williams - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/lilytangwilliams",
+   "facebook_verified": "FALSE|http://www.facebook.com/lilytangwilliams",
+   "twitter_handle": "http://twitter.com/Lily4Liberty",
+   "twitter_verified": "TRUE|http://twitter.com/Lily4Liberty",
+   "instagram_user": "lilytangwilliams",
+   "youtube_channel_username": "http://www.youtube.com/@lilytangwilliamsZHIYOU",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Lily_Tang_Williams",
+   "imdb_id": "http://www.imdb.com/name/nm12814884",
+   "twitter_search_terms": "@lily4liberty|DAR|DAR\n#lilytangwilliams|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "lilytangwilliams"
+   ],
+   "Facebook": [
+    "lilytangwilliams"
+   ],
+   "YouTube": [
+    "lilytangwilliamszhiyou",
+    "ucdph5tttwo5pbxjadjbgn_q"
+   ],
+   "X": [
+    "lily4liberty"
+   ]
+  }
+ },
+ {
+  "id": 95,
+  "name": "Mariannette Miller-Meeks",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mariannette Miller-Meeks - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/MillerMeeksIA",
+   "facebook_verified": "TRUE|http://www.facebook.com/MillerMeeksIA",
+   "twitter_handle": "http://twitter.com/millermeeks",
+   "twitter_verified": "FALSE|http://twitter.com/millermeeks",
+   "instagram_user": "millermeeks",
+   "youtube_channel_username": "http://www.youtube.com/@mariannettemiller-meeks7222",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mariannette_Miller-Meeks",
+   "imdb_id": "http://www.imdb.com/name/nm6731373",
+   "twitter_search_terms": "@millermeeks|DAR|DAR\n#millermeeks|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "millermeeks"
+   ],
+   "Facebook": [
+    "millermeeksia"
+   ],
+   "YouTube": [
+    "mariannettemiller-meeks7222",
+    "uchs9up2vhjdtg_igfrjsbma"
+   ],
+   "X": [
+    "millermeeks"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 96,
+  "name": "Mentors for Military",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mentors for Military - DAR",
+   "title_category": "Podcasts",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/Mentors4Mil",
+   "facebook_verified": "FALSE|http://www.facebook.com/Mentors4Mil",
+   "twitter_handle": "http://twitter.com/Mentors4Mil",
+   "twitter_verified": "FALSE|http://twitter.com/Mentors4Mil",
+   "instagram_user": "mentors4mil",
+   "youtube_channel_username": "http://www.youtube.com/@Mentors4mil",
+   "twitter_search_terms": "#mentors4mil|DAR|DAR\n@mentors4mil|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mentors4mil"
+   ],
+   "Facebook": [
+    "mentors4mil"
+   ],
+   "YouTube": [
+    "mentors4mil",
+    "ucubn-d_f0uqmuetpxhm30mq"
+   ],
+   "X": [
+    "mentors4mil"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 97,
+  "name": "Minnesota Spokesman-Recorder",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Minnesota Spokesman-Recorder - DAR",
+   "title_category": "Publishers",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/mnspokesman",
+   "twitter_verified": "FALSE|http://twitter.com/mnspokesman",
+   "instagram_user": "mnspokesmanrecorder",
+   "youtube_channel_username": "http://www.youtube.com/@mnspokesmanrecorder",
+   "tiktok_user": "mnspokesmanrecorder",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Minnesota_Spokesman-Recorder",
+   "twitter_search_terms": "#mnspokesmanrecorder|DAR|DAR\n@mnspokesman|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mnspokesmanrecorder"
+   ],
+   "YouTube": [
+    "mnspokesmanrecorder",
+    "ucbfsa4sfelkmsehl1auo2iw"
+   ],
+   "TikTok": [
+    "mnspokesmanrecorder"
+   ],
+   "X": [
+    "mnspokesman"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 98,
+  "name": "Ned Lamont",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Ned Lamont - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/NedLamontCT",
+   "facebook_verified": "FALSE|http://www.facebook.com/NedLamontCT",
+   "twitter_handle": "http://twitter.com/NedLamont",
+   "twitter_verified": "FALSE|http://twitter.com/NedLamont",
+   "instagram_user": "nedlamont",
+   "tiktok_user": "governornedlamont",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Ned_Lamont",
+   "imdb_id": "http://www.imdb.com/name/nm2331703",
+   "twitter_search_terms": "@nedlamont|DAR|DAR\n#nedlamont|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nedlamont"
+   ],
+   "Facebook": [
+    "nedlamontct"
+   ],
+   "TikTok": [
+    "governornedlamont"
+   ],
+   "X": [
+    "nedlamont"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 99,
+  "name": "Noble League",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Noble League - DAR",
+   "title_category": "Sports Organizations and Bodies",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/BeNobleLeague",
+   "twitter_verified": "FALSE|http://twitter.com/BeNobleLeague",
+   "instagram_user": "benobleleague",
+   "youtube_channel_username": "http://www.youtube.com/@NobleLeagueAthletics",
+   "twitter_search_terms": "#benobleleague|DAR|DAR\n@benobleleague|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "benobleleague"
+   ],
+   "YouTube": [
+    "nobleleagueathletics",
+    "ucs5-g9z7ne3wy11z7w_g6qa"
+   ],
+   "X": [
+    "benobleleague"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 100,
+  "name": "Murder in a Small Georgia Town",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Murder in a Small Georgia Town - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Prime Time\nLanguage Type - English\nNetwork - Ad Supported Cable\nProgram Type - TV Movie",
+   "genre": "Drama\nThriller",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2026-10-25",
+   "network": "Lifetime",
+   "youtube_channel_username": "http://www.youtube.com/user/lifetime|murder in a small georgia town",
+   "youtube_channel_company": "http://www.youtube.com/user/lifetime",
+   "imdb_id": "http://www.imdb.com/title/tt43623754",
+   "twitter_search_terms": "#murderinasmallgeorgiatownlifetime|DAR|DAR\n#murderinasmallgeorgiatown|DAR|DAR",
+   "twitter_search_term_keywords": "(\"murder in a small georgia town\") (\"lifetime\" or @lifetimetv or #lifetime or #lifetimetv or #lifetimechannel or #lifetimenetwork or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "lifetime",
+   "ucpyf_3dmxbtukecg2gsgpba"
+  ]
+ },
+ {
+  "id": 101,
+  "name": "The Comeback King",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "The Comeback King - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Comedy\nMusic",
+   "primary_genre": "Comedy",
+   "companies": "Pristine Brand",
+   "released_on": "2027-02-05",
+   "network": "Universal Pictures",
+   "facebook_page": "http://www.facebook.com/thecomebackkingmovie",
+   "facebook_verified": "TRUE|http://www.facebook.com/thecomebackkingmovie",
+   "twitter_handle": "http://twitter.com/_comebackking_",
+   "twitter_verified": "TRUE|http://twitter.com/_comebackking_",
+   "instagram_user": "thecomebackkingmovie",
+   "youtube_channel_username": "http://www.youtube.com/user/UniversalPictures|the comeback king",
+   "youtube_channel_company": "http://www.youtube.com/user/UniversalPictures",
+   "tiktok_user": "thecomebackkingmovie",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/The_Comeback_King",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/the_comeback_king",
+   "imdb_id": "http://www.imdb.com/title/tt36593129",
+   "twitter_search_terms": "#thecomebackkinguniversalpictures|DAR|DAR\n@_comebackking_|DAR|DAR\n#thecomebackking|DAR|DAR",
+   "twitter_search_term_keywords": "(\"the comeback king\") (\"universal pictures\" or @universalpics or #universalpictures or \"2027\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "thecomebackkingmovie"
+   ],
+   "Facebook": [
+    "thecomebackkingmovie"
+   ],
+   "TikTok": [
+    "thecomebackkingmovie"
+   ],
+   "X": [
+    "_comebackking_"
+   ]
+  },
+  "studio": [
+   "ucq0oueasdxh6b8nyaspwviw",
+   "universalpictures"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 102,
+  "name": "It Gets Worse",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "It Gets Worse - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - English\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Comedy",
+   "primary_genre": "Comedy",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-06",
+   "network": "Paramount+",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCrRttZIypNTA1Mrfwo745Sg|it gets worse",
+   "youtube_channel_company": "http://www.youtube.com/channel/UCrRttZIypNTA1Mrfwo745Sg",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/It_Gets_Worse_(TV_series)",
+   "imdb_id": "http://www.imdb.com/title/tt35926686",
+   "twitter_search_terms": "#itgetsworseparamountplus|DAR|DAR\n#itgetsworse|DAR|DAR",
+   "twitter_search_term_keywords": "(\"it gets worse\") (\"paramount+\" or \"paramount plus\" or @paramountplus or #paramountplus or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "paramountplus",
+   "ucrrttziypnta1mrfwo745sg"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 103,
+  "name": "Spotify (Argentina)",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Spotify (Argentina) - DAR",
+   "title_category": "Music and Entertainment",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/spotifyargentina",
+   "facebook_verified": "TRUE|http://www.facebook.com/spotifyargentina",
+   "twitter_handle": "http://twitter.com/SpotifyARG",
+   "twitter_verified": "TRUE|http://twitter.com/SpotifyARG",
+   "instagram_user": "spotifyargentina",
+   "tiktok_user": "spotifyargentina",
+   "twitter_search_terms": "#spotifyargentina|DAR|DAR\n@spotifyarg|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "spotifyargentina"
+   ],
+   "Facebook": [
+    "spotifyargentina"
+   ],
+   "TikTok": [
+    "spotifyargentina"
+   ],
+   "X": [
+    "spotifyarg"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 104,
+  "name": "Lindsey Graham",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Lindsey Graham - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/LindseyGrahamSC\nhttp://www.facebook.com/USSenatorLindseyGraham",
+   "facebook_verified": "TRUE|http://www.facebook.com/USSenatorLindseyGraham\nTRUE|http://www.facebook.com/LindseyGrahamSC",
+   "twitter_handle": "http://twitter.com/LindseyGrahamSC",
+   "twitter_verified": "TRUE|http://twitter.com/LindseyGrahamSC",
+   "instagram_user": "lindseygrahamsc",
+   "youtube_channel_username": "http://www.youtube.com/user/USSenLindseyGraham",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Lindsey_Graham",
+   "imdb_id": "http://www.imdb.com/name/nm1932221",
+   "twitter_search_terms": "#lindseygrahamsc|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "lindseygrahamsc"
+   ],
+   "Facebook": [
+    "lindseygrahamsc",
+    "ussenatorlindseygraham"
+   ],
+   "YouTube": [
+    "ucllgzma5ei2z8fr1plex6yq",
+    "ussenlindseygraham"
+   ],
+   "X": [
+    "lindseygrahamsc"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 105,
+  "name": "Mary Peltola",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mary Peltola - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Politician - United States\nTalent Type - Politician",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/marypeltola",
+   "facebook_verified": "TRUE|http://www.facebook.com/marypeltola",
+   "twitter_handle": "http://twitter.com/MaryPeltola",
+   "twitter_verified": "TRUE|http://twitter.com/MaryPeltola",
+   "instagram_user": "marypeltola",
+   "youtube_channel_username": "http://www.youtube.com/@mary_peltola",
+   "tiktok_user": "mary_peltola",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mary_Peltola",
+   "imdb_id": "http://www.imdb.com/name/nm14037826",
+   "twitter_search_terms": "#marypeltola|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "marypeltola"
+   ],
+   "Facebook": [
+    "marypeltola"
+   ],
+   "YouTube": [
+    "mary_peltola",
+    "ucxht0c_cqdvp6uafxdxugow"
+   ],
+   "TikTok": [
+    "mary_peltola"
+   ],
+   "X": [
+    "marypeltola"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 106,
+  "name": "Merhan Keller",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Merhan Keller - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Model",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/merhankeller",
+   "twitter_verified": "FALSE|http://twitter.com/merhankeller",
+   "instagram_user": "merhankeller",
+   "youtube_channel_username": "http://www.youtube.com/@Themerhankeller",
+   "twitter_search_terms": "@merhankeller|DAR|DAR\n#merhankeller|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "merhankeller"
+   ],
+   "YouTube": [
+    "themerhankeller",
+    "ucqrkfm_sx3cmzfx4p2rxo_g"
+   ],
+   "X": [
+    "merhankeller"
+   ]
+  }
+ },
+ {
+  "id": 107,
+  "name": "Mr. Quick, The English Teacher",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Mr. Quick, The English Teacher - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Talent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/mrquicksclass",
+   "twitter_verified": "FALSE|http://twitter.com/mrquicksclass",
+   "instagram_user": "mrquicksclass",
+   "youtube_channel_username": "http://www.youtube.com/@mrquicksclass",
+   "tiktok_user": "mrquicksclass.com",
+   "twitter_search_terms": "#mrquicksclass|DAR|DAR\n@mrquicksclass|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mrquicksclass"
+   ],
+   "YouTube": [
+    "mrquicksclass",
+    "ucglhivrjirxdkawpajjvzrw"
+   ],
+   "TikTok": [
+    "mrquicksclass.com"
+   ],
+   "X": [
+    "mrquicksclass"
+   ]
+  }
+ },
+ {
+  "id": 108,
+  "name": "NEVERFUCKINGQUIT",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "NEVERFUCKINGQUIT - DAR",
+   "title_category": "Fashion",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/NFQOfficial",
+   "twitter_verified": "FALSE|http://twitter.com/NFQOfficial",
+   "instagram_user": "nfqofficial",
+   "youtube_channel_username": "http://www.youtube.com/@nfq3093",
+   "twitter_search_terms": "#nfqofficial|DAR|DAR\n@nfqofficial|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nfqofficial"
+   ],
+   "YouTube": [
+    "nfq3093",
+    "uc5lpbntpvsz8ktiqurwpwmg"
+   ],
+   "X": [
+    "nfqofficial"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 109,
+  "name": "Nthanda Manduwi",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Nthanda Manduwi - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Type - Activist",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/NthandaManduwi",
+   "facebook_verified": "FALSE|http://www.facebook.com/NthandaManduwi",
+   "twitter_handle": "http://twitter.com/NthandaManduwi",
+   "twitter_verified": "FALSE|http://twitter.com/NthandaManduwi",
+   "instagram_user": "nthandamanduwi",
+   "youtube_channel_username": "http://www.youtube.com/@nthanda",
+   "tiktok_user": "nthandamanduwi",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Nthanda_Manduwi",
+   "twitter_search_terms": "@nthandamanduwi|DAR|DAR\n#nthandamanduwi|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nthandamanduwi"
+   ],
+   "Facebook": [
+    "nthandamanduwi"
+   ],
+   "YouTube": [
+    "nthanda",
+    "ucyaswaha9nz8r8aiiqdhyjg"
+   ],
+   "TikTok": [
+    "nthandamanduwi"
+   ],
+   "X": [
+    "nthandamanduwi"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 110,
+  "name": "Where's Wanda?",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Where's Wanda? - DAR",
+   "title_category": "TV Shows",
+   "title_sub_category": "Daypart - Other\nLanguage Type - Other\nNetwork - Streaming\nProgram Type - Series",
+   "genre": "Drama",
+   "primary_genre": "Drama",
+   "companies": "Pristine Brand",
+   "released_on": "2024-09-25",
+   "network": "Apple TV+",
+   "youtube_channel_username": "http://www.youtube.com/channel/UC1Myj674wRVXB9I4c6Hm5zA|where's wanda?",
+   "youtube_channel_company": "http://www.youtube.com/channel/UC1Myj674wRVXB9I4c6Hm5zA",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Where's_Wanda",
+   "imdb_id": "http://www.imdb.com/title/tt29011445",
+   "twitter_search_terms": "#whereswanda|DAR|DAR",
+   "twitter_search_term_keywords": "(\"where's wanda?\")(\"apple tv+\" or \"apple tv\" or @appletv or #appletvplus or #appletv) (\"2024\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {},
+  "studio": [
+   "appletv",
+   "uc1myj674wrvxb9i4c6hm5za"
+  ]
+ },
+ {
+  "id": 111,
+  "name": "Ghost Soldier",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Ghost Soldier - DAR",
+   "title_category": "Movies",
+   "title_sub_category": "Release - Wide\nStudio - Major",
+   "genre": "Action\nThriller",
+   "primary_genre": "Action",
+   "companies": "Pristine Brand",
+   "released_on": "2026-11-11",
+   "network": "Sony / Columbia",
+   "facebook_page": "http://www.facebook.com/GhostSoldierMovie/",
+   "facebook_verified": "TRUE|http://www.facebook.com/GhostSoldierMovie/",
+   "twitter_handle": "http://twitter.com/GhostSoldierMov",
+   "twitter_verified": "TRUE|http://twitter.com/GhostSoldierMov",
+   "instagram_user": "ghostsoldiermovie",
+   "youtube_channel_username": "http://www.youtube.com/user/SonyPictures|ghost soldier",
+   "youtube_channel_company": "http://www.youtube.com/user/SonyPictures",
+   "tiktok_user": "ghostsoldiermovie",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Ghost_Soldier_(film)",
+   "rottentomatoes": "http://www.rottentomatoes.com/m/ghost_soldier",
+   "imdb_id": "http://www.imdb.com/title/tt38686316",
+   "twitter_search_terms": "#ghostsoldiersonycolumbia|DAR|DAR\n@ghostsoldiermov|DAR|DAR\n#ghostsoldier|DAR|DAR",
+   "twitter_search_term_keywords": "(\"ghost soldier\") (\"sony pictures\" or @sonypictures or #sonypictures or \"2026\" or \"all new\" or episode or watch or tv or show or series or season or binge or stream or film or movie or premiere or screening or feature or trailer or teaser or theater or release)|DAR|DAR|2021-01-01"
+  },
+  "answers": {
+   "Instagram": [
+    "ghostsoldiermovie"
+   ],
+   "Facebook": [
+    "ghostsoldiermovie"
+   ],
+   "TikTok": [
+    "ghostsoldiermovie"
+   ],
+   "X": [
+    "ghostsoldiermov"
+   ]
+  },
+  "studio": [
+   "sonypictures",
+   "ucz97f7dmxbnofgyu3rx8acw"
+  ],
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 112,
+  "name": "Spotify (India)",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Spotify (India) - DAR",
+   "title_category": "Music and Entertainment",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/SpotifyIndia",
+   "facebook_verified": "TRUE|http://www.facebook.com/SpotifyIndia",
+   "twitter_handle": "http://twitter.com/spotifyindia",
+   "twitter_verified": "TRUE|http://twitter.com/spotifyindia",
+   "instagram_user": "spotifyindia",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCHeEQ-Qwli2C0KAEEICz3Ow",
+   "twitter_search_terms": "@spotifyindia|DAR|DAR\n#spotifyindia|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "spotifyindia"
+   ],
+   "Facebook": [
+    "spotifyindia"
+   ],
+   "YouTube": [
+    "spotifyindia91",
+    "ucheeq-qwli2c0kaeeicz3ow"
+   ],
+   "X": [
+    "spotifyindia"
+   ]
+  }
+ },
+ {
+  "id": 113,
+  "name": "Spotify (Colombia)",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Spotify (Colombia) - DAR",
+   "title_category": "Music and Entertainment",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/SpotifyColombia",
+   "facebook_verified": "TRUE|http://www.facebook.com/SpotifyColombia",
+   "twitter_handle": "http://twitter.com/spotifycolombia",
+   "twitter_verified": "TRUE|http://twitter.com/spotifycolombia",
+   "instagram_user": "spotifycolombia",
+   "tiktok_user": "spotifycolombia",
+   "twitter_search_terms": "#spotifycolombia|DAR|DAR\n@spotifycolombia|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "spotifycolombia"
+   ],
+   "Facebook": [
+    "spotifycolombia"
+   ],
+   "TikTok": [
+    "spotifycolombia"
+   ],
+   "X": [
+    "spotifycolombia"
+   ]
+  }
+ },
+ {
+  "id": 114,
+  "name": "Marc Lamont Hill",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Marc Lamont Hill - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - TV\nTalent Type - Media Personality\nTalent Type - Producer\nTalent Type - Writer",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/marclamonthill",
+   "twitter_verified": "TRUE|http://twitter.com/marclamonthill",
+   "instagram_user": "marclamonthill",
+   "youtube_channel_username": "http://www.youtube.com/@marclamonthillnetwork",
+   "tiktok_user": "marclamonthill",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Marc_Lamont_Hill",
+   "imdb_id": "http://www.imdb.com/name/nm2736379",
+   "twitter_search_terms": "#marclamonthill|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "marclamonthill"
+   ],
+   "YouTube": [
+    "marclamonthillnetwork",
+    "ucvp5iwpbzl0wn0-gbazgryg"
+   ],
+   "TikTok": [
+    "marclamonthill"
+   ],
+   "X": [
+    "marclamonthill"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 115,
+  "name": "Miguel Martinez-Valle",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Miguel Martinez-Valle - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - TV\nTalent Type - Journalist\nTalent Type - Media Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/MiguelMartinezValleOfficial",
+   "facebook_verified": "TRUE|http://www.facebook.com/MiguelMartinezValleOfficial",
+   "twitter_handle": "http://twitter.com/MiguelMValle",
+   "twitter_verified": "FALSE|http://twitter.com/MiguelMValle",
+   "instagram_user": "miguelmvalle",
+   "tiktok_user": "miguelmvalle",
+   "twitter_search_terms": "@miguelmvalle|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "miguelmvalle"
+   ],
+   "Facebook": [
+    "miguelmartinezvalleofficial"
+   ],
+   "TikTok": [
+    "miguelmvalle"
+   ],
+   "X": [
+    "miguelmvalle"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 116,
+  "name": "Meteorologist Brittney Merlot",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Meteorologist Brittney Merlot - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Woman\nTalent Subtype - Media Personality - TV\nTalent Type - Internet Personality",
+   "companies": "Pristine Brand",
+   "facebook_page": "http://www.facebook.com/MerlotsWeather",
+   "facebook_verified": "FALSE|http://www.facebook.com/MerlotsWeather",
+   "twitter_handle": "http://twitter.com/MerlotsWeather",
+   "twitter_verified": "FALSE|http://twitter.com/MerlotsWeather",
+   "instagram_user": "merlotsweather",
+   "youtube_channel_username": "http://www.youtube.com/@BrittneyMerlot-WildWeather",
+   "tiktok_user": "brittneymerlot",
+   "twitter_search_terms": "#merlotsweather|DAR|DAR\n@merlotsweather|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "merlotsweather"
+   ],
+   "Facebook": [
+    "merlotsweather"
+   ],
+   "YouTube": [
+    "brittneymerlot-wildweather",
+    "uczlmdnnw48qsrgxch6pdqvg"
+   ],
+   "TikTok": [
+    "brittneymerlot"
+   ],
+   "X": [
+    "merlotsweather"
+   ]
+  }
+ },
+ {
+  "id": 117,
+  "name": "MUFON - Mutual UFO Network",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "MUFON - Mutual UFO Network - DAR",
+   "title_category": "Non-Profit/Charity/Philanthropy",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/mufon",
+   "twitter_verified": "TRUE|http://twitter.com/mufon",
+   "instagram_user": "mutualufonetwork",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/Mutual_UFO_Network",
+   "twitter_search_terms": "#mutualufonetwork|DAR|DAR\n@mufon|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "mutualufonetwork"
+   ],
+   "X": [
+    "mufon"
+   ]
+  },
+  "waiting": "Google answers not saved yet"
+ },
+ {
+  "id": 118,
+  "name": "Nic Temple",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "Nic Temple - DAR",
+   "title_category": "Talent",
+   "title_sub_category": "Gender - Man\nTalent Subtype - Media Personality - TV\nTalent Type - Media Personality",
+   "companies": "Pristine Brand",
+   "twitter_handle": "http://twitter.com/nictemple_wx",
+   "twitter_verified": "FALSE|http://twitter.com/nictemple_wx",
+   "instagram_user": "nic_temple",
+   "youtube_channel_username": "http://www.youtube.com/@NicTemple",
+   "tiktok_user": "nicctemple",
+   "imdb_id": "http://www.imdb.com/name/nm8311360",
+   "twitter_search_terms": "@nictemple_wx|DAR|DAR\n#nictemple|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "nic_temple"
+   ],
+   "YouTube": [
+    "nictemple",
+    "ucmu2jhp_gblhdat9tpbhqbq"
+   ],
+   "TikTok": [
+    "nicctemple"
+   ],
+   "X": [
+    "nictemple_wx"
+   ]
+  }
+ },
+ {
+  "id": 119,
+  "name": "National Geographic Family",
+  "kind": "normal",
+  "why": "client links given",
+  "row": {
+   "title": "National Geographic Family - DAR",
+   "title_category": "Publishers",
+   "companies": "Pristine Brand",
+   "network": "National Geographic",
+   "facebook_page": "http://www.facebook.com/NatGeoFamily/\nhttp://www.facebook.com/nationalgeographickids",
+   "facebook_verified": "TRUE|http://www.facebook.com/NatGeoFamily/\nTRUE|http://www.facebook.com/nationalgeographickids",
+   "twitter_handle": "http://twitter.com/NGKids",
+   "twitter_verified": "TRUE|http://twitter.com/NGKids",
+   "instagram_user": "natgeofamily\nnatgeokids",
+   "youtube_channel_username": "http://www.youtube.com/channel/UCXVCgDuD_QCkI7gTKU7-tpg",
+   "tiktok_user": "natgeofamily",
+   "wikipedia_page": "http://en.wikipedia.org/wiki/National_Geographic_Kids",
+   "twitter_search_terms": "#natgeokids|DAR|DAR\n#nationalgeographickids|DAR|DAR\n@ngkids|DAR|DAR"
+  },
+  "answers": {
+   "Instagram": [
+    "natgeofamily",
+    "natgeokids"
+   ],
+   "Facebook": [
+    "natgeofamily",
+    "nationalgeographickids"
+   ],
+   "YouTube": [
+    "natgeokids",
+    "ucxvcgdud_qcki7gtku7-tpg"
+   ],
+   "TikTok": [
+    "natgeofamily"
+   ],
+   "X": [
+    "ngkids"
+   ]
+  }
+ }
+]

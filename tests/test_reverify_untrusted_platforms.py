@@ -28,17 +28,15 @@ def test_facebook_x_tiktok_input_is_not_auto_verified(monkeypatch):
         "TikTok": "https://www.tiktok.com/@shakira",
     }
     out = vp._row_bio_link_phase("Shakira", handles, {}, CUSTOM)
-    # Only the trusted Instagram anchor is adopted; the other three fall through.
+    # Only the Instagram anchor is settled here; the other three fall through.
     assert set(out) == {"Instagram"}
-    assert out["Instagram"].status == vs.STATUS_VERIFIED
 
 
-def test_youtube_input_is_trusted_like_instagram(monkeypatch):
+def test_youtube_input_is_settled_in_phase_0_like_instagram(monkeypatch):
     monkeypatch.setattr(vp.bio_link_service, "harvest", lambda url, platform: {})
-    monkeypatch.setattr(vp.apify_service, "instagram_configured", lambda: False)
     out = vp._row_bio_link_phase(
         "Some Creator", {"YouTube": "https://www.youtube.com/@somecreator"}, {}, CUSTOM)
-    assert out["YouTube"].status == vs.STATUS_VERIFIED
+    assert out["YouTube"].best_candidate == "https://www.youtube.com/@somecreator"
 
 
 # ── No-wiki discovery: the client handle enters as an "input" candidate ───────
@@ -46,7 +44,7 @@ def test_youtube_input_is_trusted_like_instagram(monkeypatch):
 def test_client_handle_is_injected_as_an_input_candidate(monkeypatch):
     monkeypatch.setattr(vp.serper_service, "is_configured", lambda: True)
     monkeypatch.setattr(vp.serper_service, "discover_by_site", lambda *a, **k: [])
-    monkeypatch.setattr(vp, "_enrich_candidates", lambda cands, platform: None)
+    monkeypatch.setattr(vp, "_enrich_candidates", lambda *a: None)
 
     cands, searched, errored = vp._gather_serper_candidates(
         "Some Client", "Facebook", [], "", "{name} site:{domain}", set(),

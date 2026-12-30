@@ -33,6 +33,7 @@ import requests
 from app.platforms import social_urls
 from app.common.retry import request_with_retry
 from app.common import cost
+from app.common.names import name_words, squash
 
 SERPER_API_KEY = os.environ.get("SERPER_API_KEY", "").strip()
 
@@ -159,21 +160,71 @@ def _knowledge_graph(data: dict) -> Dict[str, Any]:
     return out
 
 
+
+# Google sometimes returns this redirect instead of the profile's own address.
+_HIDDEN_LINK_MARK = "google.com/goto"
+
+# Platforms whose result titles carry the account as "Name (@handle)".
+_TITLE_HANDLE_PLATFORMS = frozenset({"Instagram", "TikTok", "X", "Facebook"})
+
+# The whole title must be a profile's: "Name (@handle)"; a sentence means a post.
+_PROFILE_TITLE_RE = re.compile(
+    r'^(?!.*[.!?"].{0,3}\(@)[^"]{1,60}?\(@([A-Za-z0-9_.]{2,30})\)\s*(?:[•|/\-–—].*|\.\.\.)?$')
+_POST_TITLE_RE = re.compile(
+    # "Name on Instagram: ...", a repost, or another account named before the handle.
+    r"\bon (?:Instagram|X|TikTok)\s*:|#[Rr]epost\b|(?<!\()@\w")
+
+
+def _is_hidden_link(link: str) -> bool:
+    return _HIDDEN_LINK_MARK in (link or "")
+
+
+def _profile_url_from_title(title: str, talent: str, platform: str) -> str:
+    """The profile a hidden link points to, read from the result's title, or ""."""
+    title = title or ""
+    shown, at, rest = title.partition("(@")
+    if at and name_words(shown) == name_words(talent):
+        # "Robert Downey Jr. (@...": the name's own punctuation is not a sentence end.
+        title = f"{' '.join(name_words(shown))} (@{rest}"
+    match = _PROFILE_TITLE_RE.match(title)
+    if platform not in _TITLE_HANDLE_PLATFORMS or not match or _POST_TITLE_RE.search(title):
+        return ""
+    handle = match.group(1)
+    words = name_words(talent)
+    distinctive = [w for w in words if len(w) >= 4] or words
+    shown = squash(title.split("(@")[0]) + " " + squash(handle)
+    if not any(word in shown for word in distinctive):
+        return ""
+    return social_urls.profile_url_from_handle(handle, platform)
+
+
+def _result_for_url(results: List[Dict[str, Any]], url: str) -> Optional[Dict[str, Any]]:
+    """The search result that IS this profile page, or None when none of them is."""
+    platform = social_urls.platform_from_url(url) or ""
+    norm = lambda link: social_urls.normalize_profile_url(link or "", platform).lower()
+    handle = social_urls.handle_from_url(url, platform).lstrip("@").lower()
+    for result in results:
+        link = str(result.get("link") or "")
+        if norm(link) == norm(url):
+            return result
+        if handle and _is_hidden_link(link) and f"@{handle})" in str(result.get("title") or "").lower():
+            return result
+    return None
+
+
 # ────────────────────────────────────────────────────────────────────────────
 #  Part A — context extraction for an existing URL
 # ────────────────────────────────────────────────────────────────────────────
 
-def context_for_url(url: str, top_results: int = 2) -> Dict[str, Any]:
-    """
-    Search the exact profile URL and return all metadata from the top results.
-    Returns ``{}`` on failure so the caller can proceed with what it has.
-    """
+def context_for_url(url: str) -> Dict[str, Any]:
+    """Search the exact profile URL and return what Google says about that profile only,
+    or ``{}`` on failure."""
     if not is_configured() or not url:
         return {}
     if url in _CONTEXT_CACHE:
         return _CONTEXT_CACHE[url]
     try:
-        data = serper_search_raw(url, num_results=max(top_results, 5))
+        data = serper_search_raw(url, num_results=5)
     except RuntimeError:
         raise
     except Exception as exc:  # noqa: BLE001
@@ -181,23 +232,18 @@ def context_for_url(url: str, top_results: int = 2) -> Dict[str, Any]:
         return {}
 
     organic = data.get("organic", []) or []
-    results = [_organic_fields(item) for item in organic[:top_results]]
+    results = [_organic_fields(item) for item in organic]
     kg = _knowledge_graph(data)
 
     context: Dict[str, Any] = {}
-    if results:
-        context["serper_title"] = results[0]["title"]
-        context["serper_snippet"] = results[0]["snippet"]
-        context["serper_results"] = results
+    own = _result_for_url(results, url)
+    if own:
+        context["serper_title"] = own["title"]
+        context["serper_snippet"] = own["snippet"]
+        context["serper_results"] = [{**own, "link": url}]
+        context.update(_parse_counts(f"{own['title']} {own['snippet']}"))
     if kg:
         context["knowledge_graph"] = kg
-
-    # Parse counts from everything we gathered.
-    blob = " ".join(
-        [r.get("title", "") + " " + r.get("snippet", "") for r in results]
-        + [str(kg.get("attributes", "")), kg.get("description", "")]
-    )
-    context.update(_parse_counts(blob))
     _CONTEXT_CACHE[url] = context
     return context
 
@@ -355,16 +401,9 @@ def discover_by_site(talent: str, platform: str, top_n: int = 1,
         print(f"  [SERPER] site-search failed '{query}': {exc}")
         return []
 
-    # The knowledge-graph panel + follower/subscriber counts are ALREADY in this
-    # same response — attach them to the chosen candidate (no extra API call) so
-    # the LLM gets real identity evidence instead of just a one-line snippet.
+    # The knowledge-graph panel comes with this response, so it costs no extra call.
     organic = data.get("organic", []) or []
     kg = _knowledge_graph(data)
-    blob = " ".join(
-        [(it.get("title", "") + " " + it.get("snippet", "")) for it in organic[:5]]
-        + [str(kg.get("attributes", "")), kg.get("description", "")]
-    )
-    broad_counts = _parse_counts(blob)
 
     # Only look at the top-ranked results when asked (the Wikipedia flow caps at 3).
     ranked = organic[:max_results] if max_results else organic
@@ -373,6 +412,12 @@ def discover_by_site(talent: str, platform: str, top_n: int = 1,
     seen: set = set()
     for item in ranked:
         link = item.get("link", "")
+        if _is_hidden_link(link):
+            opened = _profile_url_from_title(item.get("title", ""), talent, platform)
+            if opened:
+                print(f"  [SERPER] hidden link read from its title: {opened}")
+                link = opened
+                item = {**item, "link": link}
         if social_urls.platform_from_url(link) != platform:
             continue
         if not social_urls.is_valid_profile_url(link, platform):
@@ -382,11 +427,8 @@ def discover_by_site(talent: str, platform: str, top_n: int = 1,
             continue
         seen.add(norm)
         meta = _organic_fields(item)
-        # Counts from this result's own text win; fill the rest from the wider
-        # response, and attach the knowledge graph so the LLM can confirm identity.
-        counts = dict(broad_counts)
-        counts.update(_parse_counts(meta.get("title", "") + " " + meta.get("snippet", "")))
-        meta.update(counts)
+        # Counts from this result's own text only.
+        meta.update(_parse_counts(meta.get("title", "") + " " + meta.get("snippet", "")))
         if kg:
             meta["knowledge_graph"] = kg
         candidates.append({"url": norm, "source": "serper", "meta": meta})

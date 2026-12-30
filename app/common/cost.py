@@ -71,6 +71,8 @@ def _apify_price(actor_id: str) -> float:
     ig = _ig_actor_id()
     if actor_id and ig and actor_id == ig:
         return _env_float("APIFY_USD_PER_RESULT_IG", 0.0015)
+    if "youtube" in (actor_id or "").lower():
+        return _env_float("APIFY_USD_PER_RESULT_YT", 0.0005)
     return _env_float("APIFY_USD_PER_RESULT_MAIN", 0.002)
 
 

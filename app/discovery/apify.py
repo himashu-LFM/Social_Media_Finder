@@ -67,6 +67,10 @@ _APIFY_BASE = "https://api.apify.com/v2"
 APIFY_INSTAGRAM_ACTOR_ID = os.environ.get("APIFY_INSTAGRAM_ACTOR_ID", "").strip()
 APIFY_INSTAGRAM_INPUT = os.environ.get("APIFY_INSTAGRAM_INPUT", "").strip()
 
+# Backup YouTube reader, used only when the channel page cannot be read.
+APIFY_YOUTUBE_ACTOR_ID = os.environ.get(
+    "APIFY_YOUTUBE_ACTOR_ID", "apidojo~youtube-channel-information-scraper").strip()
+
 # Socials this actor supports (matches the tri_angle/social-media-finder enum).
 _DEFAULT_SOCIALS = ["instagram", "facebook", "tiktok", "youtube"]
 
@@ -127,11 +131,16 @@ def instagram_configured() -> bool:
 # profile for VALIDATION (its own name/bio) and for BIO-LINK sourcing (the links
 # it lists) then costs ONE actor run, not two. Cleared per run via clear_cache().
 _IG_ITEM_CACHE: Dict[str, Optional[dict]] = {}
+# Accounts the actor already failed on this run, so they are not paid for again.
+_IG_UNREADABLE: set = set()
+_YT_CACHE: Dict[str, Dict[str, Any]] = {}
 
 
 def clear_cache() -> None:
-    """Drop the per-run Instagram actor cache (call at the start of each run)."""
+    """Drop the per-run profile caches (call at the start of each run)."""
     _IG_ITEM_CACHE.clear()
+    _IG_UNREADABLE.clear()
+    _YT_CACHE.clear()
 
 
 def _fetch_instagram_item(username: str) -> Optional[dict]:
@@ -139,6 +148,8 @@ def _fetch_instagram_item(username: str) -> Optional[dict]:
     None when the run failed or the actor reported an error. Never raises."""
     if username in _IG_ITEM_CACHE:
         return _IG_ITEM_CACHE[username]
+    if username.lower() in _IG_UNREADABLE:
+        return None
     item: Optional[dict] = None
     try:
         items = _run_named_actor(APIFY_INSTAGRAM_ACTOR_ID, _instagram_input(username))
@@ -149,11 +160,11 @@ def _fetch_instagram_item(username: str) -> Optional[dict]:
             item = cand
     except Exception as exc:  # noqa: BLE001 — reading must never raise
         print(f"  [APIFY-IG] run failed for {username}: {exc.__class__.__name__}")
-    # Cache only a successful read. A transient failure is NOT cached, so a later
-    # caller (e.g. bio-link sourcing after validation) can retry rather than
-    # inheriting the failure.
+    # Remembered for the run, so a failing actor is paid for once per account.
     if item is not None:
         _IG_ITEM_CACHE[username] = item
+    else:
+        _IG_UNREADABLE.add(username.lower())
     return item
 
 
@@ -167,7 +178,69 @@ def instagram_profile(profile_url: str) -> Dict[str, Any]:
     if not username:
         return {}
     item = _fetch_instagram_item(username)
-    return _get_meta(item) if isinstance(item, dict) else {}
+    return _instagram_meta(item) if isinstance(item, dict) else {}
+
+
+def _instagram_meta(item: dict) -> Dict[str, Any]:
+    """The account's own name, bio, privacy, category and the profiles its bio links to."""
+    meta = _get_meta(item)
+    if not meta.get("verified"):
+        meta.pop("verified", None)          # "no badge" is not evidence of anything
+    category = str(item.get("category") or item.get("category_name") or "").strip()
+    if category:
+        meta["instagram_category"] = category
+    links = bio_link_service.links_by_platform(_instagram_link_sources(item)[1],
+                                               exclude_platform="Instagram")
+    if links:
+        meta["profile_links"] = links
+    return meta
+
+
+def instagram_profiles(profile_urls: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Read several Instagram accounts in one actor run: ``{url: metadata}``."""
+    if not instagram_configured():
+        return {}
+    names = {url: social_urls.handle_from_url(url, "Instagram").lstrip("@").lower()
+             for url in profile_urls}
+    wanted = [n for n in dict.fromkeys(names.values())
+              if n and n not in _IG_ITEM_CACHE and n not in _IG_UNREADABLE]
+    if wanted:
+        try:
+            runs = _instagram_batch_inputs(wanted)
+            items = [item for run in runs
+                     for item in _run_named_actor(APIFY_INSTAGRAM_ACTOR_ID, run)]
+        except Exception as exc:  # noqa: BLE001 — reading must never raise
+            print(f"  [APIFY-IG] run failed for {', '.join(wanted)}: {exc.__class__.__name__}")
+            items = []
+        for item in items:
+            name = str(item.get("username") or "").lower() if isinstance(item, dict) else ""
+            if name in wanted and not item.get("error"):
+                _IG_ITEM_CACHE[name] = item
+        _IG_UNREADABLE.update(n for n in wanted if n not in _IG_ITEM_CACHE)
+    return {url: _instagram_meta(_IG_ITEM_CACHE[name]) for url, name in names.items()
+            if isinstance(_IG_ITEM_CACHE.get(name), dict)}
+
+
+def youtube_profile(channel_url: str) -> Dict[str, Any]:
+    """A channel's name, bio, id and links from the backup actor, or {}."""
+    if not (APIFY_TOKEN and APIFY_YOUTUBE_ACTOR_ID) or not channel_url:
+        return {}
+    if channel_url in _YT_CACHE:
+        return _YT_CACHE[channel_url]
+    meta: Dict[str, Any] = {}
+    try:
+        items = _run_named_actor(APIFY_YOUTUBE_ACTOR_ID,
+                                 {"startUrls": [channel_url], "maxItems": 1})
+        item = items[0] if items and isinstance(items[0], dict) else {}
+        if item.get("name") and item.get("handle"):   # a channel that does not exist has no handle
+            meta = {"display_name": item["name"], "bio": str(item.get("description") or "")[:400],
+                    "channel_id": item.get("id"),
+                    "links": [str(u) for u in item.get("links") or []]}
+    except Exception as exc:  # noqa: BLE001 — reading must never raise
+        print(f"  [APIFY-YT] run failed for {channel_url}: {exc.__class__.__name__}")
+    if meta:
+        _YT_CACHE[channel_url] = meta
+    return meta
 
 
 def _run_named_actor(actor_id: str, actor_input: dict) -> List[dict]:
@@ -204,6 +277,14 @@ def _instagram_input(username: str) -> dict:
         except json.JSONDecodeError:
             pass
     return {"usernames": [username]}
+
+
+def _instagram_batch_inputs(usernames: List[str]) -> List[dict]:
+    """One actor run for all usernames when its input takes a list, else one each."""
+    single = _instagram_input("{username}")
+    if single.get("usernames") == ["{username}"]:
+        return [{**single, "usernames": list(usernames)}]
+    return [_instagram_input(u) for u in usernames]
 
 
 def _instagram_link_sources(item: dict) -> "tuple[List[str], str]":

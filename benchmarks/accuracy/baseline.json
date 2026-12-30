@@ -1,0 +1,2852 @@
+{
+ "1 | Human | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.facebook.com/humansofnewyork",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "1 | Human | Instagram": {
+  "link": "https://www.instagram.com/humanworldwide",
+  "reason": "The account may not be the title's own (studio: Promotes a collective of creatives, not just the film.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "1 | Human | TikTok": {
+  "link": "https://www.tiktok.com/@hueyyy2.0",
+  "reason": "The account may not be the title's own (fan: Account shares popular videos related to the movie.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "1 | Human | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/Journal_EHS",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "1 | Human | YouTube": {
+  "link": "https://www.youtube.com/channel/UCJy4nUo1D4R3hlcP8XCLX9Q",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.youtube.com/channel/UCJy4nUo1D4R3hlcP8XCLX9Q  |  https://www.youtube.com/@thehumanpodcastofficial",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "10 | The Devil's Plan | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "10 | The Devil's Plan | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "10 | The Devil's Plan | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "10 | The Devil's Plan | X": {
+  "link": "https://x.com/SquadBaechu",
+  "reason": "The account may not be the title's own (fan: Promotes the show but is not official.). The account name does not mention the title; it may be a studio or distributor. The candidate profile discusses 'The Devil's Plan' and its upcoming premiere, aligning with the ground truth's description of the show",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "10 | The Devil's Plan | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "100 | Murder in a Small Georgia Town | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "100 | Murder in a Small Georgia Town | Instagram": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "100 | Murder in a Small Georgia Town | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "100 | Murder in a Small Georgia Town | X": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://x.com/MurderSmall",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "100 | Murder in a Small Georgia Town | YouTube": {
+  "link": "https://www.youtube.com/user/lifetime",
+  "reason": "Supplied by the client as the studio's channel for this title, and named after 'Lifetime' in the same row.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "106 | Merhan Keller | Facebook": {
+  "link": "https://www.facebook.com/Merhan-Keller-1036314876422013",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/@Themerhankeller); the page is live and carries the same name.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "106 | Merhan Keller | Instagram": {
+  "link": "https://www.instagram.com/merhankeller",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "106 | Merhan Keller | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "106 | Merhan Keller | X": {
+  "link": "https://x.com/merhankeller",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'merhankeller' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "106 | Merhan Keller | YouTube": {
+  "link": "https://www.youtube.com/@Themerhankeller",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "107 | Mr. Quick, The English Teacher | Facebook": {
+  "link": "https://www.facebook.com/MrQuicksclass",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/@mrquicksclass); the page is live and carries the same name.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "107 | Mr. Quick, The English Teacher | Instagram": {
+  "link": "https://www.instagram.com/mrquicksclass",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "107 | Mr. Quick, The English Teacher | TikTok": {
+  "link": "https://www.tiktok.com/@mrquicksclass.com",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "107 | Mr. Quick, The English Teacher | X": {
+  "link": "https://x.com/mrquicksclass",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'mrquicksclass' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "107 | Mr. Quick, The English Teacher | YouTube": {
+  "link": "https://www.youtube.com/@mrquicksclass",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "11 | Stronghold 4 | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "11 | Stronghold 4 | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "11 | Stronghold 4 | TikTok": {
+  "link": "https://www.tiktok.com/@fireflystudios",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The TikTok profile matches the official developer of Stronghold 4, Firefly Studios, and confirms its identity as the creator of the Stronghold series, aligning with the ground truth.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "11 | Stronghold 4 | X": {
+  "link": "https://x.com/fireflyworlds",
+  "reason": "The account may not be the title's own (studio: Account promotes multiple works by Firefly Studios.). The account name does not mention the title; it may be a studio or distributor. The candidate profile aligns with the ground truth as it is associated with Firefly Studios, the developer of Strongho",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "11 | Stronghold 4 | YouTube": {
+  "link": "https://www.youtube.com/user/fireflyworlds",
+  "reason": "The candidate profile is the official YouTube channel for Firefly Studios, which is developing Stronghold 4. The bio explicitly mentions Stronghold 4 and aligns with the ground truth regarding the developer and the game genre.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "110 | Where's Wanda? | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "110 | Where's Wanda? | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "110 | Where's Wanda? | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "110 | Where's Wanda? | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "110 | Where's Wanda? | YouTube": {
+  "link": "https://www.youtube.com/channel/UC1Myj674wRVXB9I4c6Hm5zA",
+  "reason": "Supplied by the client as the studio's channel for this title, and named after 'Apple TV+' in the same row.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "112 | Spotify (India) | Facebook": {
+  "link": "https://www.facebook.com/SpotifyIndia",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'spotifyindia' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "112 | Spotify (India) | Instagram": {
+  "link": "https://www.instagram.com/spotifyindia",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "112 | Spotify (India) | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "112 | Spotify (India) | X": {
+  "link": "https://x.com/spotifyindia",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'spotifyindia' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "112 | Spotify (India) | YouTube": {
+  "link": "https://www.youtube.com/channel/UCHeEQ-Qwli2C0KAEEICz3Ow",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "113 | Spotify (Colombia) | Facebook": {
+  "link": "https://www.facebook.com/SpotifyColombia",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'spotifycolombia' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "113 | Spotify (Colombia) | Instagram": {
+  "link": "https://www.instagram.com/spotifycolombia",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "113 | Spotify (Colombia) | TikTok": {
+  "link": "https://www.tiktok.com/@spotifycolombia",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'spotifycolombia' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "113 | Spotify (Colombia) | X": {
+  "link": "https://x.com/spotifycolombia",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'spotifycolombia' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "113 | Spotify (Colombia) | YouTube": {
+  "link": "",
+  "reason": "Every profile found self-declares a different identity — its page links to accounts that conflict with this subject's known handles. No account for this subject was located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "116 | Meteorologist Brittney Merlot | Facebook": {
+  "link": "https://www.facebook.com/MerlotsWeather",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/@BrittneyMerlot-WildWeather); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "116 | Meteorologist Brittney Merlot | Instagram": {
+  "link": "https://www.instagram.com/merlotsweather",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "116 | Meteorologist Brittney Merlot | TikTok": {
+  "link": "https://www.tiktok.com/@brittneymerlot",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@brittneymerlot  |  https://www.tiktok.com/@brittneyshipptv",
+  "result": "right",
+  "status": "Manual"
+ },
+ "116 | Meteorologist Brittney Merlot | X": {
+  "link": "https://x.com/MerlotsWeather",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'merlotsweather' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "116 | Meteorologist Brittney Merlot | YouTube": {
+  "link": "https://www.youtube.com/@BrittneyMerlot-WildWeather",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "118 | Nic Temple | Facebook": {
+  "link": "",
+  "reason": "Every profile found self-declares a different identity — its page links to accounts that conflict with this subject's known handles. No account for this subject was located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "118 | Nic Temple | Instagram": {
+  "link": "https://www.instagram.com/nic_temple",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "118 | Nic Temple | TikTok": {
+  "link": "https://www.tiktok.com/@nicctemple",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "118 | Nic Temple | X": {
+  "link": "https://x.com/nictemple_wx",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "118 | Nic Temple | YouTube": {
+  "link": "https://www.youtube.com/@NicTemple",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "119 | National Geographic Family | Facebook": {
+  "link": "https://www.facebook.com/NatGeoFamily",
+  "reason": "The candidate profile matches the ground truth in name, occupation, and has a verified badge, confirming its authenticity as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "119 | National Geographic Family | Instagram": {
+  "link": "https://www.instagram.com/natgeofamily",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "119 | National Geographic Family | TikTok": {
+  "link": "https://www.tiktok.com/@natgeofamily",
+  "reason": "The candidate profile matches the official name 'National Geographic Family' and provides a clear identity signal as a publisher focused on inspiring wonder and curiosity for families, aligning with the provided metadata.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "119 | National Geographic Family | X": {
+  "link": "https://x.com/NGKids",
+  "reason": "The candidate profile matches the official handle and name associated with National Geographic Family, and its content aligns with the identity of a publisher focused on engaging kids with their world.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "119 | National Geographic Family | YouTube": {
+  "link": "https://www.youtube.com/channel/UCXVCgDuD_QCkI7gTKU7-tpg",
+  "reason": "The supplied channel ('Nat Geo Kids') does not mention the name anywhere — likely a different one; manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "12 | Mr. Beat | Facebook": {
+  "link": "https://www.facebook.com/iammrbeat",
+  "reason": "The profile matches the identity of Mr. Beat, including his profession as an educator and YouTuber, and it is verified with a substantial follower count. The bio aligns with the ground truth description.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "12 | Mr. Beat | Instagram": {
+  "link": "https://www.instagram.com/iammrbeat",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and aligns with the occupation as a YouTuber and educator. The bio and content confirm the identity without contradictions.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "12 | Mr. Beat | TikTok": {
+  "link": "https://www.tiktok.com/@iammrbeat",
+  "reason": "The candidate profile matches the name and aliases of Mr. Beat, and the content indicates it is an official account for the same person, including a link to the official website.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "12 | Mr. Beat | X": {
+  "link": "https://x.com/beatmastermatt",
+  "reason": "The candidate profile matches the ground truth with the name 'Mr. Beat', and the content confirms his identity as a teacher and video producer, aligning with the provided metadata.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "12 | Mr. Beat | YouTube": {
+  "link": "https://www.youtube.com/@iammrbeat",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as an educator and YouTuber, and corroborates the official website. The content speaks as Mr. Beat, detailing his work and projects without contradictions.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "13 | Mr. Harris | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "13 | Mr. Harris | Instagram": {
+  "link": "https://www.instagram.com/mr.jdharris",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/mr.jdharris  |  https://www.instagram.com/mrmisterharris  |  https://www.instagram.com/mrharris009  |  https://www.instagram.com/mrintharriss",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "13 | Mr. Harris | TikTok": {
+  "link": "https://www.tiktok.com/@mrharrisryc",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@mrharrisryc  |  https://www.tiktok.com/@imdaadharris  |  https://www.tiktok.com/@locdandloadedlove  |  https://www.tiktok.com/@harriselevates8th",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "13 | Mr. Harris | X": {
+  "link": "https://x.com/TheMrHarrisJ",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/TheMrHarrisJ  |  https://x.com/Mr_Harris80  |  https://x.com/TKASAMrHarris  |  https://x.com/Mrharris_KMHS",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "13 | Mr. Harris | YouTube": {
+  "link": "https://www.youtube.com/@MrHarrisEdu",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.youtube.com/@MrHarrisEdu  |  https://www.youtube.com/c/SciencewithMrHarris  |  https://www.youtube.com/channel/UCeEGSEXitvnLDtX21wotgIQ  |  https://www.youtube.com/c/MrHarrisRYC",
+  "result": "right",
+  "status": "Manual"
+ },
+ "14 | BTS | Facebook": {
+  "link": "https://www.facebook.com/bangtan.official",
+  "reason": "The candidate profile matches the official identity of BTS, including the name, verified status, and a clear first-party description stating it is the official Facebook for BTS.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "14 | BTS | Instagram": {
+  "link": "https://www.instagram.com/bts.bighitofficial",
+  "reason": "The candidate profile matches the official identity of BTS, including the verified badge, the name, and the content related to their music and tours, with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "14 | BTS | TikTok": {
+  "link": "https://www.tiktok.com/@bts_official_bighit",
+  "reason": "2 live accounts present themselves as 'BTS' on TikTok; picking one automatically risks a fan page or namesake. Candidates: https://www.tiktok.com/@bts_official_bighit | https://www.tiktok.com/@MS4wLjABAAAAdQQR2OVvFuAzws-JQyiVyn2ACMMkGvB6jVX86-8cakVMECtOeFgtihWpnGcTDhZ9 (81.4M). Model's preference: h",
+  "result": "right",
+  "status": "Manual"
+ },
+ "14 | BTS | X": {
+  "link": "https://x.com/bts_bighit",
+  "reason": "The candidate profile matches the official name 'BTS' and provides content that aligns with their known works and activities, confirming it as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "14 | BTS | YouTube": {
+  "link": "https://www.youtube.com/channel/UCLkAepWjdylmXSltofFvsYQ",
+  "reason": "The candidate profile is the official YouTube channel of BTS, matching the name, occupation, and known works with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "15 | Nina Turner | Facebook": {
+  "link": "https://www.facebook.com/NinaTurner.OH",
+  "reason": "The candidate profile matches the ground truth with the same name, verified badge, and substantial identity signals as a politician and activist. The bio aligns with her known roles and affiliations.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "15 | Nina Turner | Instagram": {
+  "link": "https://www.instagram.com/ninaturnerohio",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and relevant experience as a former Ohio State Senator. The verified badge and bio content align with the provided metadata, confirming it as Nina Turner's official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "15 | Nina Turner | TikTok": {
+  "link": "https://www.tiktok.com/@ninaturneroh",
+  "reason": "The candidate profile matches the name and occupation of Nina Turner, describing her as a former Ohio State Senator and humanitarian, which aligns with the ground truth. There are no conflicting signals.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "15 | Nina Turner | X": {
+  "link": "https://x.com/ninaturner",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and aligns with the political activism described in the summary. The content reflects her political stance and activities, confirming it is her official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "15 | Nina Turner | YouTube": {
+  "link": "https://www.youtube.com/channel/UCOaKTu2gsT_xWlUsh9GssLg",
+  "reason": "The YouTube channel matches the name and occupation of Nina Turner, a politician and historian, with no conflicting evidence. The channel's content aligns with her political activities.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "16 | Noah Ryan (Comedian) | Facebook": {
+  "link": "https://www.facebook.com/TheRealNRP",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "16 | Noah Ryan (Comedian) | Instagram": {
+  "link": "https://www.instagram.com/noahryancomedy",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/noahryancomedy  |  https://www.instagram.com/ryanharduth  |  https://www.instagram.com/noah.ryan.nathan",
+  "result": "right",
+  "status": "Manual"
+ },
+ "16 | Noah Ryan (Comedian) | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "16 | Noah Ryan (Comedian) | X": {
+  "link": "https://x.com/noahryancomedy",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/noahryancomedy  |  https://x.com/NoahRyanCo",
+  "result": "right",
+  "status": "Manual"
+ },
+ "16 | Noah Ryan (Comedian) | YouTube": {
+  "link": "https://www.youtube.com/@NoahRyanComedy",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "17 | Lights Out Podcast | Facebook": {
+  "link": "https://www.facebook.com/lightsoutcast",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'lightsoutcast' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "17 | Lights Out Podcast | Instagram": {
+  "link": "https://www.instagram.com/lightsoutcast",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'lightsoutcast' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "17 | Lights Out Podcast | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "17 | Lights Out Podcast | X": {
+  "link": "https://x.com/Lights0utPod",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/Lights0utPod  |  https://x.com/RelivingLights",
+  "result": "other",
+  "status": "Manual"
+ },
+ "17 | Lights Out Podcast | YouTube": {
+  "link": "https://www.youtube.com/@LightsOutPodcast/posts",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'lightsoutpodcast' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "18 | Cavinder Twins | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "18 | Cavinder Twins | Instagram": {
+  "link": "https://www.instagram.com/cavindertwins",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'cavindertwins' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "18 | Cavinder Twins | TikTok": {
+  "link": "https://www.tiktok.com/@cavindertwins",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'cavindertwins' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "18 | Cavinder Twins | X": {
+  "link": "https://x.com/CavinderHanna",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/CavinderHanna  |  https://x.com/CavinderHaley",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "18 | Cavinder Twins | YouTube": {
+  "link": "https://www.youtube.com/@TheCavinderTwins",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "19 | Speaker Mike Johnson | Facebook": {
+  "link": "https://www.facebook.com/SpeakerJohnson",
+  "reason": "The profile aligns with the ground truth as it identifies Mike Johnson as the 56th Speaker of the House, mentions his role as an attorney serving Louisiana's 4th District since 2017, and uses the handle 'SpeakerJohnson', which matches the confirmed handle on other platforms.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "19 | Speaker Mike Johnson | Instagram": {
+  "link": "https://www.instagram.com/speakermjohnson",
+  "reason": "The profile matches the identity of Mike Johnson, the 56th Speaker of the House, with a verified badge and a bio that confirms his position. There are no conflicting signals.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "19 | Speaker Mike Johnson | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "19 | Speaker Mike Johnson | X": {
+  "link": "https://x.com/SpeakerJohnson",
+  "reason": "The candidate profile clearly identifies Mike Johnson as the Speaker of the House, aligning with the ground truth that describes him as a politician and lawyer. The title and content confirm his role and affiliation with the Republican Party, with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "19 | Speaker Mike Johnson | YouTube": {
+  "link": "https://www.youtube.com/@SpeakerJohnson",
+  "reason": "The candidate profile clearly identifies Mike Johnson as the 56th Speaker of the U.S. House of Representatives, aligning with the ground truth that describes him as a politician and lawyer serving Louisiana's 4th congressional district. There are no contradictions in the identity signals.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "2 | Hexed | Facebook": {
+  "link": "https://www.facebook.com/DisneyAnimation",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The candidate profile is the official Facebook page for Walt Disney Animation Studios, which is directly associated with the film 'Hexed'. The profile is verified and aligns with the ground truth regarding the film's pro",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "2 | Hexed | Instagram": {
+  "link": "https://www.instagram.com/disneyanimation",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The candidate profile is the official Instagram account for Walt Disney Animation Studios, which is directly linked to the film 'Hexed'. The bio mentions 'Disney's Hexed', confirming its relevance to the film, and the ac",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "2 | Hexed | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "2 | Hexed | X": {
+  "link": "https://x.com/HEXEDOFFICIAL",
+  "reason": "The account may not be the title's own (fan: Promotes music related to the film Hexed.). The candidate profile mentions a song titled 'One of Mine' by Hexed, suggesting a musical aspect that is not aligned with the ground truth of an animated film. However, it does not provide enough clear evidence ",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "2 | Hexed | YouTube": {
+  "link": "https://www.youtube.com/@disneyanimation",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The candidate profile matches the official Disney Animation Studios channel, which is directly associated with the film 'Hexed'. The content aligns with the film's production and the studio's identity, confirming it as t",
+  "result": "right",
+  "status": "Manual"
+ },
+ "20 | Lisa Fletcher | Facebook": {
+  "link": "https://www.facebook.com/LisaFletcherReports",
+  "reason": "2 live accounts present themselves as 'Lisa Fletcher' on Facebook; picking one automatically risks a fan page or namesake. Candidates: https://www.facebook.com/LisaFletcherReports (1952) | https://www.facebook.com/lisafletcher65 (1451). Model's preference: https://www.facebook.com/LisaFletcherReport",
+  "result": "right",
+  "status": "Manual"
+ },
+ "20 | Lisa Fletcher | Instagram": {
+  "link": "https://www.instagram.com/lisa_fletch",
+  "reason": "2 live accounts present themselves as 'Lisa Fletcher' on Instagram; picking one automatically risks a fan page or namesake. Candidates: https://www.instagram.com/lisa_fletch (1,597) | https://www.instagram.com/lisafletcher805 (201K). Model's preference: https://www.instagram.com/lisa_fletch. The pro",
+  "result": "right",
+  "status": "Manual"
+ },
+ "20 | Lisa Fletcher | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "20 | Lisa Fletcher | X": {
+  "link": "https://x.com/lisa_fletch",
+  "reason": "3 live accounts present themselves as 'Lisa Fletcher' on X; picking one automatically risks a fan page or namesake. Candidates: https://x.com/lisa_fletch | https://x.com/LisaFletcherTas | https://x.com/elisabethflet15. Model's preference: https://x.com/lisa_fletch. The profile matches the name and p",
+  "result": "right",
+  "status": "Manual"
+ },
+ "20 | Lisa Fletcher | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "21 | MozART group official | Facebook": {
+  "link": "https://www.facebook.com/mozartgroup",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "21 | MozART group official | Instagram": {
+  "link": "https://www.instagram.com/mozartgroup4",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "21 | MozART group official | TikTok": {
+  "link": "https://www.tiktok.com/@mozart570",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "21 | MozART group official | X": {
+  "link": "https://x.com/TheMozartGroup",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/TheMozartGroup  |  https://x.com/MozartAmadeus_  |  https://x.com/MOZARTEUProject",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "21 | MozART group official | YouTube": {
+  "link": "https://www.youtube.com/c/MozARTgroupTV",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "22 | Spotify (Japan) | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "22 | Spotify (Japan) | Instagram": {
+  "link": "https://www.instagram.com/spotifyjp",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'spotifyjp' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "22 | Spotify (Japan) | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "22 | Spotify (Japan) | X": {
+  "link": "https://x.com/SpotifyJP",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'spotifyjp' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "22 | Spotify (Japan) | YouTube": {
+  "link": "https://www.youtube.com/channel/UCgFc9PixmpXD9-53LqY-MDQ",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "23 | Spotify - Ireland | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "23 | Spotify - Ireland | Instagram": {
+  "link": "https://www.instagram.com/spotifyuk",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'spotifyuk' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "23 | Spotify - Ireland | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "23 | Spotify - Ireland | X": {
+  "link": "https://x.com/SpotifyUK",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'spotifyuk' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "23 | Spotify - Ireland | YouTube": {
+  "link": "https://www.youtube.com/@SpotifyIreland",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'spotifyireland' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "24 | National Geographic Travel | Facebook": {
+  "link": "https://www.facebook.com/natgeotravel",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'natgeotravel' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "24 | National Geographic Travel | Instagram": {
+  "link": "https://www.instagram.com/natgeotravel",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'natgeotravel' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "24 | National Geographic Travel | TikTok": {
+  "link": "https://www.tiktok.com/@natgeotravel",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'natgeotravel' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "24 | National Geographic Travel | X": {
+  "link": "https://x.com/NatGeoTravel",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/NatGeoTravel  |  https://x.com/NatGeoTravelUK",
+  "result": "right",
+  "status": "Manual"
+ },
+ "24 | National Geographic Travel | YouTube": {
+  "link": "https://www.youtube.com/user/NatGeoExpeditions",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "25 | NIAC | Facebook": {
+  "link": "https://www.facebook.com/NIACouncil",
+  "reason": "The name is a single short word, so a shared handle alone does not prove it is the same subject. No Wikipedia record for this subject, but The distinctive handle 'niacouncil' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "25 | NIAC | Instagram": {
+  "link": "https://www.instagram.com/niacouncil",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/niacouncil  |  https://www.instagram.com/niacpvtltd  |  https://www.instagram.com/mah.niac",
+  "result": "right",
+  "status": "Manual"
+ },
+ "25 | NIAC | TikTok": {
+  "link": "https://www.tiktok.com/@m4.niac",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@m4.niac  |  https://www.tiktok.com/@niac.88  |  https://www.tiktok.com/@nia.couture  |  https://www.tiktok.com/@animeniac59",
+  "result": "other",
+  "status": "Manual"
+ },
+ "25 | NIAC | X": {
+  "link": "https://x.com/NIACouncil",
+  "reason": "The name is a single short word, so a shared handle alone does not prove it is the same subject. No Wikipedia record for this subject, but The distinctive handle 'niacouncil' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "25 | NIAC | YouTube": {
+  "link": "https://www.youtube.com/@NIACouncil",
+  "reason": "The name is a single short word, so a shared handle alone does not prove it is the same subject. No Wikipedia record for this subject, but The distinctive handle 'niacouncil' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "26 | Tony Lewis Jr. | Facebook": {
+  "link": "https://www.facebook.com/mrtonylewisjr",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'mrtonylewisjr' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "26 | Tony Lewis Jr. | Instagram": {
+  "link": "https://www.instagram.com/mrtonylewisjr",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/mrtonylewisjr  |  https://www.instagram.com/tonyjphotography",
+  "result": "right",
+  "status": "Manual"
+ },
+ "26 | Tony Lewis Jr. | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "26 | Tony Lewis Jr. | X": {
+  "link": "https://x.com/mrtonylewisjr",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'mrtonylewisjr' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "26 | Tony Lewis Jr. | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "27 | My Therapist Says | Facebook": {
+  "link": "https://www.facebook.com/mythrpstsays",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "27 | My Therapist Says | Instagram": {
+  "link": "https://www.instagram.com/mytherapistsays",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'mytherapistsays' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "27 | My Therapist Says | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "27 | My Therapist Says | X": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "27 | My Therapist Says | YouTube": {
+  "link": "https://www.youtube.com/channel/UCRixnvsbYeCr7a71_ctMtPA",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "28 | Matt Grant | Facebook": {
+  "link": "https://www.facebook.com/iammatthewgrant",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.facebook.com/iammatthewgrant  |  https://www.facebook.com/matt.grant.7737  |  https://www.facebook.com/matt.grant.14  |  https://www.facebook.com/matt.grant.16752",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "28 | Matt Grant | Instagram": {
+  "link": "https://www.instagram.com/iammatthewgrant",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/iammatthewgrant  |  https://www.instagram.com/mattgrantkxan  |  https://www.instagram.com/matthewgrantart  |  https://www.instagram.com/mattgrantyyc",
+  "result": "other",
+  "status": "Manual"
+ },
+ "28 | Matt Grant | TikTok": {
+  "link": "https://www.tiktok.com/@matt.grant.stl",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@matt.grant.stl  |  https://www.tiktok.com/@matthewgrantart  |  https://www.tiktok.com/@matts_memories",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "28 | Matt Grant | X": {
+  "link": "https://x.com/mattgrant1818",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/mattgrant1818  |  https://x.com/MattyGee1219  |  https://x.com/MattAGrant  |  https://x.com/Grant_Matt",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "28 | Matt Grant | YouTube": {
+  "link": "https://www.youtube.com/channel/UCb1RM-eCOkIo8JVIT6AH3wA",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "29 | Ohnoitsdapopo | Facebook": {
+  "link": "https://www.facebook.com/OhNoItsDaPoPo",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'ohnoitsdapopo' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "29 | Ohnoitsdapopo | Instagram": {
+  "link": "https://www.instagram.com/ohnoitsdapopo",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'ohnoitsdapopo' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "29 | Ohnoitsdapopo | TikTok": {
+  "link": "https://www.tiktok.com/@ohnoitsdapopo",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'ohnoitsdapopo' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "29 | Ohnoitsdapopo | X": {
+  "link": "https://x.com/ohnoitsdapopo",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'ohnoitsdapopo' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "29 | Ohnoitsdapopo | YouTube": {
+  "link": "https://www.youtube.com/c/ohnoitsdapopo",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'ohnoitsdapopo' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "3 | The Devils | Facebook": {
+  "link": "",
+  "reason": "The candidate profile describes a rock 'n' roll duo, which is unrelated to the 1971 film 'The Devils' directed by Ken Russell.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "3 | The Devils | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "3 | The Devils | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "3 | The Devils | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "3 | The Devils | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "30 | Marie Gluesenkamp Perez | Facebook": {
+  "link": "https://www.facebook.com/RepMGP",
+  "reason": "The candidate profile matches the ground truth with the full name, occupation as a politician, and a verified badge. The bio aligns with her role as a representative for Washington's 3rd congressional district, and the profile is declared by the official website.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "30 | Marie Gluesenkamp Perez | Instagram": {
+  "link": "https://www.instagram.com/repmgp",
+  "reason": "The profile matches the name and occupation of Marie Gluesenkamp Perez, includes a verified badge, and presents content that aligns with her political role and personal background.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "30 | Marie Gluesenkamp Perez | TikTok": {
+  "link": "https://www.tiktok.com/@mgpforcongress",
+  "reason": "The candidate profile matches the name and occupation of Marie Gluesenkamp Perez, providing a clear identity signal as a politician running for Congress in Washington's 3rd district, which aligns with the ground truth.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "30 | Marie Gluesenkamp Perez | X": {
+  "link": "https://x.com/mgpforcongress",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and mentions her role in Congress, which aligns with the provided metadata. The handle also matches the known official profile on X.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "30 | Marie Gluesenkamp Perez | YouTube": {
+  "link": "https://www.youtube.com/@RepMGP",
+  "reason": "The candidate profile matches the ground truth with the same name and provides substantive identity signals, including a clear description of her role as a politician and her connection to Washington's 3rd congressional district.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "31 | Namo Abdulla | Facebook": {
+  "link": "https://www.facebook.com/namoabdulla",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'namoabdulla' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "31 | Namo Abdulla | Instagram": {
+  "link": "https://www.instagram.com/namo_abdulla",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'namo_abdulla' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "31 | Namo Abdulla | TikTok": {
+  "link": "https://www.tiktok.com/@thisguyabdullah",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@thisguyabdullah  |  https://www.tiktok.com/@abdullah.noori202  |  https://www.tiktok.com/@abdullah.al..nagm",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "31 | Namo Abdulla | X": {
+  "link": "https://x.com/namo_abdulla",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'namo_abdulla' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "31 | Namo Abdulla | YouTube": {
+  "link": "https://www.youtube.com/@namoabdulla26",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "other",
+  "status": "Manual"
+ },
+ "32 | Liberty Doll | Facebook": {
+  "link": "https://www.facebook.com/TheLbrtyDolls",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.facebook.com/TheLbrtyDolls  |  https://www.facebook.com/libertylavender",
+  "result": "other",
+  "status": "Manual"
+ },
+ "32 | Liberty Doll | Instagram": {
+  "link": "https://www.instagram.com/thelibertydoll",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'thelibertydoll' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "32 | Liberty Doll | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "32 | Liberty Doll | X": {
+  "link": "https://x.com/TheLibertyDoll",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'thelibertydoll' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "32 | Liberty Doll | YouTube": {
+  "link": "https://www.youtube.com/@LibertyDoll",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'libertydoll' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "33 | Mike Lindell | Facebook": {
+  "link": "https://www.facebook.com/realMikeLindell",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and substantial identity signals including occupation as CEO of MyPillow and author of a book, which aligns with the provided metadata and Wikipedia summary.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "33 | Mike Lindell | Instagram": {
+  "link": "https://www.instagram.com/michaeljlindell",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and relevant content about MyPillow and his book, confirming it as Mike Lindell's official Instagram.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "33 | Mike Lindell | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "33 | Mike Lindell | X": {
+  "link": "https://x.com/realMikeLindell",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as an entrepreneur, and mentions MyPillow, which aligns with the provided metadata and summary.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "33 | Mike Lindell | YouTube": {
+  "link": "https://www.youtube.com/channel/UCvo28_XNO3ixAdFEnElOb-g",
+  "reason": "The candidate profile matches the ground truth with the name 'Mike Lindell' and provides a detailed bio that aligns with his identity as an entrepreneur and the founder of My Pillow. The content speaks as the subject and does not contradict any known facts.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "34 | Monica Casey | Facebook": {
+  "link": "https://www.facebook.com/TheMonikaCasey",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.facebook.com/TheMonikaCasey  |  https://www.facebook.com/MonicaCaseyNews",
+  "result": "other",
+  "status": "Manual"
+ },
+ "34 | Monica Casey | Instagram": {
+  "link": "https://www.instagram.com/themonikacasey",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/themonikacasey  |  https://www.instagram.com/monicacaseynews  |  https://www.instagram.com/momocasey  |  https://www.instagram.com/art_towels_and_more",
+  "result": "other",
+  "status": "Manual"
+ },
+ "34 | Monica Casey | TikTok": {
+  "link": "https://www.tiktok.com/@monicacaseynews",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'monicacaseynews' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "34 | Monica Casey | X": {
+  "link": "https://x.com/MonicaCaseyNews",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'monicacaseynews' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "34 | Monica Casey | YouTube": {
+  "link": "https://www.youtube.com/@monicacasey8077",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.youtube.com/@monicacasey8077  |  https://www.youtube.com/@monicacasey1501",
+  "result": "right",
+  "status": "Manual"
+ },
+ "35 | Muslims of the World | Facebook": {
+  "link": "https://www.facebook.com/muslimsoftheworld1",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "35 | Muslims of the World | Instagram": {
+  "link": "https://www.instagram.com/muslimsoftheworld",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'muslimsoftheworld' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "35 | Muslims of the World | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "35 | Muslims of the World | X": {
+  "link": "https://x.com/MWLOrg_en",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "35 | Muslims of the World | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "36 | The Cat in the Hat | Facebook": {
+  "link": "https://www.facebook.com/Catinthehatmovie",
+  "reason": "The candidate profile matches the official film's name and provides substantial identity signals, including a verified badge, relevant content about the film, and a direct link to the official website.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "36 | The Cat in the Hat | Instagram": {
+  "link": "https://www.instagram.com/catinthehatmovie",
+  "reason": "The candidate profile matches the official film's title and provides relevant content about the film's availability, aligning with the ground truth profile. The verified badge adds credibility.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "36 | The Cat in the Hat | TikTok": {
+  "link": "https://www.tiktok.com/@catinthehatmovie",
+  "reason": "The candidate profile matches the title and content of the animated film 'The Cat in the Hat', aligning with the provided metadata and ground truth. It discusses the film's digital purchase and promotes it, indicating it is an official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "36 | The Cat in the Hat | X": {
+  "link": "https://x.com/CatInTheHat",
+  "reason": "The candidate profile matches the official title and content of the animated film 'The Cat in the Hat', with no conflicting evidence. It is confirmed by the handle and the content aligns with the film's promotional material.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "36 | The Cat in the Hat | YouTube": {
+  "link": "https://www.youtube.com/user/WarnerBrosPictures",
+  "reason": "The candidate profile is the official YouTube channel for Warner Bros., which is the studio producing 'The Cat in the Hat' animated film. The content aligns with the film's production and promotional needs, confirming its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "37 | Clayface | Facebook": {
+  "link": "https://www.facebook.com/ClayfaceMovie",
+  "reason": "The candidate profile matches the official film's name and provides substantial identity signals, including a verified badge and relevant content about the film's release.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "37 | Clayface | Instagram": {
+  "link": "https://www.instagram.com/clayfacemovie",
+  "reason": "The candidate profile matches the official film's name and provides relevant content about the film, including its director and context within the DC Universe, with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "37 | Clayface | TikTok": {
+  "link": "https://www.tiktok.com/@ClayfaceMovie",
+  "reason": "The TikTok profile matches the official title and content related to the film 'Clayface', confirming it as the official profile for the movie.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "37 | Clayface | X": {
+  "link": "https://x.com/ClayfaceMovieDC",
+  "reason": "The candidate profile matches the official film's title and content, confirming it as the official account for the Clayface movie. It discusses the film directly and aligns with the provided metadata.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "37 | Clayface | YouTube": {
+  "link": "",
+  "reason": "Candidate profile(s) returned HTTP 404 — the handle does not exist.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "38 | Street Fighter (2026) | Facebook": {
+  "link": "https://www.facebook.com/StreetFighterMovie",
+  "reason": "The candidate profile matches the official film title and description, is verified, and provides consistent promotional content related to the film.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "38 | Street Fighter (2026) | Instagram": {
+  "link": "https://www.instagram.com/streetfightermovie",
+  "reason": "The candidate profile matches the official film title and provides substantial identity signals, including a verified badge, relevant bio content, and a clear connection to the film's promotional activities.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "38 | Street Fighter (2026) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "38 | Street Fighter (2026) | X": {
+  "link": "https://x.com/street_fighter",
+  "reason": "The candidate profile matches the official title and content of the film 'Street Fighter', confirming its identity as the official profile for the 2026 film. The content aligns with the film's promotional material and includes relevant hashtags and links.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "38 | Street Fighter (2026) | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "39 | Jimmy | Facebook": {
+  "link": "https://www.facebook.com/jimmystewartmovie",
+  "reason": "2 live accounts present themselves as 'Jimmy' on Facebook; picking one automatically risks a fan page or namesake. Candidates: https://www.facebook.com/jimmystewartmovie (29,827) | https://www.facebook.com/JimmyButlerOfficial (2379879). Model's preference: https://www.facebook.com/jimmystewartmovie.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "39 | Jimmy | Instagram": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.instagram.com/jimmyfallon",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "39 | Jimmy | TikTok": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.tiktok.com/@jimmyfallon",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "39 | Jimmy | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/JimmyTraina",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "39 | Jimmy | YouTube": {
+  "link": "",
+  "reason": "The candidate profile belongs to Jimmy Kim, a YouTuber, which is unrelated to the biographical film about James Stewart. There is no connection to the film industry or the specific project mentioned in the ground truth.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "4 | Cliffhanger (2027) | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "4 | Cliffhanger (2027) | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "4 | Cliffhanger (2027) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "4 | Cliffhanger (2027) | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "4 | Cliffhanger (2027) | YouTube": {
+  "link": "",
+  "reason": "Candidate profile(s) returned HTTP 404 — the handle does not exist.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "40 | Remain | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "40 | Remain | Instagram": {
+  "link": "https://www.instagram.com/remainmovie",
+  "reason": "The Instagram profile for 'Remain Movie' aligns with the film's details, including the release date and director, and is verified with a strong following and promotional content.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "40 | Remain | TikTok": {
+  "link": "https://www.tiktok.com/@remainmovie",
+  "reason": "The TikTok profile aligns with the film 'Remain', providing a clear identity signal as it promotes the movie and mentions its release date, which matches the ground truth.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "40 | Remain | X": {
+  "link": "https://x.com/remainmovie",
+  "reason": "The candidate profile directly references the film 'Remain', mentions M. Night Shyamalan, and aligns with the provided metadata about the film's release and cast, confirming it as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "40 | Remain | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "41 | River (2026) | Facebook": {
+  "link": "https://www.facebook.com/universalpictures",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The candidate profile is the official Facebook page for Universal Pictures, which is the studio behind the film 'River'. The profile is verified and aligns with the provided metadata about the film, including its genre a",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "41 | River (2026) | Instagram": {
+  "link": "https://www.instagram.com/rivermovie",
+  "reason": "The profile matches the film 'River' with verified status, and the bio aligns with the film's promotional content, confirming it as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "41 | River (2026) | TikTok": {
+  "link": "https://www.tiktok.com/@riverthefilm",
+  "reason": "The TikTok profile matches the film 'River' with its title and promotional content, confirming it as the official profile for the movie.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "41 | River (2026) | X": {
+  "link": "https://x.com/universalhorror",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The candidate profile aligns with the film 'River', providing promotional content that matches the film's genre and release details, confirming it as the official profile for the movie.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "41 | River (2026) | YouTube": {
+  "link": "https://www.youtube.com/user/UniversalPictures",
+  "reason": "The candidate profile is the official YouTube channel for Universal Pictures, which is the studio behind the film 'River'. The content aligns with the film's production and promotional activities, confirming its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "42 | Stiletto | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.facebook.com/StilettoTools",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "42 | Stiletto | Instagram": {
+  "link": "",
+  "reason": "Only an unrelated profile was found (https://www.instagram.com/stilettosantamonica): The candidate profile is for a location-based business (Stiletto in Santa Monica) and does not relate to the film 'Stiletto' directed by Samuel Gonzalez Jr.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "42 | Stiletto | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "42 | Stiletto | X": {
+  "link": "",
+  "reason": "Neither candidate profile clearly aligns with the film 'Stiletto' or its details. The content of both profiles does not indicate a connection to the film industry or the specific movie mentioned.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "42 | Stiletto | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "43 | SULFUR | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Video Game'. Closest: https://www.facebook.com/ovsulfur",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "43 | SULFUR | Instagram": {
+  "link": "https://www.instagram.com/sulfur_the_game",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "43 | SULFUR | TikTok": {
+  "link": "https://www.tiktok.com/@sulfurgame",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "43 | SULFUR | X": {
+  "link": "https://x.com/perfectrandom_",
+  "reason": "The account may not be the title's own (studio: Promotes multiple platforms and games, not just SULFUR.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "43 | SULFUR | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "44 | Narnia: The Magician's Nephew | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "44 | Narnia: The Magician's Nephew | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "44 | Narnia: The Magician's Nephew | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "44 | Narnia: The Magician's Nephew | X": {
+  "link": "https://x.com/OfficialNarnia",
+  "reason": "The profile clearly identifies itself as the official account for the film 'Narnia: The Magician's Nephew' directed by Greta Gerwig, matching the ground truth details about the film's release and content.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "44 | Narnia: The Magician's Nephew | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "45 | Christmas at the Kringles | Facebook": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://www.facebook.com/KringlesChristmasLand",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "45 | Christmas at the Kringles | Instagram": {
+  "link": "https://www.instagram.com/kringlesmovie",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "45 | Christmas at the Kringles | TikTok": {
+  "link": "https://www.tiktok.com/@kringlesmovie",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "45 | Christmas at the Kringles | X": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://x.com/houseofkringle",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "45 | Christmas at the Kringles | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "46 | Godzilla Minus Zero | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "46 | Godzilla Minus Zero | Instagram": {
+  "link": "https://www.instagram.com/godzilla_minus_zero",
+  "reason": "The candidate profile matches the official film title 'Godzilla Minus Zero' and includes relevant details such as the director's name, Takashi Yamazaki, and promotional language consistent with an official film account.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "46 | Godzilla Minus Zero | TikTok": {
+  "link": "https://www.tiktok.com/@godzilla.toho",
+  "reason": "The TikTok profile matches the official film's branding and content, confirming it as the official account for 'Godzilla Minus Zero'.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "46 | Godzilla Minus Zero | X": {
+  "link": "https://x.com/g_minus_zero",
+  "reason": "The candidate profile matches the official film title and provides content that speaks as the film itself, confirming its identity as the official profile for 'Godzilla Minus Zero'.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "46 | Godzilla Minus Zero | YouTube": {
+  "link": "https://www.youtube.com/@OfficialTohoMovie",
+  "reason": "The account name does not mention the title; it may be a studio or distributor. The YouTube channel is the official channel for Toho movies, which includes content related to 'Godzilla Minus Zero'. The channel's bio indicates it delivers trailers and special content for Toho films, aligning with the",
+  "result": "other",
+  "status": "Manual"
+ },
+ "47 | Yaga (AMC) | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "47 | Yaga (AMC) | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "47 | Yaga (AMC) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "missing",
+  "status": "Not Found"
+ },
+ "47 | Yaga (AMC) | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "47 | Yaga (AMC) | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "48 | Kenny Chesney | Facebook": {
+  "link": "https://www.facebook.com/KennyChesney",
+  "reason": "The Facebook page supplied by the client could not be confirmed. The candidate profile matches the ground truth with the same name, occupation as a country musician, and substantial follower count. The content aligns with the identity of Kenny Chesney, confirming it as his official profile.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "48 | Kenny Chesney | Instagram": {
+  "link": "https://www.instagram.com/kennychesney",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "48 | Kenny Chesney | TikTok": {
+  "link": "https://www.tiktok.com/@kennychesney",
+  "reason": "The candidate profile matches the name and occupation of Kenny Chesney, a country musician, and includes relevant details about his work and achievements, with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "48 | Kenny Chesney | X": {
+  "link": "https://x.com/kennychesney",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/user/kennychesney); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "48 | Kenny Chesney | YouTube": {
+  "link": "https://www.youtube.com/user/kennychesney",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "49 | Mark Alford | Facebook": {
+  "link": "https://www.facebook.com/RepMarkAlford",
+  "reason": "The profile clearly identifies itself as Congressman Mark Alford, aligning with the ground truth that he is a politician representing Missouri's 4th congressional district. The verified badge and the content of the profile confirm it is an official page.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "49 | Mark Alford | Instagram": {
+  "link": "https://www.instagram.com/markalfordkc",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "49 | Mark Alford | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "49 | Mark Alford | X": {
+  "link": "https://x.com/markalfordkc",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a U.S. Congressman, and personal details that align with the provided metadata. There are no contradictions.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "49 | Mark Alford | YouTube": {
+  "link": "https://www.youtube.com/@RepMarkAlford",
+  "reason": "The candidate profile matches the ground truth with the name 'Mark Alford' and identifies as a U.S. Representative, aligning with the provided metadata. The bio explicitly states it is the official channel of United States Representative Mark Alford, confirming first-party content.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "5 | Hershey | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.facebook.com/hersheys",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "5 | Hershey | Instagram": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.instagram.com/hersheys",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "5 | Hershey | TikTok": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.tiktok.com/@hersheyschocolateworld",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "5 | Hershey | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/HersheyCompany",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "5 | Hershey | YouTube": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://www.youtube.com/channel/UCMwUh33m0bYGxHa1aolqZ_w",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "50 | Senator Michael Gianaris | Facebook": {
+  "link": "https://www.facebook.com/SenatorGianaris",
+  "reason": "The Facebook page supplied by the client could not be confirmed. No profile content could be retrieved for this candidate (search and profile lookup both returned nothing), so we cannot confirm it exists or belongs to this person. The profile matches the ground truth with the name 'Senator Michael G",
+  "result": "right",
+  "status": "Manual"
+ },
+ "50 | Senator Michael Gianaris | Instagram": {
+  "link": "https://www.instagram.com/sengianaris",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "50 | Senator Michael Gianaris | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "50 | Senator Michael Gianaris | X": {
+  "link": "https://x.com/SenGianaris",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and relevant details about his background and political career. There are no contradictions in the content.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "50 | Senator Michael Gianaris | YouTube": {
+  "link": "https://www.youtube.com/@SenGianaris",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "51 | National Geographic Adventure | Facebook": {
+  "link": "https://www.facebook.com/NatGeoAdventure",
+  "reason": "The Facebook page supplied by the client could not be confirmed. No profile content could be retrieved for this candidate (search and profile lookup both returned nothing), so we cannot confirm it exists or belongs to this person. The candidate profile matches the official name 'National Geographic ",
+  "result": "right",
+  "status": "Manual"
+ },
+ "51 | National Geographic Adventure | Instagram": {
+  "link": "https://www.instagram.com/natgeoadventure",
+  "reason": "Supplied by the client, but the page could not be opened to check it — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "51 | National Geographic Adventure | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "51 | National Geographic Adventure | X": {
+  "link": "https://x.com/NatGeoAdventure",
+  "reason": "The candidate profile matches the official name 'National Geographic Adventure' and aligns with the provided metadata, including the handle and content related to the magazine's focus on adventure and nature. There are no contradictions in the identity signals.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "51 | National Geographic Adventure | YouTube": {
+  "link": "https://www.youtube.com/channel/UCpVm7bg6pXKo1Pr6k5kxG9A",
+  "reason": "Supplied by the client as the studio's channel for this title, and named after 'National Geographic' in the same row.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "52 | The Reel Rejects | Facebook": {
+  "link": "https://www.facebook.com/TheReelRejects",
+  "reason": "The Facebook page supplied by the client could not be confirmed. No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'thereelrejects' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "52 | The Reel Rejects | Instagram": {
+  "link": "https://www.instagram.com/reelrejects",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "52 | The Reel Rejects | TikTok": {
+  "link": "https://www.tiktok.com/@thereelrejects",
+  "reason": "The TikTok profile matches the name and handle of the Reel Rejects, and it includes a backlink to their official YouTube channel, confirming its authenticity as their official profile.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "52 | The Reel Rejects | X": {
+  "link": "https://x.com/thereelrejects",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/user/TheReelRejects); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "52 | The Reel Rejects | YouTube": {
+  "link": "https://www.youtube.com/user/TheReelRejects",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "53 | Michael Bloomberg | Facebook": {
+  "link": "https://www.facebook.com/mikebloomberg",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and a bio that aligns with Michael Bloomberg's known professions and roles, including being a three-term mayor of New York City.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "53 | Michael Bloomberg | Instagram": {
+  "link": "https://www.instagram.com/mikebloomberg",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "53 | Michael Bloomberg | TikTok": {
+  "link": "https://www.tiktok.com/@mikelbloomberg",
+  "reason": "No profile content could be retrieved for this candidate (search and profile lookup both returned nothing), so we cannot confirm it exists or belongs to this person. The TikTok profile matches the known handle for Michael Bloomberg and contains no conflicting evidence. The handle is consistent with ",
+  "result": "right",
+  "status": "Manual"
+ },
+ "53 | Michael Bloomberg | X": {
+  "link": "https://x.com/mikebloomberg",
+  "reason": "The candidate profile matches the ground truth with the same name and provides substantial identity signals, including a description of his roles as a businessman and politician, which aligns with the provided metadata. Additionally, it includes a backlink to a confirmed YouTube profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "53 | Michael Bloomberg | YouTube": {
+  "link": "https://www.youtube.com/user/mikebloomberg",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "54 | Lindsey Burrell News | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "54 | Lindsey Burrell News | Instagram": {
+  "link": "https://www.instagram.com/_lindseyburrell",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "54 | Lindsey Burrell News | TikTok": {
+  "link": "https://www.tiktok.com/@egsnrnzaox8",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.tiktok.com/@egsnrnzaox8  |  https://www.tiktok.com/@lindseyburrell",
+  "result": "right",
+  "status": "Manual"
+ },
+ "54 | Lindsey Burrell News | X": {
+  "link": "https://x.com/_lindseyburrell",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle '_lindseyburrell' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "54 | Lindsey Burrell News | YouTube": {
+  "link": "https://www.youtube.com/@lindseyburrell3452",
+  "reason": "The supplied profile ('Lindsey Burrell') could not be confirmed as this talent — manual review needed. The handle \"lindseyburrell3452\" follows a fan/duplicate account pattern and no profile content was retrieved to rule that out. The candidate profile matches the provided metadata with the same name",
+  "result": "right",
+  "status": "Manual"
+ },
+ "55 | Weezer | Facebook": {
+  "link": "https://www.facebook.com/weezer",
+  "reason": "The candidate profile matches the official band name 'Weezer', has a verified badge, and provides substantial identity signals including follower count and promotional content that aligns with the band's identity as an American rock band.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "55 | Weezer | Instagram": {
+  "link": "https://www.instagram.com/weezer",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "55 | Weezer | TikTok": {
+  "link": "https://www.tiktok.com/@weezer",
+  "reason": "The TikTok profile matches the official band name 'Weezer' and provides substantial identity signals, including references to their new album and popular videos, confirming it as the official profile of the band.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "55 | Weezer | X": {
+  "link": "https://x.com/weezer",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/user/weezer); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "55 | Weezer | YouTube": {
+  "link": "https://www.youtube.com/user/weezer",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "56 | Tinashe | Facebook": {
+  "link": "https://www.facebook.com/OfficialTinashe",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and substantial identity signals as a musician. The profile also links back to the official client profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "56 | Tinashe | Instagram": {
+  "link": "https://www.instagram.com/tinashenow",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "56 | Tinashe | TikTok": {
+  "link": "https://www.tiktok.com/@tinashe",
+  "reason": "The TikTok profile matches the name Tinashe and aligns with her identity as a musician, with no conflicting evidence. The profile also has a backlink to her official YouTube channel, reinforcing its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "56 | Tinashe | X": {
+  "link": "https://x.com/Tinashe",
+  "reason": "The profile matches the name 'Tinashe' and provides substantial identity signals, including references to her music career and notable achievements, with no conflicting evidence.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "56 | Tinashe | YouTube": {
+  "link": "https://www.youtube.com/channel/UC-W8ijF4CaFAwqNUpB__qPg",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "57 | 3 Point Contest | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "57 | 3 Point Contest | Instagram": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://www.instagram.com/college_slam",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "57 | 3 Point Contest | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "57 | 3 Point Contest | X": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "57 | 3 Point Contest | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "58 | Dan the Donut Man | Facebook": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://www.facebook.com/TheRealDonutMan",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "58 | Dan the Donut Man | Instagram": {
+  "link": "",
+  "reason": "The account found is not the title's own (Account promotes Dan the Donut Man and Dunkin.): https://www.instagram.com/donutmandan",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "58 | Dan the Donut Man | TikTok": {
+  "link": "",
+  "reason": "The account found is not the title's own (Account promotes Dan the Donut Man and Dunkin'.): https://www.tiktok.com/@donutmandan",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "58 | Dan the Donut Man | X": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "58 | Dan the Donut Man | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "59 | Breakup Season | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "59 | Breakup Season | Instagram": {
+  "link": "https://www.instagram.com/breakupseasonmovie",
+  "reason": "The candidate profile matches the film's title and provides specific details about the film, including its availability and cast, which aligns with the ground truth.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "59 | Breakup Season | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "59 | Breakup Season | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "59 | Breakup Season | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "6 | Time (BritBox) | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "6 | Time (BritBox) | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "6 | Time (BritBox) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "6 | Time (BritBox) | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "6 | Time (BritBox) | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "60 | The Innocent (2026) | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "60 | The Innocent (2026) | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "60 | The Innocent (2026) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "60 | The Innocent (2026) | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/UFO_rockband",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "60 | The Innocent (2026) | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "61 | The Spiral (2026) | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "61 | The Spiral (2026) | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "61 | The Spiral (2026) | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "61 | The Spiral (2026) | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "61 | The Spiral (2026) | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "62 | The Watcher (2026) | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "62 | The Watcher (2026) | Instagram": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://www.instagram.com/thewatchersfilm",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "62 | The Watcher (2026) | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "62 | The Watcher (2026) | X": {
+  "link": "https://x.com/wearewatcher",
+  "reason": "The account may not be the title's own (studio: Promotes multiple works and creators, not just one.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "62 | The Watcher (2026) | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "63 | Goodbye South, Goodbye | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "63 | Goodbye South, Goodbye | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "63 | Goodbye South, Goodbye | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "63 | Goodbye South, Goodbye | X": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "63 | Goodbye South, Goodbye | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "64 | The Land (Hulu) | Facebook": {
+  "link": "https://www.facebook.com/TheLandOnHulu",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "64 | The Land (Hulu) | Instagram": {
+  "link": "https://www.instagram.com/thelandonhulu",
+  "reason": "No Wikipedia record for this subject, but The distinctive handle 'thelandonhulu' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "64 | The Land (Hulu) | TikTok": {
+  "link": "https://www.tiktok.com/@thelandonhulu",
+  "reason": "The account does not show that it belongs to the category 'TV Shows'. No Wikipedia record for this subject, but The distinctive handle 'thelandonhulu' was independently returned by the search on another platform too — cross-platform agreement.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "64 | The Land (Hulu) | X": {
+  "link": "https://x.com/TheLandHulu",
+  "reason": "No Wikipedia record to verify against, but this is a strong match — The profile handle 'thelandhulu' is exactly the subject's name — a unique-per-platform handle equal to the name is first-party identity. Confirm it is the subject, not a namesake or tribute page.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "64 | The Land (Hulu) | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "65 | Martin | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.facebook.com/SteveMartinofficial",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "65 | Martin | Instagram": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.instagram.com/martinlawrence",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "65 | Martin | TikTok": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.tiktok.com/@martinlawrence",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "65 | Martin | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://x.com/MartinGarrix",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "65 | Martin | YouTube": {
+  "link": "https://www.youtube.com/channel/UCPIcVGId7EOqgf7RfmVnpcg",
+  "reason": "The account may not be the title's own (fan: Promotes fandom and personal content related to Martin.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "66 | Martin | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.facebook.com/SteveMartinofficial",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "66 | Martin | Instagram": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.instagram.com/martinlawrence",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "66 | Martin | TikTok": {
+  "link": "",
+  "reason": "Only an unrelated profile was found (https://www.tiktok.com/@thatmartinkid): The candidate profile is focused on a meme and a viral dance, which does not align with the sitcom 'Martin' or its cast/creators. There is no indication that this profile is related to the television series.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "66 | Martin | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://x.com/MartinGarrix",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "66 | Martin | YouTube": {
+  "link": "",
+  "reason": "Only an unrelated profile was found (https://www.youtube.com/channel/UCPIcVGId7EOqgf7RfmVnpcg): The candidate profile is focused on music and does not align with the television sitcom 'Martin' or its cast/crew. The content suggests it is about a different Martin, likely a musician, rather than the s",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "67 | Martin | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.facebook.com/SteveMartinofficial",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "67 | Martin | Instagram": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.instagram.com/martinlawrence",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "67 | Martin | TikTok": {
+  "link": "https://www.tiktok.com/@thatmartinkid",
+  "reason": "The account may not be the title's own (fan: Focuses on memes and trends related to Martin.). The candidate profile discusses a meme related to 'Martin Crumbl', but does not provide clear evidence that it is the same 'Martin' associated with TV shows. The content is focused on a viral meme rather th",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "67 | Martin | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://x.com/MartinGarrix",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "67 | Martin | YouTube": {
+  "link": "",
+  "reason": "Only an unrelated profile was found (https://www.youtube.com/channel/UCPIcVGId7EOqgf7RfmVnpcg): The candidate profile is focused on music and personal branding, which does not align with the provided metadata indicating a focus on TV shows.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "68 | Martin | Facebook": {
+  "link": "",
+  "reason": "The candidate profiles do not match Martin Lawrence; they are for different individuals/entities (Steve Martin and Martin Guitar).",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "68 | Martin | Instagram": {
+  "link": "https://www.instagram.com/martinlawrence",
+  "reason": "The candidate profile matches the name Martin Lawrence and confirms his identity as an actor with a verified badge. The bio mentions being on tour, aligning with his career as a comedian and actor, and there are no conflicting signals.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "68 | Martin | TikTok": {
+  "link": "https://www.tiktok.com/@martinlawrence",
+  "reason": "The candidate profile matches the name Martin Lawrence and describes itself as the official TikTok of Martin Lawrence, aligning with the known official profiles. The content indicates it is first-party, speaking as the subject.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "68 | Martin | X": {
+  "link": "https://x.com/realmartymar",
+  "reason": "The candidate profile matches the name Martin Lawrence and describes itself as the official X for Martin Lawrence, aligning with the ground truth of him being a comedian and actor. There are no contradictions in the content.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "68 | Martin | YouTube": {
+  "link": "",
+  "reason": "None of the candidates match Martin Lawrence's identity as a comedian and actor; they are unrelated entities.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "69 | Michael Grady | Facebook": {
+  "link": "https://www.facebook.com/MichaelGradyYES",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.facebook.com/MichaelGradyYES  |  https://www.facebook.com/michael.grady.581  |  https://www.facebook.com/PastorMichaelGrady1  |  https://www.facebook.com/michael.grady.33",
+  "result": "right",
+  "status": "Manual"
+ },
+ "69 | Michael Grady | Instagram": {
+  "link": "https://www.instagram.com/themichaelgrady",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "69 | Michael Grady | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "69 | Michael Grady | X": {
+  "link": "https://x.com/grady",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/grady  |  https://x.com/Grady",
+  "result": "right",
+  "status": "Manual"
+ },
+ "69 | Michael Grady | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "7 | Storm | Facebook": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.facebook.com/PugetSoundStormWatch",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "7 | Storm | Instagram": {
+  "link": "https://www.instagram.com/stormmodels",
+  "reason": "The account may not be the title's own (studio: Models & Talent Management suggests a management agency.). Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://www.instagram.com/stormmodels  |  https://www.instagram.com/join.the.storm",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "7 | Storm | TikTok": {
+  "link": "",
+  "reason": "The account found is not the title's own (Focuses on foster care and survival, not the show.): https://www.tiktok.com/@t.h.e.storm",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "7 | Storm | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://x.com/storm",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "7 | Storm | YouTube": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'TV Shows'. Closest: https://www.youtube.com/user/Storm",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "70 | Three Days Grace | Facebook": {
+  "link": "https://www.facebook.com/threedaysgrace",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/user/ThreeDaysGraceVideos); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "70 | Three Days Grace | Instagram": {
+  "link": "https://www.instagram.com/threedaysgraceofficial",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "70 | Three Days Grace | TikTok": {
+  "link": "https://www.tiktok.com/@threedaysgrace",
+  "reason": "The TikTok profile matches the official name and alias of the band, provides substantial identity signals including follower count and engagement, and promotes their music, aligning with the ground truth.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "70 | Three Days Grace | X": {
+  "link": "https://x.com/threedaysgrace",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/user/ThreeDaysGraceVideos); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "70 | Three Days Grace | YouTube": {
+  "link": "https://www.youtube.com/user/ThreeDaysGraceVideos",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "71 | Air Bud Returns | Facebook": {
+  "link": "https://www.facebook.com/AirBudOfficial",
+  "reason": "The candidate profile matches the official name and provides substantial identity signals, including a clear reference to 'Air Bud Returns' and its connection to Air Bud Entertainment, aligning with the ground truth.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "71 | Air Bud Returns | Instagram": {
+  "link": "https://www.instagram.com/airbudofficial",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "71 | Air Bud Returns | TikTok": {
+  "link": "https://www.tiktok.com/@airbud",
+  "reason": "The TikTok profile matches the official handle and provides content consistent with the Air Bud film project, confirming its identity as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "71 | Air Bud Returns | X": {
+  "link": "https://x.com/AIRBUD",
+  "reason": "The profile at https://x.com/AIRBUD matches the official identity of 'Air Bud Returns' as it references the upcoming film and includes the franchise creator/director Robert Vince, aligning with the provided metadata and ground truth.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "71 | Air Bud Returns | YouTube": {
+  "link": "https://www.youtube.com/@airbudtv",
+  "reason": "The YouTube channel 'Air Bud TV' aligns with the official profile of 'Air Bud Returns' as it promotes content related to the Air Bud franchise, including upcoming movies and family-friendly videos, which matches the film's description and genre.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "72 | Musk | Facebook": {
+  "link": "https://www.facebook.com/muskdoc",
+  "reason": "The candidate profile matches the provided metadata for the documentary film 'Musk', including the title, content focus on Elon Musk, and release details. The profile speaks as the subject, promoting the film directly.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "72 | Musk | Instagram": {
+  "link": "https://www.instagram.com/muskdoc",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "72 | Musk | TikTok": {
+  "link": "https://www.tiktok.com/@muskdoc",
+  "reason": "The TikTok profile matches the official handle 'muskdoc' and provides content that aligns with the documentary film about Elon Musk, confirming its authenticity as the official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "72 | Musk | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/elonmusk",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "72 | Musk | YouTube": {
+  "link": "https://www.youtube.com/@MuskDoc",
+  "reason": "The supplied YouTube link is a distributor/label channel shared across titles, not this title's own channel, and no title-specific channel was found — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "73 | Alicia Barrera | Facebook": {
+  "link": "https://www.facebook.com/AliciaBarreraTV",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. Its page links back to the known Instagram profile (https://www.instagram.com/aliciabarreratv) — first-party corroboration.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "73 | Alicia Barrera | Instagram": {
+  "link": "https://www.instagram.com/aliciabarreratv",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "73 | Alicia Barrera | TikTok": {
+  "link": "https://www.tiktok.com/@aliciabarreratv",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'aliciabarreratv' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "73 | Alicia Barrera | X": {
+  "link": "https://x.com/AliciaBarreraTV",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'aliciabarreratv' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "73 | Alicia Barrera | YouTube": {
+  "link": "https://www.youtube.com/@aliciabarrera5167",
+  "reason": "The supplied profile ('Alicia Barrera') could not be confirmed as this talent — manual review needed. The handle \"aliciabarrera5167\" follows a fan/duplicate account pattern and no profile content was retrieved to rule that out. The candidate profile matches the name and YouTube channel username prov",
+  "result": "right",
+  "status": "Manual"
+ },
+ "74 | Lili Zheng | Facebook": {
+  "link": "https://www.facebook.com/lilizhengTV",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "74 | Lili Zheng | Instagram": {
+  "link": "https://www.instagram.com/lilizheng",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "74 | Lili Zheng | TikTok": {
+  "link": "https://www.tiktok.com/@lilizhengtv",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "74 | Lili Zheng | X": {
+  "link": "https://x.com/lzhengtv",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "74 | Lili Zheng | YouTube": {
+  "link": "https://www.youtube.com/@lilizheng10",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "75 | Mallory McMorrow | Facebook": {
+  "link": "https://www.facebook.com/mcmorrowformichigan",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and verified status. The bio confirms her role as Senate Majority Whip in Michigan, aligning with the provided metadata.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "75 | Mallory McMorrow | Instagram": {
+  "link": "https://www.instagram.com/mallorymcmorrow",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "75 | Mallory McMorrow | TikTok": {
+  "link": "https://www.tiktok.com/@mallorymcmorrow",
+  "reason": "The candidate profile matches the name and occupation of Mallory McMorrow, who is a politician and currently serves as the Senate Majority Whip in Michigan. The profile explicitly states her role and aligns with the provided metadata.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "75 | Mallory McMorrow | X": {
+  "link": "https://x.com/MalloryMcMorrow",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and specific role as Michigan State Senate Majority Whip. The content speaks as the subject, confirming identity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "75 | Mallory McMorrow | YouTube": {
+  "link": "https://www.youtube.com/@mallory-mcmorrow",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "76 | Michelle Lujan Grisham | Facebook": {
+  "link": "https://www.facebook.com/mlujangrisham",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as Governor of New Mexico, and verified status. The bio aligns with her political career and personal details, confirming it as her official profile.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "76 | Michelle Lujan Grisham | Instagram": {
+  "link": "https://www.instagram.com/michellelujangrisham",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "76 | Michelle Lujan Grisham | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "76 | Michelle Lujan Grisham | X": {
+  "link": "https://x.com/GovMLG",
+  "reason": "The candidate profile matches the official identity of Michelle Lujan Grisham, including her role as Governor of New Mexico and her focus on healthcare, with no conflicting evidence.",
+  "result": "other",
+  "status": "Verified"
+ },
+ "76 | Michelle Lujan Grisham | YouTube": {
+  "link": "https://www.youtube.com/@MichelleLujanGrisham",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "77 | Meteorologist Jacob Wycoff | Facebook": {
+  "link": "https://www.facebook.com/4cast4you",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/@JacobWycoff); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "77 | Meteorologist Jacob Wycoff | Instagram": {
+  "link": "https://www.instagram.com/4cast4you",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "77 | Meteorologist Jacob Wycoff | TikTok": {
+  "link": "https://www.tiktok.com/@4cast4you",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle '4cast4you' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "77 | Meteorologist Jacob Wycoff | X": {
+  "link": "https://x.com/4cast4you",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle '4cast4you' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "77 | Meteorologist Jacob Wycoff | YouTube": {
+  "link": "https://www.youtube.com/@JacobWycoff",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "78 | MXUP Records | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "78 | MXUP Records | Instagram": {
+  "link": "https://www.instagram.com/mxuprecords",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "78 | MXUP Records | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "78 | MXUP Records | X": {
+  "link": "https://x.com/MXUPofficial",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "78 | MXUP Records | YouTube": {
+  "link": "https://www.youtube.com/@mxuprecords",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "8 | Under Siege (Netflix) | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "8 | Under Siege (Netflix) | Instagram": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "8 | Under Siege (Netflix) | TikTok": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "8 | Under Siege (Netflix) | X": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "8 | Under Siege (Netflix) | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "83 | SULFUR | Facebook": {
+  "link": "https://www.facebook.com/sulfurgame",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'sulfurgame' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "83 | SULFUR | Instagram": {
+  "link": "https://www.instagram.com/sulfur_the_game",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "83 | SULFUR | TikTok": {
+  "link": "https://www.tiktok.com/@sulfurgame",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. An independently-found profile reuses the distinctive handle 'sulfurgame' already on file for this subject elsewhere.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "83 | SULFUR | X": {
+  "link": "https://x.com/perfectrandom_",
+  "reason": "The account may not be the title's own (studio: Promotes multiple platforms and games, not just SULFUR.). Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "83 | SULFUR | YouTube": {
+  "link": "https://www.youtube.com/@sulfurgame",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "85 | Malynda Hale | Facebook": {
+  "link": "https://www.facebook.com/malyndahaleofficial",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/@malyndahale); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "85 | Malynda Hale | Instagram": {
+  "link": "https://www.instagram.com/malyndahale",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "85 | Malynda Hale | TikTok": {
+  "link": "https://www.tiktok.com/@malyndahaleofficial",
+  "reason": "The candidate profile matches the name and provides substantive identity signals as an actress and activist, aligning with the ground truth. There are no contradictions.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "85 | Malynda Hale | X": {
+  "link": "https://x.com/malyndahale",
+  "reason": "The candidate profile matches the name and provides a clear identity signal as Malynda Hale, who is running for United States senator, aligning with her known activism and public persona. The handle matches the verified handle on other platforms, reinforcing authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "85 | Malynda Hale | YouTube": {
+  "link": "https://www.youtube.com/@malyndahale",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "86 | Mike Lawler | Facebook": {
+  "link": "https://www.facebook.com/lawler4ny",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and specific details about representing New York's 17th Congressional District. The verified badge and follower count support its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "86 | Mike Lawler | Instagram": {
+  "link": "https://www.instagram.com/lawler4ny",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "86 | Mike Lawler | TikTok": {
+  "link": "https://www.tiktok.com/@lawler4ny",
+  "reason": "The TikTok profile matches the name and occupation of Mike Lawler, confirming his identity as a Congressman representing New York's 17th District, with no conflicting evidence.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "86 | Mike Lawler | X": {
+  "link": "https://x.com/lawler4ny",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a Congressman representing New York's 17th District, and mentions previous experience as a New York State Assemblyman. The profile also includes a backlink to a confirmed YouTube channel, reinforcing its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "86 | Mike Lawler | YouTube": {
+  "link": "https://www.youtube.com/@lawler4ny",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "88 | Mycah On Mic | Facebook": {
+  "link": "https://www.facebook.com/MycahOnMic",
+  "reason": "No Wikipedia record for this subject, but the profile is self-evidencing. Its page links back to the known Instagram profile (https://www.instagram.com/mycahonmic) — first-party corroboration.",
+  "result": "unknown",
+  "status": "Verified"
+ },
+ "88 | Mycah On Mic | Instagram": {
+  "link": "https://www.instagram.com/mycahonmic",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "88 | Mycah On Mic | TikTok": {
+  "link": "https://www.tiktok.com/@mycahonmic_",
+  "reason": "Link found by Serper site-search but no Wikipedia record to verify against — manual review needed.",
+  "result": "right",
+  "status": "Manual"
+ },
+ "88 | Mycah On Mic | X": {
+  "link": "https://x.com/MycahPittman",
+  "reason": "Serper cited multiple candidates and there is no Wikipedia record to verify against — review which is correct: https://x.com/MycahPittman  |  https://x.com/ohmymycah  |  https://x.com/1mycah",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "88 | Mycah On Mic | YouTube": {
+  "link": "https://www.youtube.com/@mycahonmic3372",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "89 | Nicholas J. Sacco | Facebook": {
+  "link": "https://www.facebook.com/NicholasJSacco",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and specific references to North Bergen, aligning with the known official profiles.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "89 | Nicholas J. Sacco | Instagram": {
+  "link": "https://www.instagram.com/mayornicksacco",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "89 | Nicholas J. Sacco | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "89 | Nicholas J. Sacco | X": {
+  "link": "https://x.com/NicholasJSacco",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and specific details about serving as a State Senator and Mayor of North Bergen. There are no contradictions in the content.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "89 | Nicholas J. Sacco | YouTube": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "9 | Beat Bobby Flay: Holiday Throwdown | Facebook": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "9 | Beat Bobby Flay: Holiday Throwdown | Instagram": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "9 | Beat Bobby Flay: Holiday Throwdown | TikTok": {
+  "link": "",
+  "reason": "No account carrying the full title was found. Closest: https://www.tiktok.com/@bobby_flay_",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "9 | Beat Bobby Flay: Holiday Throwdown | X": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "9 | Beat Bobby Flay: Holiday Throwdown | YouTube": {
+  "link": "",
+  "reason": "No profile found by a Serper site-search — no such account located.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "90 | Nessa Barrett | Facebook": {
+  "link": "https://www.facebook.com/nessabarrettofficial",
+  "reason": "The candidate profile matches the ground truth with the same name, verified status, and relevant content about Nessa Barrett's music career, including a link to her current single.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "90 | Nessa Barrett | Instagram": {
+  "link": "https://www.instagram.com/nessabarrett",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "90 | Nessa Barrett | TikTok": {
+  "link": "https://www.tiktok.com/@nessaabarrett",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a singer-songwriter, and a significant following on TikTok. The profile also links to a known YouTube channel, reinforcing its authenticity.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "90 | Nessa Barrett | X": {
+  "link": "https://x.com/nessabarrett",
+  "reason": "Linked from the client's own YouTube page (https://www.youtube.com/channel/UCf2rs0a5IMVU4IwSX0Zne4Q); the page is live and carries the same name.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "90 | Nessa Barrett | YouTube": {
+  "link": "https://www.youtube.com/channel/UCf2rs0a5IMVU4IwSX0Zne4Q",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "91 | Whalefall | Facebook": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "91 | Whalefall | Instagram": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "91 | Whalefall | TikTok": {
+  "link": "",
+  "reason": "No profile found via Serper search.",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "91 | Whalefall | X": {
+  "link": "",
+  "reason": "The accounts found do not fit the category 'Movies'. Closest: https://x.com/WhaleFall",
+  "result": "blank",
+  "status": "Not Found"
+ },
+ "91 | Whalefall | YouTube": {
+  "link": "https://www.youtube.com/user/FoxMovies",
+  "reason": "Supplied by the client as the studio's channel for this title, and named after '20th Century Studios' in the same row.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "94 | Lily Tang Williams | Facebook": {
+  "link": "https://www.facebook.com/lilytangwilliams",
+  "reason": "The Facebook page supplied by the client could not be confirmed. No profile content could be retrieved for this candidate (search and profile lookup both returned nothing), so we cannot confirm it exists or belongs to this person. The candidate profile matches the ground truth name and provides a co",
+  "result": "right",
+  "status": "Manual"
+ },
+ "94 | Lily Tang Williams | Instagram": {
+  "link": "https://www.instagram.com/lilytangwilliams",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "94 | Lily Tang Williams | TikTok": {
+  "link": "https://www.tiktok.com/@lilytangwilliams23",
+  "reason": "A follower count of 950 is implausible for this subject, suggesting an impostor or inactive duplicate account. The candidate profile matches the name and occupation of Lily Tang Williams, who is a politician. The content indicates her political involvement and aligns with her known activities, confi",
+  "result": "unknown",
+  "status": "Manual"
+ },
+ "94 | Lily Tang Williams | X": {
+  "link": "https://x.com/Lily4Liberty",
+  "reason": "The candidate profile matches the ground truth with the same name, occupation as a politician, and mentions her congressional nominations, which align with her known political activities. There are no contradictions in the content.",
+  "result": "right",
+  "status": "Verified"
+ },
+ "94 | Lily Tang Williams | YouTube": {
+  "link": "https://www.youtube.com/@lilytangwilliamsZHIYOU",
+  "reason": "Supplied by the client; the profile's name matches the talent.",
+  "result": "right",
+  "status": "Verified"
+ }
+}

@@ -115,7 +115,7 @@ def test_bio_links_run_for_every_row_including_wikipedia(monkeypatch):
     _stub_harvest(monkeypatch, {"YouTube": "https://www.youtube.com/@kako"}, calls)
     out = vp._row_bio_link_phase("Kako", HANDLES, {}, so.DEFAULT)
     assert set(out) == {"Instagram", "YouTube"}
-    assert all(r.status == vs.STATUS_VERIFIED and r.confidence == 100 for r in out.values())
+    assert out["YouTube"].status == vs.STATUS_VERIFIED
     assert calls  # the anchor WAS read
 
 
@@ -138,7 +138,7 @@ def test_custom_mode_adopts_the_links_and_the_anchor(monkeypatch):
                                 "X": "https://x.com/kako"})
     out = vp._row_bio_link_phase("Kako", HANDLES, {}, CUSTOM)
     assert set(out) == {"Instagram", "YouTube", "X"}
-    assert all(r.status == vs.STATUS_VERIFIED and r.confidence == 100 for r in out.values())
+    assert all(out[p].status == vs.STATUS_VERIFIED for p in ("YouTube", "X"))
 
 
 def test_the_source_names_the_anchor_so_the_assumption_stays_auditable(monkeypatch):
@@ -252,7 +252,7 @@ def test_a_second_anchor_is_tried_when_the_first_publishes_nothing(monkeypatch):
     }, {}, CUSTOM)
     assert tried == ["Instagram", "YouTube"]
     assert out["X"].status == vs.STATUS_VERIFIED
-    assert out["X"].source == "YouTube bio + LLM"   # sourced from the YT anchor
+    assert out["X"].source == "YouTube bio"   # sourced from the YT anchor
 
 
 def test_platform_chrome_is_never_adopted_as_a_profile():

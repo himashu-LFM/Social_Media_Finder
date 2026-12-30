@@ -55,16 +55,25 @@ def test_unreadable_profile_is_flagged_for_review(monkeypatch):
     assert out.best_candidate.endswith("private_one")
 
 
-def test_reader_unavailable_keeps_trusting_the_input(monkeypatch):
-    # Apify off -> we can't check, so don't flag the whole file; trust it as before.
+def test_an_input_page_nobody_could_open_is_kept_but_not_verified(monkeypatch):
     monkeypatch.setattr(vp, "_read_input_profile", lambda p, u: (None, False))
     out = vp._validate_input_handle(
         "Instagram", "https://www.instagram.com/someone", GT, so.DEFAULT)
-    assert out.status == vs.STATUS_VERIFIED
-    assert out.source == "Input file (Phase 0 anchor)"
+    assert out.status == vs.STATUS_MANUAL and out.held
+    assert out.best_candidate == "https://www.instagram.com/someone"
+    # Nothing speaks against it, so it may still help find the rest of the row.
+    assert vp._confirmed_handles({"Instagram": out}) == {"Instagram": out.best_candidate}
 
 
-# ── Scenario 2: the YouTube reader + safety valve (_read_input_profile) ──────
+def test_instagram_falls_back_to_the_public_page_when_apify_fails(monkeypatch):
+    monkeypatch.setattr(vp.apify_service, "instagram_profile", lambda url: {})
+    monkeypatch.setattr(vp.profile_metadata, "fetch_profile_metadata",
+                        lambda url, platform: {"display_name": "Some One"})
+    assert vp._read_input_profile("Instagram", "https://www.instagram.com/someone") == (
+        {"display_name": "Some One"}, True)
+
+
+# ── Scenario 2: the YouTube reader (_read_input_profile) ──────
 
 def test_youtube_input_read_returns_the_channel_name(monkeypatch):
     monkeypatch.setattr(vp.profile_metadata, "fetch_profile_metadata",
@@ -80,11 +89,11 @@ def test_youtube_missing_channel_is_flag_worthy(monkeypatch):
     assert meta is None and flag is True          # 404 -> flag for review
 
 
-def test_youtube_present_but_unreadable_is_trusted(monkeypatch):
+def test_youtube_present_but_unreadable_is_not_called_missing(monkeypatch):
     monkeypatch.setattr(vp.profile_metadata, "fetch_profile_metadata", lambda url, platform: {})
     monkeypatch.setattr(vp.profile_metadata, "profile_is_missing", lambda url, platform: False)
     meta, flag = vp._read_input_profile("YouTube", "https://www.youtube.com/@blocked")
-    assert meta is None and flag is False         # exists but unreadable -> safety valve: trust
+    assert meta is None and flag is False         # exists but unreadable
 
 
 def test_confirmed_handles_excludes_flagged():
