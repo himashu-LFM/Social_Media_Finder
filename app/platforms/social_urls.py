@@ -57,6 +57,13 @@ _FB_NON_PROFILE_SEGMENTS = frozenset({
     "story", "hashtag", "search", "public", "pg",
 })
 
+_IG_NON_PROFILE_SEGMENTS = frozenset({
+    "p", "reel", "reels", "stories", "tv", "explore", "tags", "locations", "accounts",
+})
+_YT_NON_PROFILE_SEGMENTS = frozenset({
+    "watch", "shorts", "playlist", "results", "live", "feed", "attribution_link",
+})
+
 # YouTube channel *tab* suffixes (…/@handle/videos). They point at the same
 # channel, so they are stripped during normalisation to a canonical profile URL.
 _YT_TAB_SUFFIXES = (
@@ -116,7 +123,7 @@ def is_valid_profile_url(link: str, platform: str) -> bool:
         if "facebook.com" not in host:
             return False
         if any(seg in full for seg in ("/posts/", "/photos/", "/videos/", "/watch/",
-                                       "/reel", "/story.php", "/permalink/")):
+                                       "/reel/", "/reels/", "/story.php", "/permalink/")):
             return False
         # Old "/pages/<name>/<numeric-id>" format (e.g.
         # /pages/New-York-University/103256838688) is a non-canonical, numeric-id
@@ -144,17 +151,18 @@ def is_valid_profile_url(link: str, platform: str) -> bool:
     if platform == "Instagram":
         if "instagram.com" not in host:
             return False
-        if any(x in full for x in ("/p/", "/reel", "/reels/", "/stories/",
+        if any(x in full for x in ("/p/", "/reel/", "/reels/", "/stories/",
                                    "/tv/", "/explore/", "/tags/", "/locations/")):
             return False
         segs = [s for s in path.strip("/").split("/") if s]
-        return len(segs) == 1
+        # Whole words only: "thereelrejects" and "reelsteel" are real handles.
+        return len(segs) == 1 and segs[0] not in _IG_NON_PROFILE_SEGMENTS
 
     if platform == "YouTube":
         if "youtube.com" not in host and "youtu.be" not in host:
             return False
-        if any(x in full for x in ("/watch", "/shorts", "/playlist", "/results",
-                                   "/live/", "/feed/", "/attribution_link")):
+        # The first part of the path, not any part: "/user/watchmojo" is a channel.
+        if path.strip("/").split("/")[0] in _YT_NON_PROFILE_SEGMENTS:
             return False
         return "/@" in full or "/channel/" in full or "/c/" in full or "/user/" in full
 

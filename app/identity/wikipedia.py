@@ -28,7 +28,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
+from app.common.names import core_name
 from app.identity import wikidata as wd
+from app.verification import category_check
 
 
 def _norm_social(u: str) -> str:
@@ -113,6 +115,8 @@ class WikiMetadata:
     # First-party handles the official website lists that DIFFER from Wikidata's —
     # kept as a fallback so a dead/wrong Wikidata handle can be replaced.
     website_social_links: Dict[str, str] = field(default_factory=dict)
+    # Platforms whose link in ``social_links`` the official website itself lists.
+    on_official_website: set = field(default_factory=set)
     # Reference identity sources beyond Wikipedia ({source: url}), e.g. IMDb,
     # Spotify, TMDb — used by the verifier as cross-reference signals.
     reference_urls: Dict[str, str] = field(default_factory=dict)
@@ -434,6 +438,15 @@ def _infer_entity_type(input_metadata: Dict[str, str]) -> tuple:
         else (False, category.strip())
 
 
+def _name_only_record(talent: str, wikipedia_url: str,
+                      input_metadata: Dict[str, str]) -> WikiMetadata:
+    """The ground truth left when the resolved entity is not this subject."""
+    record = WikiMetadata(talent=talent, wikipedia_url=wikipedia_url, name=talent,
+                          input_metadata=input_metadata)
+    record.is_person, record.entity_type = _infer_entity_type(input_metadata)
+    return record
+
+
 def fetch_wiki_metadata(
     talent: str,
     wikipedia_url: str = "",
@@ -464,7 +477,10 @@ def fetch_wiki_metadata(
     )
 
     meta_fingerprint = "|".join(f"{k}={v}" for k, v in sorted(input_metadata.items()))
-    cache_key = wikipedia_url or f"{talent.lower()}::{meta_fingerprint}"
+    # The category is part of the key: whether the linked page is accepted depends on it.
+    category = _meta_get(input_metadata, "title_category", "category", "brand_type")
+    cache_key = (f"{wikipedia_url}::{category.lower()}" if wikipedia_url
+                 else f"{talent.lower()}::{meta_fingerprint}")
     if cache_key in _METADATA_CACHE:
         return _METADATA_CACHE[cache_key]
 
@@ -526,15 +542,11 @@ def fetch_wiki_metadata(
         # page listed for his son "Boogie Dash"): the label or an alias must name
         # the talent, else discard and fall back to name-only ground truth.
         if qid_needs_name_check and label and not any(
-            wd._title_matches_name(n, talent) for n in [label, *meta.aliases]
+            wd._title_matches_name(n, core_name(talent)) for n in [label, *meta.aliases]
         ):
             print(f"  [WIKI-META] Provided entity '{label}' (qid={qid}) does not match "
                   f"talent '{talent}' — likely a wrong input link; using name only.")
-            fresh = WikiMetadata(
-                talent=talent, wikipedia_url=wikipedia_url, name=talent,
-                input_metadata=input_metadata,
-            )
-            fresh.is_person, fresh.entity_type = _infer_entity_type(input_metadata)
+            fresh = _name_only_record(talent, wikipedia_url, input_metadata)
             _METADATA_CACHE[cache_key] = fresh
             return fresh
 
@@ -558,6 +570,16 @@ def fetch_wiki_metadata(
         # Entity type: person (Q5) vs organization/brand/network/franchise.
         meta.is_person = _QID_HUMAN in instance_of_qids
         meta.entity_type = next((labels[q] for q in instance_of_qids if q in labels), "")
+
+        # A person's page on a TV show's row (or a film's page on a talent's row) is the
+        # wrong subject under the right name: none of its facts or links may be used.
+        if category_check.wiki_conflicts_with_category(
+                category, meta.is_person, meta.entity_type):
+            print(f"  [WIKI-META] '{talent}' is '{category}' for the client but "
+                  f"'{meta.entity_type or 'person'}' on Wikipedia (qid={qid}) — using name only.")
+            fresh = _name_only_record(talent, wikipedia_url, input_metadata)
+            _METADATA_CACHE[cache_key] = fresh
+            return fresh
 
         meta.professions = [labels[q] for q in occupation_qids if q in labels]
         meta.nationalities = [labels[q] for q in citizenship_qids if q in labels]
@@ -618,12 +640,15 @@ def fetch_wiki_metadata(
                     continue
                 if platform not in meta.social_links:
                     meta.social_links[platform] = url                 # fill undeclared
+                    meta.on_official_website.add(platform)
                 elif _norm_social(url) != _norm_social(meta.social_links[platform]):
                     # Website lists a genuinely different handle — keep as a fallback in
                     # case the Wikidata one is dead (e.g. 'upitt' vs the site's 'h2pitt').
                     # Compared case/scheme-insensitively so 'UPitt' vs 'upitt' (the same
                     # account) doesn't spawn a rival candidate and force Manual Review.
                     meta.website_social_links.setdefault(platform, url)
+                else:
+                    meta.on_official_website.add(platform)
 
         # Reference identity sources beyond Wikipedia (IMDb, Spotify, TMDb).
         meta.reference_urls = _extract_reference_urls(claims)

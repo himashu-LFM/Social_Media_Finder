@@ -28,5 +28,6 @@ venv/
 *.xlsx
 *.pdf
 tests/
+benchmarks/
 docs/
 README.md

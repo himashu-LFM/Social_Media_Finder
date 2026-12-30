@@ -211,6 +211,7 @@ def harvest(anchor_url: str, anchor_platform: str) -> Dict[str, str]:
             return dict(_CACHE[key])
 
     found: Dict[str, str] = {}
+    opened = False
     for page in _pages_for(anchor_url, anchor_platform):
         try:
             html_text = profile_metadata._fetch_html(page)
@@ -219,6 +220,7 @@ def harvest(anchor_url: str, anchor_platform: str) -> Dict[str, str]:
             continue
         if not html_text:
             continue
+        opened = True
         for platform, url in links_by_platform(
             html_text, exclude_platform=anchor_platform, exclude_url=anchor_url
         ).items():
@@ -235,6 +237,12 @@ def harvest(anchor_url: str, anchor_platform: str) -> Dict[str, str]:
                 found.setdefault(platform, url)
         if found:
             break  # the first page that yields anything is the profile's own
+
+    if anchor_platform == "YouTube" and not found and not opened:
+        # The page did not open; the backup reader may have the channel's links.
+        backup = profile_metadata.fetch_profile_metadata(anchor_url, "YouTube")
+        found.update({p: u for p, u in (backup.get("profile_links") or {}).items()
+                      if p != "YouTube"})
 
     if found:
         print(f"  [BIO-LINKS] {anchor_platform} {anchor_url[:56]}… -> "

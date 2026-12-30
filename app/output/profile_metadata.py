@@ -19,8 +19,12 @@ Results are cached per URL for the duration of a run.
 from __future__ import annotations
 
 import html as _html
+import json
 import re
-from typing import Any, Dict, List, Optional
+import threading
+import time
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlsplit
 
 import requests
 
@@ -41,7 +45,8 @@ _BASE_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 _TIMEOUT = 10
-_MAX_BYTES = 2_500_000
+# A YouTube channel page is 2 to 5 MB; at 2.5 MB one channel in six was thrown away unread.
+_MAX_BYTES = 8_000_000
 
 # Instagram/TikTok og:description often leads with follower stats rather than a
 # real bio (e.g. "674M Followers, 647 Following, 4,107 Posts - See Instagram …").
@@ -75,7 +80,20 @@ _PAGE_CACHE: Dict[str, Dict[str, Any]] = {}
 # way retaining every page's HTML would. Only successful (og-bearing) HTML is stored,
 # so a transient block is never frozen and can be retried.
 _HTML_CACHE: Dict[str, str] = {}
+_HTML_CACHE_LOCK = threading.Lock()
 _HTML_CACHE_MAXSIZE = 64
+_HTML_CACHE_MAXCHARS = 150_000_000
+
+
+# Facebook page name per URL as its page plugin reports it: "" = Facebook answered
+# and has no such page. "No answer" is never stored, so it can be asked again.
+_FB_PLUGIN_CACHE: Dict[str, str] = {}
+
+# Instagram URLs already given their second attempt this run (see ``_fetch_html``).
+_IG_RETRIED: set = set()
+
+# Pause before asking Facebook's plugin or Instagram a second time.
+_SECOND_TRY_DELAY = 1.5
 
 
 def clear_cache() -> None:
@@ -83,15 +101,62 @@ def clear_cache() -> None:
     _MISSING_CACHE.clear()
     _PAGE_CACHE.clear()
     _HTML_CACHE.clear()
+    _FB_PLUGIN_CACHE.clear()
+    _IG_RETRIED.clear()
+
+
+_FB_PLUGIN_URL = "https://www.facebook.com/plugins/page.php"
+_FB_PLUGIN_NAME_RE = re.compile(r'"pageName"\s*:\s*("(?:[^"\\]|\\.)*")')
+_FB_PLUGIN_TITLE_RE = re.compile(r'title="([^"]{2,90})"')
+# Present in every real plugin answer, page or no page. A login wall or an error page
+# does not carry it, so a blocked server is never read as "no such page".
+_FB_PLUGIN_MARK = "PagePlugin"
+
+
+def facebook_plugin_name(url: str) -> Optional[str]:
+    """
+    The page's name from Facebook's public page plugin.
+
+    Returns the name when the page is live, "" when Facebook answered but shows no
+    such page, and None when it gave no usable answer (blocked, error, timeout).
+    An answer without a name is asked for once more: live pages miss occasionally.
+    """
+    if url in _FB_PLUGIN_CACHE:
+        return _FB_PLUGIN_CACHE[url]
+    name: Optional[str] = None
+    for attempt in range(2):
+        if attempt:
+            time.sleep(_SECOND_TRY_DELAY)
+        try:
+            resp = requests.get(
+                _FB_PLUGIN_URL, params={"href": url, "tabs": "", "width": 340},
+                headers={**_BASE_HEADERS, "User-Agent": _USER_AGENTS[1]}, timeout=_TIMEOUT)
+            text = resp.text or ""
+            if resp.status_code != 200 or _FB_PLUGIN_MARK not in text:
+                continue
+            quoted, titled = _FB_PLUGIN_NAME_RE.search(text), _FB_PLUGIN_TITLE_RE.search(text)
+            name = (json.loads(quoted.group(1)) if quoted
+                    else _html.unescape(titled.group(1)) if titled else "").strip()
+            if name:
+                break
+        except Exception as exc:  # noqa: BLE001 — a probe must never fail a candidate
+            print(f"  [FB-PLUGIN] no answer for {url[:60]}… : {exc.__class__.__name__}")
+    if name is not None:
+        _FB_PLUGIN_CACHE[url] = name
+    outcome = "no answer" if name is None else f"live: {name}" if name else "no such page"
+    print(f"  [FB-PLUGIN] {url} -> {outcome}")
+    return name
 
 
 def _facebook_page_is_dead(url: str) -> bool:
-    """Facebook 200s for everything, so a 404 probe is useless: a real page has an
-    og:title, a dead vanity returns the generic shell. Blocked/empty fetch -> kept."""
+    """Facebook 200s for everything, so a 404 probe is useless. It also serves the
+    generic shell for LIVE pages on some days, so the shell alone proves nothing:
+    the page counts as dead only when the page plugin has no such page either.
+    Blocked/empty/unanswered -> kept."""
     facts = _load_page(url)
-    if facts is None:
+    if facts is None or facts["og_present"] or not facts["fb_shell"]:
         return False
-    return (not facts["og_present"]) and facts["fb_shell"]
+    return facebook_plugin_name(url) == ""
 
 
 # IG's generic shell appears for BOTH a missing username and a blocked view of a REAL
@@ -186,9 +251,12 @@ def _html_cache_put(url: str, html: str) -> None:
     """Store HTML in the bounded per-run cache, evicting the oldest entry when full."""
     if url in _HTML_CACHE:
         return
-    if len(_HTML_CACHE) >= _HTML_CACHE_MAXSIZE:
-        _HTML_CACHE.pop(next(iter(_HTML_CACHE)), None)
-    _HTML_CACHE[url] = html
+    with _HTML_CACHE_LOCK:
+        while _HTML_CACHE and (len(_HTML_CACHE) >= _HTML_CACHE_MAXSIZE
+                               or sum(map(len, _HTML_CACHE.values())) + len(html)
+                               > _HTML_CACHE_MAXCHARS):
+            _HTML_CACHE.pop(next(iter(_HTML_CACHE)), None)
+        _HTML_CACHE[url] = html
 
 
 def _fetch_html(url: str) -> str:
@@ -197,10 +265,27 @@ def _fetch_html(url: str) -> str:
     (the liveness probe + enrichment, and bio_links / aggregators follow-ups) is
     downloaded once, while memory stays capped — retaining every page would risk an OOM
     on ~1 MB pages. A failed/blocked fetch is NOT cached, so a transient block can be
-    retried on a later pass rather than frozen as empty for the rest of the run."""
+    retried on a later pass rather than frozen as empty for the rest of the run.
+
+    Instagram gets one more round after a pause, once per URL per run: the private
+    flag is only on the full page, so a page that never opened hides a private account."""
     cached = _HTML_CACHE.get(url)
     if cached is not None:
         return cached
+    html, complete = _fetch_html_once(url)
+    if (not complete and url not in _IG_RETRIED
+            and social_urls.platform_from_url(url) == "Instagram"):
+        _IG_RETRIED.add(url)
+        time.sleep(_SECOND_TRY_DELAY)
+        again, complete = _fetch_html_once(url)
+        html = again or html
+    if complete:
+        _html_cache_put(url, html)
+    return html
+
+
+def _fetch_html_once(url: str) -> Tuple[str, bool]:
+    """One round over the user agents: (html, whether it carries OpenGraph tags)."""
     last = ""
     for ua in _USER_AGENTS:
         try:
@@ -217,11 +302,10 @@ def _fetch_html(url: str) -> str:
             last = html
             lowered = html.lower()
             if "og:title" in lowered or "og:description" in lowered:
-                _html_cache_put(url, html)
-                return html
+                return html, True
         except Exception as exc:  # noqa: BLE001 — enrichment must never raise
             print(f"  [PROFILE] fetch failed {url[:70]}… : {exc.__class__.__name__}")
-    return last
+    return last, False
 
 
 def _load_page(url: str) -> Optional[Dict[str, Any]]:
@@ -280,6 +364,53 @@ def _clean_display_name(og_title: str) -> str:
     return re.sub(r"\s{2,}", " ", name).strip(" -–—|•")
 
 
+def _add_unread_facts(meta: Dict[str, Any], url: str, platform: str, html: str) -> None:
+    """
+    Record what a page that did not open leaves us without, in place.
+
+    Facebook: take the page name from the page plugin instead. Instagram: without the
+    full page we cannot tell whether the account is private, so say so
+    (``private_unknown``) rather than let silence read as "public".
+    """
+    if platform == "Facebook" and not meta.get("display_name"):
+        name = facebook_plugin_name(url)
+        if name:
+            meta["display_name"] = name
+    if platform == "Instagram" and not meta.get("private") and "og:title" not in (html or "").lower():
+        meta["private_unknown"] = True
+
+
+# Hosts every YouTube page links to, whoever owns the channel.
+_YT_OWN_HOSTS = ("youtube.com", "youtu.be", "ytimg.com", "ggpht.com", "google.com",
+                 "gstatic.com", "googleapis.com", "googlevideo.com", "googleusercontent.com",
+                 "schema.org", "w3.org", "doubleclick.net", "youtubekids.com")
+
+
+def host_of(url: str) -> str:
+    host = (urlsplit(url if "://" in url else "//" + url).netloc or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def _linked_hosts(urls: List[str]) -> List[str]:
+    """The outside websites a channel links to."""
+    hosts = dict.fromkeys(host_of(u) for u in urls)
+    return [h for h in hosts if "." in h and not h.endswith(_YT_OWN_HOSTS)][:40]
+
+
+def _add_youtube_backup(meta: Dict[str, Any], url: str) -> None:
+    """Fill in a channel whose page did not open from the backup reader, in place."""
+    # Imported lazily: both modules import this one.
+    from app.discovery import apify, bio_links
+    if profile_is_missing(url, "YouTube"):
+        return
+    read = dict(apify.youtube_profile(url))
+    links = read.pop("links", None) or []
+    if links:
+        read["profile_links"] = bio_links.links_by_platform("\n".join(links), exclude_url=url)
+        read["linked_hosts"] = _linked_hosts(links)
+    meta.update({k: v for k, v in read.items() if v})
+
+
 def fetch_profile_metadata(url: str, platform: str) -> Dict[str, Any]:
     """Return best-effort public metadata for a profile URL (cached per URL)."""
     if url in _CACHE:
@@ -291,6 +422,9 @@ def fetch_profile_metadata(url: str, platform: str) -> Dict[str, Any]:
     # a bare liveness probe.
     html = _fetch_html(url)
     if not html:
+        if platform == "YouTube":
+            _add_youtube_backup(meta, url)
+        _add_unread_facts(meta, url, platform, html)
         _CACHE[url] = meta
         return meta
 
@@ -346,11 +480,17 @@ def fetch_profile_metadata(url: str, platform: str) -> Dict[str, Any]:
         links = bio_link_service.links_by_platform(html, exclude_url=url)
         if links:
             meta["profile_links"] = links
+        if platform == "YouTube":
+            meta["linked_hosts"] = _linked_hosts(bio_link_service._candidate_urls(html))
     except Exception as exc:  # noqa: BLE001 — enrichment must never raise
         print(f"  [PROFILE] link scan failed {url[:60]}… : {exc.__class__.__name__}")
 
+    if platform == "YouTube" and not meta.get("display_name"):
+        _add_youtube_backup(meta, url)            # a consent or error page
+    _add_unread_facts(meta, url, platform, html)
+
     # Drop empty values so the LLM payload stays clean.
-    meta = {k: v for k, v in meta.items() if v not in ("", None)}
+    meta = {k: v for k, v in meta.items() if v not in ("", None, [])}
     _CACHE[url] = meta
     return meta
 
@@ -375,5 +515,7 @@ def enrich_candidates(candidates: List[dict], platform: str) -> None:
         fetched = fetch_profile_metadata(url, platform)
         merged = dict(fetched)
         merged.update({k: v for k, v in (cand.get("meta") or {}).items() if v not in ("", None)})
+        if "private" in merged:       # another source (Apify) already answered
+            merged.pop("private_unknown", None)
         cand["meta"] = merged
         cand["_og_enriched"] = True

@@ -41,6 +41,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from app.common.names import name_words, strip_release_year
+
 # ── HTTP session with sensible headers ──────────────────────────────────────
 # Wikimedia asks bots to identify with a real contact; set WIKI_USER_AGENT in the
 # environment to your own. A descriptive/contactable UA is throttled less.
@@ -322,10 +324,12 @@ def _title_matches_name(title: str, name: str) -> bool:
     "Toby Kebbell (actor)", but neither accepts "Versata". Strict on purpose:
     a missed QID degrades to thin ground truth (a Manual Review), while a wrong
     QID produces a confident wrong answer.
+
+    Accents and a release year the client added in brackets are ignored: the article
+    for "The Innocent (2026)" is titled without the year.
     """
-    tokens = lambda s: set(re.findall(r"[a-z0-9]+", (s or "").lower()))
-    name_tokens = {t for t in tokens(name) if len(t) > 1}
-    return bool(name_tokens) and name_tokens.issubset(tokens(title))
+    name_tokens = {t for t in name_words(strip_release_year(name)) if len(t) > 1}
+    return bool(name_tokens) and name_tokens.issubset(name_words(title))
 
 
 # ────────────────────────────────────────────────────────────────────────────

@@ -40,8 +40,8 @@ def no_free_links(monkeypatch):
 def _enable_apify(monkeypatch, links):
     monkeypatch.setattr(vp.apify_service, "instagram_configured", lambda: True)
     monkeypatch.setattr(vp.apify_service, "instagram_bio_links", lambda url: dict(links))
-    # Input-handle validation also reads the IG profile; keep it offline (empty read
-    # -> handle trusted by the safety valve) so these tests stay network-free.
+    # Input-handle validation also reads the IG profile; keep it offline (it does not
+    # open, so the handle waits for a human but still sources the rest of the row).
     monkeypatch.setattr(vp.apify_service, "instagram_profile", lambda url: {})
 
 
@@ -53,9 +53,9 @@ def test_apify_fills_gaps_and_marks_verified(no_free_links, monkeypatch):
     })
     out = vp._row_bio_link_phase("Shakira", {"Instagram": IG}, {}, CUSTOM)
 
-    # client's own Instagram handle: trusted as-is
-    assert out["Instagram"].status == vp.STATUS_VERIFIED
-    assert out["Instagram"].source == "Input file (Phase 0 anchor)"
+    # The client's own Instagram did not open here: kept, not Verified.
+    assert out["Instagram"].status == vp.STATUS_MANUAL
+    assert out["Instagram"].best_candidate == IG
     # Apify-sourced gaps are adopted only after validating; source names the bio.
     for p in ("YouTube", "TikTok"):
         assert out[p].status == vp.STATUS_VERIFIED
